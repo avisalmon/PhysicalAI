@@ -1,7 +1,8 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, works offline once the CDN assets are cached; press `S` for speaker notes).
+**Slides:** [`index.html`](./index.html) (reveal.js, 37 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Needs internet** for the six embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
 
@@ -18,16 +19,33 @@ By the end of the session the audience should be able to:
 
 | Min | Section | Slides |
 |----:|---------|--------|
-| 0–5 | Title, one-line story, three circles (Physical ⊃ Embodied ⊃ Robotics) | 1–3 |
-| 5–18 | **#1 New problem space**: comparison table, cost of mistakes, compound error, the loop, capability ladder, what training data looks like | 4–10 |
-| 18–26 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 11–13 |
-| 26–32 | **#3 Not only robotics**: application map, same loop different bodies | 14–16 |
-| 32–40 | **The stack**: eight layers, hierarchy inside a robot, what learned models replace | 17–20 |
-| 40–48 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening | 21–24 |
-| 48–55 | **2026 reality check**: maturity table, frontier in one line each, Israel note (optional) | 25–28 |
-| 55–60 | Take-homes, course roadmap, Q&A on the sources slide | 29–31 |
+| 0–6 | Title, one-line story, three circles (Physical ⊃ Embodied ⊃ Robotics), Helix 02 clip | 1–4 |
+| 6–19 | **#1 New problem space**: comparison table, compound-error chart, the loop, capability ladder, what training data looks like, π0 laundry clip (optional) | 5–12 |
+| 19–27 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 13–15 |
+| 27–34 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 16–20 |
+| 34–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 21–25 |
+| 42–50 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, OpenVINO Physical AI clip (optional) | 26–30 |
+| 50–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 31–34 |
+| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 35–37 |
 
-If short on time, drop: the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
+If short on time, drop: the optional clips, the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
+
+## Embedded videos (official channels, YouTube)
+
+| Slide | Clip | Why |
+|------:|------|-----|
+| 4 | Figure, *Introducing Helix 02* | Hook: everything in the lecture is inside this clip |
+| 12 | Physical Intelligence, *Autonomous laundry folding* (π0) | Long-horizon manipulation, recovery (optional) |
+| 20 | Carbon Robotics, *High Density LaserWeeding* | Physical AI with no humanoid (optional) |
+| 23 | Boston Dynamics, *Atlas on a Roll: classical motor controls and whole-body RL* | The hybrid learned + classical stack |
+| 30 | Intel Software, *OpenVINO Physical AI* | Intel's public inference-in-the-robot story (optional) |
+| 33 | Google DeepMind, *Gemini Robotics 2 brings whole body intelligence* | Frontier demo; apply the maturity question (optional) |
+
+Clips are lazy-loaded `youtube-nocookie.com` embeds. Pre-open the deck on the venue Wi-Fi, or skip them if offline.
+
+## Images
+
+Photos in [`img/`](./img/) are from Wikimedia Commons under CC BY / CC BY-SA / CC0 / public domain; see [`img/CREDITS.md`](./img/CREDITS.md) for authors and licence links (attribution is also printed on the slides).
 
 ## Key numbers used (all public)
 

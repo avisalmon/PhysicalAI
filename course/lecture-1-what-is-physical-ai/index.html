@@ -12,21 +12,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070b14; --bg2:#0d1526; --ink:#e8edf7; --muted:#9aa7bd;
+  --bg:#070b14; --bg2:#0d1526; --ink:#e8edf7; --muted:#9aa7bd; --strong:#ffffff; --line:rgba(255,255,255,.08);
   --cyan:#22d3ee; --orange:#fb923c; --lime:#a3e635; --pink:#f472b6; --violet:#a78bfa; --blue:#60a5fa;
+  --grad1:#13223f; --grad2:#2a1636;
   --r-main-font:'Inter',system-ui,sans-serif; --r-heading-font:'Inter',system-ui,sans-serif;
-  --r-background-color:var(--bg); --r-main-color:var(--ink); --r-heading-color:#fff;
-  --r-link-color:var(--cyan); --r-link-color-hover:#fff; --r-main-font-size:34px;
+  --r-background-color:var(--bg); --r-main-color:var(--ink); --r-heading-color:var(--strong);
+  --r-link-color:var(--cyan); --r-link-color-hover:var(--strong); --r-main-font-size:34px;
 }
-.reveal{font-family:var(--r-main-font);}
+html[data-theme=light]{
+  --bg:#f4f6fb; --bg2:#ffffff; --ink:#1f2937; --muted:#5b6578; --strong:#0b1220; --line:rgba(15,23,42,.12);
+  --cyan:#0e7490; --orange:#c2410c; --lime:#4d7c0f; --pink:#be185d; --violet:#6d28d9; --blue:#1d4ed8;
+  --grad1:#dbe7ff; --grad2:#f3e2f5;
+}
+html[data-theme=light] .reveal .slide-background{background-color:var(--bg)}
+html[data-theme=light] .reveal .slide-background-content{opacity:.16!important}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:60;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;opacity:.6;transition:opacity .2s}
+.theme-btn:hover{opacity:1}
+.reveal{font-family:var(--r-main-font);color:var(--ink)}
 .reveal .slides{text-align:left;}
-.reveal h1,.reveal h2,.reveal h3{font-family:var(--r-heading-font);font-weight:800;letter-spacing:-.02em;text-transform:none;line-height:1.1;}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--r-heading-font);font-weight:800;letter-spacing:-.02em;text-transform:none;line-height:1.1;color:var(--strong)}
 .reveal h1{font-size:2.6em}.reveal h2{font-size:1.7em;margin-bottom:.5em}.reveal h3{font-size:1.1em;color:var(--cyan)}
 .reveal p,.reveal li{line-height:1.4}
 .reveal ul{margin-left:.9em}.reveal li{margin:.25em 0}
 .reveal section{padding:0 .4em}
-.reveal a{text-decoration:none;border-bottom:1px solid rgba(34,211,238,.4)}
-.reveal .slide-background.grad{background:radial-gradient(1200px 600px at 10% 0%,#13223f 0%,var(--bg) 55%),radial-gradient(800px 500px at 100% 100%,#2a1636 0%,transparent 60%)}
+.reveal a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--cyan) 40%,transparent)}
+.reveal .slide-background.grad{background:radial-gradient(1200px 600px at 10% 0%,var(--grad1) 0%,var(--bg) 55%),radial-gradient(800px 500px at 100% 100%,var(--grad2) 0%,transparent 60%)}
 .reveal .progress{color:var(--cyan)}
 .reveal .controls{color:var(--cyan)}
 small,.small{font-size:.62em;color:var(--muted)}
@@ -34,14 +44,14 @@ small,.small{font-size:.62em;color:var(--muted)}
 .acc{color:var(--cyan)}.org{color:var(--orange)}.lime{color:var(--lime)}.pink{color:var(--pink)}.vio{color:var(--violet)}.blue{color:var(--blue)}
 .kicker{font-size:.55em;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:.6em}
 .src{position:absolute;bottom:-2.2em;left:0;right:0;font-size:.42em;color:var(--muted);line-height:1.3}
-.src a{color:var(--muted);border-bottom-color:rgba(154,167,189,.4)}
+.src a{color:var(--muted);border-bottom-color:color-mix(in srgb,var(--muted) 40%,transparent)}
 .grid{display:grid;gap:.6em}
 .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:.6em .8em;font-size:.72em;line-height:1.35}
-.card b{display:block;font-size:1.05em;margin-bottom:.15em;color:#fff}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:.6em .8em;font-size:.72em;line-height:1.35}
+.card b{display:block;font-size:1.05em;margin-bottom:.15em;color:var(--strong)}
 .card b ~ b{display:inline;font-size:1em;margin:0}
 .card .ic{font-size:1.6em;line-height:1;margin-bottom:.2em;display:block}
-.card.hi{border-color:var(--cyan);box-shadow:0 0 40px rgba(34,211,238,.12)}
+.card.hi{border-color:var(--cyan);box-shadow:0 0 40px color-mix(in srgb,var(--cyan) 12%,transparent)}
 .card.org{border-color:var(--orange)}
 .bignum{font-size:4.2em;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:.8em;align-items:stretch}
@@ -49,37 +59,38 @@ small,.small{font-size:.62em;color:var(--muted)}
 .vs .col h3{margin:0 0 .4em}
 .vs .mid{align-self:center;font-weight:800;color:var(--orange);font-size:1.2em}
 table.t{font-size:.6em;border-collapse:collapse;width:100%}
-table.t th{color:var(--cyan);text-align:left;border-bottom:2px solid rgba(34,211,238,.4);padding:.3em .5em;font-weight:600}
-table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;vertical-align:top}
+table.t th{color:var(--cyan);text-align:left;border-bottom:2px solid color-mix(in srgb,var(--cyan) 40%,transparent);padding:.3em .5em;font-weight:600}
+table.t td{border-bottom:1px solid var(--line);padding:.3em .5em;vertical-align:top}
 .stack{display:flex;flex-direction:column;gap:.28em;font-size:.66em}
 .layer{display:grid;grid-template-columns:2.2em 1fr 1.6fr;gap:.6em;align-items:center;background:var(--bg2);border-radius:10px;padding:.35em .8em}
 .layer .n{font-family:'JetBrains Mono',monospace;color:#07090f;background:var(--c,var(--cyan));border-radius:6px;text-align:center;font-weight:600;padding:.1em 0}
-.layer b{color:#fff}
+html[data-theme=light] .layer .n{color:#fff}
+.layer b{color:var(--strong)}
 .layer .ex{color:var(--muted);font-size:.9em}
-.layer.intel{outline:2px solid var(--blue);box-shadow:0 0 30px rgba(96,165,250,.15)}
+.layer.intel{outline:2px solid var(--blue);box-shadow:0 0 30px color-mix(in srgb,var(--blue) 15%,transparent)}
 .ladder{display:flex;gap:.4em;align-items:flex-end;font-size:.6em}
 .ladder .step{flex:1;background:var(--bg2);border-radius:10px;padding:.6em .6em;min-height:var(--h)}
 .ladder .step b{display:block;color:var(--c);font-size:1.15em;margin-bottom:.3em}
-.pill{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
+.pill{display:inline-block;background:var(--line);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
 .loop{display:flex;justify-content:space-between;align-items:center;font-size:.9em;font-weight:800;margin:.6em 0}
 .loop span{background:var(--bg2);border:2px solid var(--c);border-radius:999px;padding:.35em 1em}
 .loop i{color:var(--muted);font-style:normal}
 .nested{position:relative;height:9.5em;font-size:.7em}
 .nested div{position:absolute;border-radius:28px;border:2px solid var(--c);padding:.4em .9em;color:var(--c);font-weight:800;background:color-mix(in srgb,var(--c) 6%,transparent)}
 .foot{position:absolute;bottom:.4em;left:1em;font-size:.4em;color:var(--muted)}
-.reveal .takeaway{background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(34,211,238,.03));padding:.5em 1em;border-radius:12px;font-size:.9em;margin-top:.8em}
+.reveal .takeaway{background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 14%,transparent),color-mix(in srgb,var(--cyan) 3%,transparent));padding:.5em 1em;border-radius:12px;font-size:.9em;margin-top:.8em}
 .reveal .slides section .fragment.appear{opacity:0}.reveal .slides section .fragment.appear.visible{opacity:1}
 .title-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2em;align-items:center}
 .sensors{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;font-size:.6em}
 .sensors .s{background:var(--bg2);border-radius:14px;padding:.6em .7em}
 .sensors .s b{display:block;color:var(--c);font-size:1.1em;margin-bottom:.2em}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;font-size:.56em}
-.apps .a{background:var(--bg2);border-radius:14px;padding:.55em .7em;border:1px solid rgba(255,255,255,.08)}
+.apps .a{background:var(--bg2);border-radius:14px;padding:.55em .7em;border:1px solid var(--line)}
 .apps .a span{font-size:1.5em;display:block}
-.apps .a b{color:#fff;display:block}
+.apps .a b{color:var(--strong);display:block}
 .players{display:grid;grid-template-columns:repeat(5,1fr);gap:.5em;font-size:.58em}
 .players .p{background:var(--bg2);border-radius:14px;padding:.6em .7em}
-.players .p b{display:block;font-size:1.15em;color:#fff;margin-bottom:.2em}
+.players .p b{display:block;font-size:1.15em;color:var(--strong);margin-bottom:.2em}
 .players .p i{display:block;color:var(--c);font-style:normal;font-weight:600;margin-bottom:.3em}
 .hier{font-size:.6em;display:flex;flex-direction:column;gap:.25em;align-items:center}
 .hier div{width:var(--w);background:var(--bg2);border:1.5px solid var(--c);border-radius:10px;padding:.35em .8em;text-align:center}
@@ -89,25 +100,46 @@ table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;verti
 .quote{font-size:1.2em;font-weight:600;line-height:1.3}
 .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:.4em;font-size:.55em}
 .timeline div{background:var(--bg2);border-radius:10px;padding:.5em .6em}
-.timeline div b{color:#fff;display:block}
+.timeline div b{color:var(--strong);display:block}
 .timeline div i{color:var(--c);font-style:normal;display:block;font-weight:600}
 .reveal pre{font-size:.5em;box-shadow:none;width:100%}
 .reveal code{font-family:'JetBrains Mono',monospace}
 .qr{font-size:.6em;color:var(--muted)}
+/* media */
+.vid{position:relative;width:1100px;max-width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reveal .vslide h2{font-size:1.3em;margin-bottom:.4em}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:.4em;margin-bottom:.8em}
+.photos figure{margin:0;position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:.9em .5em .3em;font-size:.45em;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;line-height:1.2}
+.photos figcaption b{display:block;font-size:1.1em}
+.chart{width:100%;height:auto;display:block;font-family:inherit}
+.chart text{fill:var(--muted);font-size:12px}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .lbl{font-weight:700;font-size:13px}
+.capcard{position:absolute;left:0;bottom:0;max-width:62%;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:.6em .9em;font-size:.6em}
+.capcard b{color:var(--strong)}
 </style>
+<script>
+(function(){var k='pai-theme',t=localStorage.getItem(k);if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+</script>
 </head>
 <body>
+<button class="theme-btn" id="themeBtn" title="Toggle light / dark (T)" aria-label="Toggle light or dark theme">☾</button>
 <div class="reveal">
 <div class="slides">
 
 <!-- ================= TITLE ================= -->
-<section data-background-class="grad" data-background-color="#070b14">
+<section data-background-class="grad" data-background-image="img/lidar.jpg" data-background-size="cover" data-background-opacity="0.28">
   <div class="title-hero">
     <div>
       <div class="kicker">Physical AI · Lecture 1 of 5</div>
       <h1>What is <span class="acc">Physical AI</span>?</h1>
       <p style="font-size:1.1em;margin-top:.2em">From <span class="org">tokens</span> to <span class="lime">torque</span></p>
       <p class="muted" style="font-size:.6em;margin-top:1.4em">Avi Salmon · An open course · <a href="https://github.com/avisalmon/PhysicalAI">github.com/avisalmon/PhysicalAI</a></p>
+      <p class="muted" style="font-size:.42em;margin-top:.6em">Background: what a robot “sees”, a LiDAR point cloud (Ouster OS1-64). Daniel L. Lu, CC BY 4.0, via Wikimedia Commons.</p>
     </div>
     <div class="card" style="font-size:.6em">
       <b>What you will take home today</b>
@@ -136,7 +168,7 @@ table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;verti
     <div class="col" style="border:1px solid var(--cyan)"><h3>Physical AI</h3>Perceives, understands and <b>acts in the physical world</b>: robots, vehicles, machines, factories, farms, satellites.<br>The world <b>does</b> change when it is wrong.</div>
   </div>
   <p class="takeaway fragment">Physical AI = AI that reasons about and acts on <b>atoms</b>, not only <b>bits</b>.</p>
-  <div class="src">Framing follows the public taxonomy in <a href="../../references/">course references</a>: “Digital AI” vs. “Physical AI”, and NVIDIA’s use of the term (<a href="https://www.nvidia.com/en-us/glossary/generative-physical-ai/">nvidia.com glossary</a>).</div>
+  <div class="src">Framing follows the public taxonomy in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">course references</a>: “Digital AI” vs. “Physical AI”, and NVIDIA’s use of the term (<a href="https://www.nvidia.com/en-us/glossary/generative-physical-ai/">nvidia.com glossary</a>).</div>
   <aside class="notes">
     Start with the contrast. Large language models consumed the internet, which was already digitized and free to copy. Physical AI has to deal with the messy, continuous, irreversible world: friction, lighting, a cup that tips.
     Key phrase to land: atoms vs. bits. Physical AI is where AI meets physics, sensors and actuators.
@@ -152,15 +184,26 @@ table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;verti
     <div style="--c:var(--orange);left:8%;top:56%;width:38%;height:34%">Robotics <span class="muted" style="font-weight:400;font-size:.85em">· the machines</span></div>
   </div>
   <p class="small" style="margin-top:.6em">Physical AI is <b>broader</b> than Embodied AI, which is broader than Robotics. A self-driving car, a drone, a smart factory, and an AI that reasons over satellite imagery are all Physical AI.</p>
-  <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="../../references/">references/</a>).</div>
+  <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">references/</a>).</div>
   <aside class="notes">
     People use these words interchangeably; they are not the same. Physical AI is the umbrella (NVIDIA popularised the term; the industry adopted it). Embodied AI implies a body and a sense-act loop. Robotics is the machines and their control.
     This is point 4 in disguise: "not only robotics" starts with the definition.
   </aside>
 </section>
 
+<section class="vslide">
+  <div class="kicker">See it before we define it</div>
+  <h2>One neural network, one humanoid, hours of housework</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/lQsvTrRTBRs" title="Figure: Introducing Helix 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Figure AI, “Introducing Helix 02” (official YouTube channel). A vision-language-action model controlling the whole body. Requires internet.</div>
+  <aside class="notes">
+    Play ~60-90 seconds. Ask the room: what has to be true for this to work? Perception of cluttered scenes, language understanding, whole-body balance, force control, recovery when a grasp slips. Everything we discuss today is hiding inside this clip.
+    If no internet: skip, describe it, and move on.
+  </aside>
+</section>
+
 <!-- ================= POINT 1: NEW PROBLEM SPACE ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">Take-home #1</div>
   <h1>It is a <span class="acc">new problem space</span></h1>
   <p class="muted" style="font-size:.8em">Not “text AI, but with motors”. The rules of the game change.</p>
@@ -196,11 +239,21 @@ table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;verti
     </div>
     <div>
       <div class="kicker">Why long tasks are so hard</div>
-      <p class="small" style="margin:0">If each step succeeds with p = 0.98 (sounds great)…</p>
-      <div class="bignum">36%</div>
-      <p class="small">chance of finishing a <b>50-step</b> task (0.98<sup>50</sup>)</p>
-      <div class="bignum" style="font-size:2.6em">13%</div>
-      <p class="small">at <b>100 steps</b>. Home robots need industrial-grade reliability <i>plus</i> detection and recovery.</p>
+      <p class="small" style="margin:0 0 .3em">Probability of finishing a task of <i>n</i> steps, per-step success <i>p</i></p>
+      <svg class="chart" viewBox="0 0 620 300" aria-label="Task success vs number of steps for several per-step success rates">
+        <g class="gl"><line x1="46" y1="75.5" x2="608" y2="75.5"/><line x1="46" y1="139" x2="608" y2="139"/><line x1="46" y1="202.5" x2="608" y2="202.5"/><line x1="186" y1="12" x2="186" y2="266"/><line x1="327" y1="12" x2="327" y2="266"/><line x1="468" y1="12" x2="468" y2="266"/></g>
+        <g class="ax"><line x1="46" y1="12" x2="46" y2="266"/><line x1="46" y1="266" x2="608" y2="266"/></g>
+        <text x="40" y="16" text-anchor="end">100%</text><text x="40" y="143" text-anchor="end">50%</text><text x="40" y="270" text-anchor="end">0%</text>
+        <text x="46" y="288" text-anchor="middle">0</text><text x="327" y="288" text-anchor="middle">50 steps</text><text x="608" y="288" text-anchor="middle">100</text>
+        <polyline fill="none" stroke="var(--lime)" stroke-width="3" points="46,12.0 57,12.5 68,13.0 80,13.5 91,14.0 102,14.5 113,15.0 125,15.5 136,16.0 147,16.5 158,17.0 170,17.5 181,18.0 192,18.5 203,19.0 215,19.5 226,20.0 237,20.5 248,21.0 260,21.5 271,22.0 282,22.5 293,22.9 305,23.4 316,23.9 327,24.4 338,24.9 349,25.4 361,25.8 372,26.3 383,26.8 394,27.3 406,27.8 417,28.2 428,28.7 439,29.2 451,29.7 462,30.1 473,30.6 484,31.1 496,31.5 507,32.0 518,32.5 529,32.9 541,33.4 552,33.9 563,34.3 574,34.8 586,35.3 597,35.7 608,36.2"/>
+        <polyline fill="none" stroke="var(--cyan)" stroke-width="3" points="46,12.0 57,17.1 68,22.0 80,26.9 91,31.6 102,36.3 113,40.9 125,45.3 136,49.7 147,54.0 158,58.3 170,62.4 181,66.4 192,70.4 203,74.3 215,78.1 226,81.9 237,85.5 248,89.1 260,92.6 271,96.1 282,99.5 293,102.8 305,106.0 316,109.2 327,112.3 338,115.4 349,118.4 361,121.3 372,124.2 383,127.0 394,129.8 406,132.5 417,135.2 428,137.8 439,140.3 451,142.8 462,145.3 473,147.7 484,150.0 496,152.3 507,154.6 518,156.8 529,159.0 541,161.1 552,163.2 563,165.2 574,167.2 586,169.2 597,171.1 608,173.0"/>
+        <polyline fill="none" stroke="var(--orange)" stroke-width="4" points="46,12.0 57,22.1 68,31.7 80,41.0 91,49.9 102,58.5 113,66.7 125,74.6 136,82.2 147,89.4 158,96.4 170,103.1 181,109.6 192,115.8 203,121.7 215,127.4 226,132.9 237,138.2 248,143.3 260,148.1 271,152.8 282,157.3 293,161.6 305,165.7 316,169.7 327,173.5 338,177.2 349,180.7 361,184.1 372,187.3 383,190.4 394,193.4 406,196.3 417,199.0 428,201.7 439,204.2 451,206.7 462,209.0 473,211.3 484,213.5 496,215.5 507,217.5 518,219.5 529,221.3 541,223.1 552,224.8 563,226.4 574,228.0 586,229.5 597,230.9 608,232.3"/>
+        <polyline fill="none" stroke="var(--pink)" stroke-width="3" points="46,12.0 57,36.8 68,59.1 80,79.3 91,97.5 102,113.9 113,128.7 125,142.1 136,154.2 147,165.1 158,174.9 170,183.8 181,191.8 192,199.1 203,205.6 215,211.5 226,216.8 237,221.6 248,225.9 260,229.8 271,233.4 282,236.5 293,239.4 305,242.0 316,244.3 327,246.5 338,248.4 349,250.1 361,251.6 372,253.0 383,254.3 394,255.4 406,256.5 417,257.4 428,258.2 439,259.0 451,259.7 462,260.3 473,260.8 484,261.4 496,261.8 507,262.2 518,262.6 529,262.9 541,263.2 552,263.5 563,263.7 574,264.0 586,264.2 597,264.3 608,264.5"/>
+        <circle cx="327" cy="173.5" r="6" fill="var(--orange)"/><circle cx="608" cy="232.3" r="6" fill="var(--orange)"/>
+        <text class="lbl" x="340" y="165" style="fill:var(--orange)">36%</text><text class="lbl" x="600" y="222" text-anchor="end" style="fill:var(--orange)">13%</text>
+        <text x="612" y="40" style="fill:var(--lime)" text-anchor="end">p=0.999</text><text x="612" y="170" style="fill:var(--cyan)" text-anchor="end">0.99</text><text x="612" y="252" style="fill:var(--pink)" text-anchor="end">0.95</text><text x="300" y="195" style="fill:var(--orange);font-weight:700">p = 0.98</text>
+      </svg>
+      <p class="small" style="margin-top:.2em">At <b>p = 0.98</b> per step (better than most demos): <b class="org">36%</b> chance of finishing a 50-step chore, <b class="org">13%</b> at 100 steps. Home robots need industrial-grade reliability <i>plus</i> detection and recovery.</p>
     </div>
   </div>
   <div class="src">Engineering Guide 2026, “Why long horizons are so difficult” (simplified: real failures are not independent).</div>
@@ -275,8 +328,18 @@ t = 12.400 s
   </aside>
 </section>
 
+<section class="vslide">
+  <div class="kicker">What that data buys you</div>
+  <h2>π0: one generalist policy, folding laundry end to end</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/Oa19cq_MxE0" title="Physical Intelligence: autonomous laundry folding" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Physical Intelligence, “Autonomous laundry folding” (official channel), demonstrating the π0 vision-language-action model. Requires internet. Optional if short on time.</div>
+  <aside class="notes">
+    Optional, ~45 seconds. Laundry is a classic "impossible" robotics benchmark: deformable objects, no two states alike, long horizon. Point out the recovery moments, that is the long-horizon problem from the chart in action.
+  </aside>
+</section>
+
 <!-- ================= POINT 3: SENSING ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">Take-home #2</div>
   <h1>Sensing is <span class="acc">not only vision</span></h1>
   <p class="muted" style="font-size:.8em">The physical world arrives through every channel physics offers, including smell.</p>
@@ -321,7 +384,7 @@ t = 12.400 s
 </section>
 
 <!-- ================= POINT 4: NOT ONLY ROBOTICS ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">Take-home #3</div>
   <h1>It is <span class="acc">not only “robotics”</span></h1>
   <p class="muted" style="font-size:.8em">Humanoids get the headlines. The market is everywhere atoms move.</p>
@@ -352,6 +415,26 @@ t = 12.400 s
 </section>
 
 <section>
+  <h2>Everywhere atoms move <span class="muted" style="font-weight:400;font-size:.6em">· one humanoid in ten pictures</span></h2>
+  <div class="photos">
+    <figure><img src="img/waymo.jpg" alt="Waymo robotaxi with roof sensor suite"><figcaption><b>Robotaxi</b>Waymo, San Francisco</figcaption></figure>
+    <figure><img src="img/mobileye.jpg" alt="Zeekr 001 car with Mobileye-based driver assistance"><figcaption><b>Consumer AV</b>Zeekr 001, Mobileye SuperVision</figcaption></figure>
+    <figure><img src="img/zipline.jpg" alt="Zipline fixed-wing delivery drone"><figcaption><b>Delivery drone</b>Zipline, medical logistics</figcaption></figure>
+    <figure><img src="img/ingenuity.jpg" alt="NASA Ingenuity helicopter on Mars"><figcaption><b>Off-world</b>Ingenuity on Mars, NASA</figcaption></figure>
+    <figure><img src="img/xag.jpg" alt="XAG agricultural robot sprayer in a field"><figcaption><b>Agriculture</b>XAG field robot</figcaption></figure>
+    <figure><img src="img/factory.jpg" alt="Industrial robotic welding arms in a factory"><figcaption><b>Factory</b>Robotic welding line</figcaption></figure>
+    <figure><img src="img/davinci.jpg" alt="da Vinci surgical robot"><figcaption><b>Surgery</b>da Vinci system</figcaption></figure>
+    <figure><img src="img/spot.jpg" alt="Boston Dynamics Spot quadruped"><figcaption><b>Inspection</b>Boston Dynamics Spot</figcaption></figure>
+    <figure><img src="img/lidar.jpg" alt="LiDAR point cloud of a street"><figcaption><b>No body at all</b>LiDAR point cloud, perception</figcaption></figure>
+    <figure><img src="img/unitree.jpg" alt="Unitree G1 humanoid robot"><figcaption><b>Humanoid</b>Unitree G1</figcaption></figure>
+  </div>
+  <div class="src">Photos via Wikimedia Commons, CC BY / CC BY-SA / CC0 / public domain. Authors: Dllu, Matti Blume, Roksenhorn, NASA/JPL-Caltech, MB-one, Phasmatisnox, Alvarogarciamd, Jonte, Daniel L. Lu, Sayanesy. Full credits and licences: <a href="https://github.com/avisalmon/PhysicalAI/blob/main/course/lecture-1-what-is-physical-ai/img/CREDITS.md">img/CREDITS.md</a>.</div>
+  <aside class="notes">
+    Let the pictures do the talking for 20 seconds. Then: count the humanoids. One. Everything else is already deployed, making money or saving lives, and uses the same sense-model-decide-act loop.
+  </aside>
+</section>
+
+<section>
   <h2>Same loop, different bodies</h2>
   <table class="t">
     <tr><th></th><th>Sense</th><th>Model</th><th>Decide</th><th>Act</th><th>Hard constraint</th></tr>
@@ -367,8 +450,18 @@ t = 12.400 s
   </aside>
 </section>
 
+<section class="vslide">
+  <div class="kicker">No humanoid in sight</div>
+  <h2>Physical AI on a farm: lasers instead of herbicide</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/V3A6L2Dao6s" title="Carbon Robotics: high density LaserWeeding" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Carbon Robotics, “High Density LaserWeeding” (official channel). Cameras + per-plant classification + millimetre targeting at tractor speed. Requires internet. Optional.</div>
+  <aside class="notes">
+    Optional, ~30 seconds. A tractor-pulled implement that classifies every plant and zaps weeds with lasers. Nothing humanoid, and still: perception, real-time decision, precise actuation under motion. Great example of "not only robotics" and of sensing driving the product.
+  </aside>
+</section>
+
 <!-- ================= THE STACK ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">The spine of this course</div>
   <h1>The Physical AI <span class="acc">stack</span></h1>
   <p class="muted" style="font-size:.8em">Eight layers. Every company, paper and product you will hear about fits in one of them.</p>
@@ -421,6 +514,16 @@ t = 12.400 s
   </aside>
 </section>
 
+<section class="vslide">
+  <div class="kicker">Hybrid stack, in motion</div>
+  <h2>Classical motor control + whole-body reinforcement learning</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/NL65Awuv8gU" title="Boston Dynamics: Atlas on a Roll" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Boston Dynamics, “Atlas on a Roll | Classical Motor Controls and Whole-Body RL” (official channel). Requires internet.</div>
+  <aside class="notes">
+    ~60 seconds. Boston Dynamics explains their own split: deterministic motor control at the bottom, learned whole-body policies above. This is the "foundation model wrapped around a real-time kernel" picture, told by the people who build it.
+  </aside>
+</section>
+
 <section>
   <h2>What the learned model replaces, and what it does not</h2>
   <table class="t">
@@ -441,7 +544,7 @@ t = 12.400 s
 </section>
 
 <!-- ================= POINT 2: WHERE IS INTEL ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">Take-home #4</div>
   <h1>Where is <span class="blue">Intel</span> in the stack?</h1>
   <p class="muted" style="font-size:.8em">Public sources only. An honest map: strengths, gaps, and the opening.</p>
@@ -503,15 +606,25 @@ t = 12.400 s
       • Foundry + packaging for heterogeneous robot SoCs</div>
   </div>
   <p class="takeaway" style="font-size:.68em;margin-top:.5em">If VLA inference splits into a <b>compact on-device action model</b> + an occasionally-invoked <b>large reasoner</b> (as Google’s ER + VLA split suggests), integrated low-power edge SoCs become the natural home of the fast loop.</p>
-  <div class="src">Engineering Guide 2026, “Intel strength / weakness / opportunity matrix” (independent analysis, public). Edge-platform price/TOPS data: PAPI survey in <a href="../../references/PAPI/">references/PAPI</a>.</div>
+  <div class="src">Engineering Guide 2026, “Intel strength / weakness / opportunity matrix” (independent analysis, public). Edge-platform price/TOPS data: PAPI survey in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references/PAPI">references/PAPI</a>.</div>
   <aside class="notes">
     This is an outside analyst's view, cited as such. Use it to discuss, not to assert. The strategic bet in one sentence: NVIDIA owns where models are trained; the fight for where models run inside robots is open.
     If asked about numbers: the PAPI survey in references lists public retail prices and NPU TOPS for ~30 edge platforms (Jetson, Core Ultra mini-PCs, Hailo HATs). Keep it to public figures.
   </aside>
 </section>
 
+<section class="vslide">
+  <div class="kicker">Intel, in its own words</div>
+  <h2>OpenVINO Physical AI: running robot policies on CPU + GPU + NPU</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/kZV8oqqXM7w" title="Intel Software: OpenVINO Physical AI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Intel Software, “OpenVINO Physical AI” (official public YouTube channel, ~6.5 min). Play an excerpt. Requires internet.</div>
+  <aside class="notes">
+    Optional, play 60-90 seconds (e.g. the demo section). Everything here is public marketing material. It shows the "inference inside the robot" bet concretely: policy runtime, heterogeneous execution, OpenVINO tooling.
+  </aside>
+</section>
+
 <!-- ================= REALITY CHECK ================= -->
-<section data-background-class="grad" data-background-color="#0b1020">
+<section data-background-class="grad">
   <div class="kicker">Calibration</div>
   <h1>2026 <span class="acc">reality check</span></h1>
   <p class="muted" style="font-size:.8em">Between the demo video and the deployed product there is a long road.</p>
@@ -553,6 +666,16 @@ t = 12.400 s
   <div class="src">Company announcements as cited in the Engineering Guide 2026 source list; treat performance claims as vendor demonstrations.</div>
   <aside class="notes">
     Dates and numbers are company-reported. The structural point: the field moved from "one model per robot per task" (2020) to "foundation policies adapted with ~100 demos" (2024) to "whole-body humanoid policies and world models" (2026), in six years.
+  </aside>
+</section>
+
+<section class="vslide">
+  <div class="kicker">The frontier, on video</div>
+  <h2>Gemini Robotics 2: whole-body intelligence on a humanoid</h2>
+  <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/4lSQnrMC6nY" title="Google DeepMind: Gemini Robotics 2 brings whole body intelligence" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  <div class="src">Video: Google DeepMind, “Gemini Robotics 2 brings whole body intelligence” (official channel, with Apptronik). A vendor demo; apply the maturity question from two slides ago. Requires internet. Optional.</div>
+  <aside class="notes">
+    Optional closer for the section, ~45 seconds. Immediately apply the calibration question: selected demo or replicated capability? Good discussion trigger before the wrap-up.
   </aside>
 </section>
 
@@ -598,7 +721,7 @@ t = 12.400 s
     <div class="card"><b>5 · Compute, industry &amp; 2030</b>Edge vs. datacenter silicon, the player map, maturity, open questions.</div>
   </div>
   <p class="small" style="margin-top:.8em">Each later lecture may add an optional hands-on lab (e.g. run a VLM on a webcam; teleoperate a $300 arm with LeRobot).</p>
-  <p class="small">Full plan: <a href="../COURSE_PLAN.md">course/COURSE_PLAN.md</a> · Slides &amp; references: <a href="https://github.com/avisalmon/PhysicalAI">github.com/avisalmon/PhysicalAI</a></p>
+  <p class="small">Full plan: <a href="https://github.com/avisalmon/PhysicalAI/blob/main/course/COURSE_PLAN.md">course/COURSE_PLAN.md</a> · Slides &amp; references: <a href="https://github.com/avisalmon/PhysicalAI">github.com/avisalmon/PhysicalAI</a></p>
   <aside class="notes">Preview. Invite suggestions on which labs would be most useful for this audience.</aside>
 </section>
 
@@ -608,9 +731,9 @@ t = 12.400 s
     <div>
       <p><b class="acc">Course references (in repo)</b></p>
       <ul>
-        <li><a href="../../references/VLM-VLA-Physical-AI-Engineering-Guide-2026.md">VLM / VLA / Physical AI Engineering Guide 2026</a> (primary source for models, data, maturity, Intel analysis)</li>
-        <li><a href="../../references/">Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping</a> (stack layers, sensors, applications)</li>
-        <li><a href="../../references/PAPI/">PAPI: Physical AI Platform Index</a> (edge-compute platform survey)</li>
+        <li><a href="https://github.com/avisalmon/PhysicalAI/blob/main/references/VLM-VLA-Physical-AI-Engineering-Guide-2026.md">VLM / VLA / Physical AI Engineering Guide 2026</a> (primary source for models, data, maturity, Intel analysis)</li>
+        <li><a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping</a> (stack layers, sensors, applications)</li>
+        <li><a href="https://github.com/avisalmon/PhysicalAI/tree/main/references/PAPI">PAPI: Physical AI Platform Index</a> (edge-compute platform survey)</li>
       </ul>
       <p><b class="acc">Vendor &amp; ecosystem pages</b></p>
       <ul>
@@ -648,6 +771,14 @@ Reveal.initialize({
   transition:'fade', backgroundTransition:'fade', controlsTutorial:false,
   plugins:[RevealNotes, RevealHighlight]
 });
+(function(){
+  var key='pai-theme', btn=document.getElementById('themeBtn'), root=document.documentElement;
+  function paint(){btn.textContent=root.dataset.theme==='light'?'☀':'☾'}
+  function toggle(){root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.setItem(key,root.dataset.theme);paint();Reveal.sync()}
+  btn.addEventListener('click',toggle);
+  Reveal.addKeyBinding({keyCode:84,key:'T',description:'Toggle light / dark theme'},toggle);
+  paint();
+})();
 </script>
 </body>
 </html>

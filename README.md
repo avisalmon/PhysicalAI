@@ -28,7 +28,8 @@ references/                      Public source material and reading list
 ## Presenting
 
 Decks are [reveal.js](https://revealjs.com/) pages — open in any browser, no build step.
-`F` fullscreen · `S` speaker notes · `O` overview · `?` all shortcuts.
+`F` fullscreen · `S` speaker notes · `O` overview · `T` light / dark theme · `?` all shortcuts.
+Embedded YouTube clips need an internet connection; images and charts are local.
 
 ## Publishing policy
 

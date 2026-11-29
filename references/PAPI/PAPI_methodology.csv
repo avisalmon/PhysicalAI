@@ -1,0 +1,14 @@
+﻿Topic,Rule
+Recovery scope,Original narrative stated 30 eligible systems. The underlying master file and exact membership were not recoverable; this package combines named historical findings and clearly separated archived candidates.
+Live verification,2026-11-26 retrieval returned cached pages or failed fetches. No entry is certified live in stock today. No procurement ranking is asserted.
+Reported price,"Prices from narrative or archived snippets. Candidate prices may be unspecified configurations, not verified BOM totals. Recheck price recorded separately."
+Dense TOPS/$,Explicit dense single-engine INT8 only. Divide by reported USD; exclude unspecified density.
+Other INT8 TOPS/$,Indicative only; no implicit sparse-to-dense conversion; not comparable with dense.
+Memory bandwidth/$,Reported shared-memory peak divided by historical price; not measured accelerator bandwidth. Host RAM not attributed to Hailo.
+RAM/$,Host/system capacity divided by historical price; not necessarily model-usable memory.
+Power,No matched full-system watts recovered; TOPS/W and measured inference/W not computed.
+Benchmarks,Separate workload groups; no universal score or cross-model comparison.
+Pareto,No strict four-dimensional frontier. Dashboard plots only reported values; pairwise price/RAM or price/bandwidth frontiers are illustrative.
+Product images,Not embedded; retailer link provides imagery where available.
+Missing fields,"Blank = N/A; not estimated. No fabricated weight, dimensions, interfaces, or CPU counts."
+Region,US listing unless otherwise noted; shipping to Israel not verified.

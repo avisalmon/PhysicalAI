@@ -10,6 +10,11 @@ Modern robotics is rapidly evolving through foundation models that bridge percep
 
 1. `VLM-VLA-Physical-AI-Engineering-Guide-2026.md` — *Vision-Language Models, Vision-Language-Action Models, and Physical AI: An Engineering Guide to the 2026 Landscape* (deep-research report, status Aug 20, 2026). Extracted text.
 
+## Other references in this folder
+
+- `Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping.pdf`
+- `PAPI/` — Physical AI Platform Index: edge-compute platform survey (see `PAPI/README.md`)
+
 ## Chat: proposed slide deck outline (Aug 23, 2026)
 
 ### Section 1: The Paradigm Shift — From Text to Physical Torque

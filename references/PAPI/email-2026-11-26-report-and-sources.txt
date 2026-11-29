@@ -1,0 +1,8 @@
+Subject: Physical AI Platform Index (PAPI) – research report and cited sources
+Date: 11/26/2026 06:39:31
+
+The Physical AI Platform Index research completed on November 25, 2026. Attached are the recovered full report (HTML, including clickable citations) and a CSV of its 33 cited source URLs.
+
+Important: The original PDF, interactive dashboard, Excel workbook and four CSV deliverables are listed in the research report but their separate file bytes are not accessible in this session. The attachments are recovered exports, not those original files. The report states that 30 platforms met its eligibility criteria; the master dataset could not be independently inspected here. The report also notes incomplete comparable power/benchmark data, a partial Pareto frontier and no embedded product imagery.
+
+The full original research remains in the ChatGPT Deep Research panel.

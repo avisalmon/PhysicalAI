@@ -1,0 +1,8 @@
+Subject: Physical AI Platform Index (PAPI) — rebuilt research artifacts
+Date: 11/26/2026 06:50:42
+
+The reconstructed PAPI research package is attached, including the PDF report, interactive offline dashboard, Excel workbook, master CSV, Intel competitive matrix, exclusions, source registry, benchmark evidence and methodology. The ZIP contains all nine files; the main report, workbook and dashboard are also attached separately for convenience.
+
+Important evidence limitation: the seven original research files could not be retrieved. The rebuilt master contains 30 records: 8 historical eligibility claims explicitly identified in the recovered research, and 22 additional candidates from archived evidence. It does not establish 30 independently verified in-stock systems. No live stock was confirmed on November 26, 2026; cached or inaccessible listings and conflicting prices are disclosed in the package. Unknown values remain blank, and dense INT8 is separated from unspecified-density TOPS. Product images and a strict full-power/size Pareto frontier remain unavailable.
+
+Please use the workbook and dashboard for investigation, not as final procurement authorization.

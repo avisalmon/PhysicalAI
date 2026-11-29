@@ -1,0 +1,7 @@
+﻿Platform,Workload,Metric,Value,Unit,Power mode / caveat,Source URL
+Orin Nano Super,YOLO11s,Throughput,145.82,FPS,15 W configured; report-cited matched study,https://arxiv.org/abs/2608.00927?utm_source=chatgpt.com
+AGX Orin,YOLO11s,Throughput,80.9,FPS,15 W configured; report-cited matched study,https://arxiv.org/abs/2608.00927?utm_source=chatgpt.com
+Orin Nano Super,YOLO11s,Energy per inference,0.0767,J,External power referenced; check original method,https://arxiv.org/abs/2608.00927?utm_source=chatgpt.com
+AGX Orin,YOLO11s,Energy per inference,0.1814,J,External power referenced; check original method,https://arxiv.org/abs/2608.00927?utm_source=chatgpt.com
+Orin NX 16GB,MLPerf v3.1 RetinaNet Offline,Throughput,66.5,samples/s,Report-cited result; verify submission/configuration,https://datarootlabs.com/benchmarks/hardware/comparisons/jetson-orin-nano-super-vs-orin-nx-vs-agx-orin-vs-agx-thor?utm_source=chatgpt.com
+AGX Orin,MLPerf v3.1 RetinaNet Offline,Throughput,149,samples/s,Report-cited result; verify submission/configuration,https://datarootlabs.com/benchmarks/hardware/comparisons/jetson-orin-nano-super-vs-orin-nx-vs-agx-orin-vs-agx-thor?utm_source=chatgpt.com

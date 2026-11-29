@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture 1 — What is Physical AI? From tokens to torque</title>
+<meta name="description" content="Physical AI course, Lecture 1: a big-picture overview. Why Physical AI is a new problem space, sensing beyond vision, why it is not only robotics, the technology stack, and where Intel sits in it.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0d1526; --ink:#e8edf7; --muted:#9aa7bd;
+  --cyan:#22d3ee; --orange:#fb923c; --lime:#a3e635; --pink:#f472b6; --violet:#a78bfa; --blue:#60a5fa;
+  --r-main-font:'Inter',system-ui,sans-serif; --r-heading-font:'Inter',system-ui,sans-serif;
+  --r-background-color:var(--bg); --r-main-color:var(--ink); --r-heading-color:#fff;
+  --r-link-color:var(--cyan); --r-link-color-hover:#fff; --r-main-font-size:34px;
+}
+.reveal{font-family:var(--r-main-font);}
+.reveal .slides{text-align:left;}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--r-heading-font);font-weight:800;letter-spacing:-.02em;text-transform:none;line-height:1.1;}
+.reveal h1{font-size:2.6em}.reveal h2{font-size:1.7em;margin-bottom:.5em}.reveal h3{font-size:1.1em;color:var(--cyan)}
+.reveal p,.reveal li{line-height:1.4}
+.reveal ul{margin-left:.9em}.reveal li{margin:.25em 0}
+.reveal section{padding:0 .4em}
+.reveal a{text-decoration:none;border-bottom:1px solid rgba(34,211,238,.4)}
+.reveal .slide-background.grad{background:radial-gradient(1200px 600px at 10% 0%,#13223f 0%,var(--bg) 55%),radial-gradient(800px 500px at 100% 100%,#2a1636 0%,transparent 60%)}
+.reveal .progress{color:var(--cyan)}
+.reveal .controls{color:var(--cyan)}
+small,.small{font-size:.62em;color:var(--muted)}
+.muted{color:var(--muted)}
+.acc{color:var(--cyan)}.org{color:var(--orange)}.lime{color:var(--lime)}.pink{color:var(--pink)}.vio{color:var(--violet)}.blue{color:var(--blue)}
+.kicker{font-size:.55em;letter-spacing:.25em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:.6em}
+.src{position:absolute;bottom:-2.2em;left:0;right:0;font-size:.42em;color:var(--muted);line-height:1.3}
+.src a{color:var(--muted);border-bottom-color:rgba(154,167,189,.4)}
+.grid{display:grid;gap:.6em}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:.6em .8em;font-size:.72em;line-height:1.35}
+.card b{display:block;font-size:1.05em;margin-bottom:.15em;color:#fff}
+.card b ~ b{display:inline;font-size:1em;margin:0}
+.card .ic{font-size:1.6em;line-height:1;margin-bottom:.2em;display:block}
+.card.hi{border-color:var(--cyan);box-shadow:0 0 40px rgba(34,211,238,.12)}
+.card.org{border-color:var(--orange)}
+.bignum{font-size:4.2em;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:.8em;align-items:stretch}
+.vs .col{background:var(--bg2);border-radius:16px;padding:.7em 1em;font-size:.72em}
+.vs .col h3{margin:0 0 .4em}
+.vs .mid{align-self:center;font-weight:800;color:var(--orange);font-size:1.2em}
+table.t{font-size:.6em;border-collapse:collapse;width:100%}
+table.t th{color:var(--cyan);text-align:left;border-bottom:2px solid rgba(34,211,238,.4);padding:.3em .5em;font-weight:600}
+table.t td{border-bottom:1px solid rgba(255,255,255,.08);padding:.3em .5em;vertical-align:top}
+.stack{display:flex;flex-direction:column;gap:.28em;font-size:.66em}
+.layer{display:grid;grid-template-columns:2.2em 1fr 1.6fr;gap:.6em;align-items:center;background:var(--bg2);border-radius:10px;padding:.35em .8em}
+.layer .n{font-family:'JetBrains Mono',monospace;color:#07090f;background:var(--c,var(--cyan));border-radius:6px;text-align:center;font-weight:600;padding:.1em 0}
+.layer b{color:#fff}
+.layer .ex{color:var(--muted);font-size:.9em}
+.layer.intel{outline:2px solid var(--blue);box-shadow:0 0 30px rgba(96,165,250,.15)}
+.ladder{display:flex;gap:.4em;align-items:flex-end;font-size:.6em}
+.ladder .step{flex:1;background:var(--bg2);border-radius:10px;padding:.6em .6em;min-height:var(--h)}
+.ladder .step b{display:block;color:var(--c);font-size:1.15em;margin-bottom:.3em}
+.pill{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
+.loop{display:flex;justify-content:space-between;align-items:center;font-size:.9em;font-weight:800;margin:.6em 0}
+.loop span{background:var(--bg2);border:2px solid var(--c);border-radius:999px;padding:.35em 1em}
+.loop i{color:var(--muted);font-style:normal}
+.nested{position:relative;height:9.5em;font-size:.7em}
+.nested div{position:absolute;border-radius:28px;border:2px solid var(--c);padding:.4em .9em;color:var(--c);font-weight:800;background:color-mix(in srgb,var(--c) 6%,transparent)}
+.foot{position:absolute;bottom:.4em;left:1em;font-size:.4em;color:var(--muted)}
+.reveal .takeaway{background:linear-gradient(90deg,rgba(34,211,238,.14),rgba(34,211,238,.03));padding:.5em 1em;border-radius:12px;font-size:.9em;margin-top:.8em}
+.reveal .slides section .fragment.appear{opacity:0}.reveal .slides section .fragment.appear.visible{opacity:1}
+.title-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2em;align-items:center}
+.sensors{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;font-size:.6em}
+.sensors .s{background:var(--bg2);border-radius:14px;padding:.6em .7em}
+.sensors .s b{display:block;color:var(--c);font-size:1.1em;margin-bottom:.2em}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;font-size:.56em}
+.apps .a{background:var(--bg2);border-radius:14px;padding:.55em .7em;border:1px solid rgba(255,255,255,.08)}
+.apps .a span{font-size:1.5em;display:block}
+.apps .a b{color:#fff;display:block}
+.players{display:grid;grid-template-columns:repeat(5,1fr);gap:.5em;font-size:.58em}
+.players .p{background:var(--bg2);border-radius:14px;padding:.6em .7em}
+.players .p b{display:block;font-size:1.15em;color:#fff;margin-bottom:.2em}
+.players .p i{display:block;color:var(--c);font-style:normal;font-weight:600;margin-bottom:.3em}
+.hier{font-size:.6em;display:flex;flex-direction:column;gap:.25em;align-items:center}
+.hier div{width:var(--w);background:var(--bg2);border:1.5px solid var(--c);border-radius:10px;padding:.35em .8em;text-align:center}
+.hier div b{color:var(--c)}
+.hier .arrow{border:none;background:none;color:var(--muted);padding:0;line-height:1}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;align-items:start}
+.quote{font-size:1.2em;font-weight:600;line-height:1.3}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:.4em;font-size:.55em}
+.timeline div{background:var(--bg2);border-radius:10px;padding:.5em .6em}
+.timeline div b{color:#fff;display:block}
+.timeline div i{color:var(--c);font-style:normal;display:block;font-weight:600}
+.reveal pre{font-size:.5em;box-shadow:none;width:100%}
+.reveal code{font-family:'JetBrains Mono',monospace}
+.qr{font-size:.6em;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ================= TITLE ================= -->
+<section data-background-class="grad" data-background-color="#070b14">
+  <div class="title-hero">
+    <div>
+      <div class="kicker">Physical AI · Lecture 1 of 5</div>
+      <h1>What is <span class="acc">Physical AI</span>?</h1>
+      <p style="font-size:1.1em;margin-top:.2em">From <span class="org">tokens</span> to <span class="lime">torque</span></p>
+      <p class="muted" style="font-size:.6em;margin-top:1.4em">Avi Salmon · An open course · <a href="https://github.com/avisalmon/PhysicalAI">github.com/avisalmon/PhysicalAI</a></p>
+    </div>
+    <div class="card" style="font-size:.6em">
+      <b>What you will take home today</b>
+      <ol style="margin:.3em 0 0 1em">
+        <li>Why Physical AI is a <b style="display:inline">new problem space</b>, not “ChatGPT with arms”</li>
+        <li>Sensing is <b style="display:inline">far more than vision</b></li>
+        <li>Physical AI is <b style="display:inline">not only robotics</b></li>
+        <li>The <b style="display:inline">technology stack</b>, and where <b style="display:inline">Intel</b> sits in it</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">
+    Welcome. This is the first of five ~1-hour sessions. Today is deliberately big-picture: no equations, no code. The goal is a shared vocabulary and a mental model (the stack) that every later lecture plugs into.
+    Four things I want you to remember, in this order: new problem space; sensing beyond vision; not only robots; the stack and Intel's place in it.
+    Everything in this deck is built from public sources; links are at the bottom of slides and in the final reading list.
+  </aside>
+</section>
+
+<!-- ================= HOOK ================= -->
+<section data-background-class="grad">
+  <div class="kicker">The one-line story</div>
+  <h2>For 70 years, AI lived in a box.<br>Now it is <span class="acc">coming out</span>.</h2>
+  <div class="vs" style="margin-top:.6em">
+    <div class="col"><h3>Digital AI</h3>Reads the internet. Writes text, code, images.<br>Inputs and outputs are <b>symbols on a screen</b>. The world does not change when it is wrong.</div>
+    <div class="mid">→</div>
+    <div class="col" style="border:1px solid var(--cyan)"><h3>Physical AI</h3>Perceives, understands and <b>acts in the physical world</b>: robots, vehicles, machines, factories, farms, satellites.<br>The world <b>does</b> change when it is wrong.</div>
+  </div>
+  <p class="takeaway fragment">Physical AI = AI that reasons about and acts on <b>atoms</b>, not only <b>bits</b>.</p>
+  <div class="src">Framing follows the public taxonomy in <a href="../../references/">course references</a>: “Digital AI” vs. “Physical AI”, and NVIDIA’s use of the term (<a href="https://www.nvidia.com/en-us/glossary/generative-physical-ai/">nvidia.com glossary</a>).</div>
+  <aside class="notes">
+    Start with the contrast. Large language models consumed the internet, which was already digitized and free to copy. Physical AI has to deal with the messy, continuous, irreversible world: friction, lighting, a cup that tips.
+    Key phrase to land: atoms vs. bits. Physical AI is where AI meets physics, sensors and actuators.
+  </aside>
+</section>
+
+<section>
+  <div class="kicker">A working definition</div>
+  <h2>Physical AI, Embodied AI, Robotics<br><span class="muted" style="font-size:.7em;font-weight:400">three circles, not one word</span></h2>
+  <div class="nested" style="margin-top:.4em">
+    <div style="--c:var(--cyan);left:0;top:0;width:95%;height:100%">Physical AI <span class="muted" style="font-weight:400;font-size:.85em">· any AI that perceives / models / acts on the physical world, even remotely (digital twins, earth observation, simulators, world models)</span></div>
+    <div style="--c:var(--violet);left:4%;top:28%;width:68%;height:66%">Embodied AI <span class="muted" style="font-weight:400;font-size:.85em">· an agent with a body: its actions change what it senses next</span></div>
+    <div style="--c:var(--orange);left:8%;top:56%;width:38%;height:34%">Robotics <span class="muted" style="font-weight:400;font-size:.85em">· the machines</span></div>
+  </div>
+  <p class="small" style="margin-top:.6em">Physical AI is <b>broader</b> than Embodied AI, which is broader than Robotics. A self-driving car, a drone, a smart factory, and an AI that reasons over satellite imagery are all Physical AI.</p>
+  <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="../../references/">references/</a>).</div>
+  <aside class="notes">
+    People use these words interchangeably; they are not the same. Physical AI is the umbrella (NVIDIA popularised the term; the industry adopted it). Embodied AI implies a body and a sense-act loop. Robotics is the machines and their control.
+    This is point 4 in disguise: "not only robotics" starts with the definition.
+  </aside>
+</section>
+
+<!-- ================= POINT 1: NEW PROBLEM SPACE ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">Take-home #1</div>
+  <h1>It is a <span class="acc">new problem space</span></h1>
+  <p class="muted" style="font-size:.8em">Not “text AI, but with motors”. The rules of the game change.</p>
+  <aside class="notes">Section divider. Spend ~12 minutes on this section; it is the intellectual core.</aside>
+</section>
+
+<section>
+  <h2>Text / image AI vs. Physical AI</h2>
+  <table class="t">
+    <tr><th style="width:22%"></th><th>Text &amp; image AI (LLMs, diffusion)</th><th>Physical AI</th></tr>
+    <tr><td><b>Where the data comes from</b></td><td>The internet, already digitized, free to copy</td><td>Must be <b>generated</b> by a $10k–$100k machine moving through the world, or by simulation</td></tr>
+    <tr><td><b>Data scale</b></td><td>Trillions of tokens</td><td>Largest open robot dataset: <b>~1M trajectories</b> (Open X-Embodiment, 22 robot types)</td></tr>
+    <tr><td><b>Cost of a mistake</b></td><td>Delete the token, regenerate</td><td>Broken glass, a damaged part, an injured person. <b>Irreversible</b></td></tr>
+    <tr><td><b>Time</b></td><td>Batch; latency is a UX issue</td><td><b>Hard real-time</b>: a 300 ms-old scene may already be wrong; AV loops &lt;10–50 ms</td></tr>
+    <tr><td><b>Inputs</b></td><td>One or two modalities, discrete</td><td>Dozens of continuous, noisy, asynchronous sensor streams + the body’s own state</td></tr>
+    <tr><td><b>Outputs</b></td><td>Symbols</td><td><b>Forces and motions</b> at 50–1000 Hz, under physics</td></tr>
+    <tr><td><b>Power budget</b></td><td>Datacenter: kilowatts per node</td><td>Drone / mobile robot: <b>tens of watts</b> total</td></tr>
+    <tr><td><b>Evaluation</b></td><td>Millions of instantly reproducible queries</td><td>Expensive, slow, often proprietary real-world trials</td></tr>
+  </table>
+  <div class="src">Sources: Engineering Guide 2026 (“The robot-data bottleneck”, “Failure modes”, “Evaluation”); <a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a>; Taxonomy reference (edge latency, power).</div>
+  <aside class="notes">
+    Walk the table row by row. The two rows to emphasise: data (it must be generated, not scraped) and cost of mistakes (irreversibility). Those two drive almost every architectural decision in the field.
+    Mention that LLMs got a free lunch: humanity spent 30 years digitising text. Nobody digitised "how to fold a towel" as motor commands.
+  </aside>
+</section>
+
+<section data-background-class="grad">
+  <div class="twocol">
+    <div>
+      <div class="kicker">Cost of being wrong</div>
+      <p class="quote">A wrong token gets deleted.<br>A wrong action <span class="org">breaks the glass</span>.</p>
+      <p class="small" style="margin-top:1em">A VLM can say “the mug is roughly to the left” and be <i>semantically</i> fine. A robot acting on “roughly” is <i>physically</i> disastrous.</p>
+    </div>
+    <div>
+      <div class="kicker">Why long tasks are so hard</div>
+      <p class="small" style="margin:0">If each step succeeds with p = 0.98 (sounds great)…</p>
+      <div class="bignum">36%</div>
+      <p class="small">chance of finishing a <b>50-step</b> task (0.98<sup>50</sup>)</p>
+      <div class="bignum" style="font-size:2.6em">13%</div>
+      <p class="small">at <b>100 steps</b>. Home robots need industrial-grade reliability <i>plus</i> detection and recovery.</p>
+    </div>
+  </div>
+  <div class="src">Engineering Guide 2026, “Why long horizons are so difficult” (simplified: real failures are not independent).</div>
+  <aside class="notes">
+    This slide usually gets the "aha". 98% per step is better than most demos achieve, and still a 50-step chore (unload a dishwasher) fails two times out of three.
+    Consequence: architecture must include recovery, safety envelopes, and classical control under the learned model. We'll see that in the stack.
+  </aside>
+</section>
+
+<section>
+  <h2>The loop that defines the field</h2>
+  <div class="loop" style="--c:var(--cyan)"><span style="--c:var(--cyan)">Sense</span><i>→</i><span style="--c:var(--violet)">Model</span><i>→</i><span style="--c:var(--orange)">Decide</span><i>→</i><span style="--c:var(--lime)">Act</span><i>↺</i></div>
+  <div class="grid g4" style="font-size:.95em">
+    <div class="card"><b>Sense</b>Cameras, LiDAR, radar, touch, IMU, microphones, gas sensors… raw, noisy, asynchronous.</div>
+    <div class="card"><b>Model</b>Where am I, what is around me, what will happen next (state estimation, maps, world models).</div>
+    <div class="card"><b>Decide</b>Task planning and policy: from “pick the red screwdriver” to a trajectory.</div>
+    <div class="card"><b>Act</b>Motors, grippers, wheels, actuators, at hundreds to thousands of Hz, with safety limits.</div>
+  </div>
+  <p class="takeaway">Closed loop is non-negotiable: <b>observe → act → observe again</b>. Your action changes your next observation. Nothing in text AI works like this.</p>
+  <div class="src">Taxonomy reference (Sense–Model–Decide–Act); Engineering Guide 2026 (“Closed-loop control is non-negotiable”).</div>
+  <aside class="notes">
+    This loop is the organising principle. Every later lecture is one or two boxes in it: Lecture 2 = Sense + Model, Lecture 3 = Decide + Act, Lecture 4 = the data that trains the boxes, Lecture 5 = the compute that runs them.
+  </aside>
+</section>
+
+<section>
+  <h2>The capability ladder</h2>
+  <p class="small" style="margin-top:-.4em">Each rung adds a modality or a responsibility, and a new way to fail.</p>
+  <div class="ladder">
+    <div class="step" style="--c:var(--muted);--h:4em"><b>LLM</b>text → text<br><span class="muted">Knows a lot. Cannot see the room.</span></div>
+    <div class="step" style="--c:var(--blue);--h:5.2em"><b>Multimodal LLM</b>text + image/audio/video → text<br><span class="muted">Interprets. No control.</span></div>
+    <div class="step" style="--c:var(--cyan);--h:6.4em"><b>VLM</b>pixels + words → grounded answer, boxes, points<br><span class="muted"><b>Describes.</b> “The largest wrench is on the left.”</span></div>
+    <div class="step" style="--c:var(--violet);--h:7.6em"><b>VLA</b>pixels + words + body state → <b>actions</b><br><span class="muted"><b>Acts.</b> RT-2, OpenVLA, π0, GR00T, Helix, Gemini Robotics.</span></div>
+    <div class="step" style="--c:var(--orange);--h:8.8em"><b>World model + policy</b>predict futures, choose actions<br><span class="muted">“If I push here, the cup tips.” Genie, Cosmos, Dreamer.</span></div>
+    <div class="step" style="--c:var(--lime);--h:10em"><b>Embodied agent</b>perceive + remember + plan + act + learn<br><span class="muted">Persistent autonomy. Still a research target.</span></div>
+  </div>
+  <div class="src">Engineering Guide 2026, “What changes at each level”. Papers: <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2</a>, <a href="https://github.com/openvla/openvla">OpenVLA</a>, <a href="https://www.physicalintelligence.company/blog/pi0">π0</a>, <a href="https://deepmind.google/research/publications/60474/">Genie</a>.</div>
+  <aside class="notes">
+    Memorable line: a VLM sees and talks; a VLA sees, understands an instruction, and acts. Point out that the words "VLM" and "VLA" differ by one letter but by an entire discipline, because the A puts the model inside the physical loop.
+    Don't go deep into any model. Lecture 3 is all about VLAs; Lecture 2 covers world models.
+  </aside>
+</section>
+
+<section>
+  <h2>Where does a VLA’s training data come from?</h2>
+  <div class="twocol">
+    <div>
+<pre><code class="language-yaml">episode_id: kitchen_004918
+instruction: "open the upper drawer and put the spoon inside"
+t = 12.400 s
+  external_rgb: H x W x 3
+  wrist_rgb:    H x W x 3
+  joint_pos:    [q1 ... q7]
+  joint_vel:    [dq1 ... dq7]
+  ee_pose:      [x y z qx qy qz qw]
+  gripper:      0.034 m
+  action:       [dx dy dz dRx dRy dRz gripper_cmd]
+  calibration:  camera intrinsics/extrinsics</code></pre>
+      <p class="small">One frame of one episode. Someone teleoperated a robot to produce it.</p>
+    </div>
+    <div class="small">
+      <p><b class="acc">Open X-Embodiment</b> · &gt;1M trajectories, 22 embodiments, 60 datasets, 34 labs</p>
+      <p><b class="acc">DROID</b> · 76k trajectories, 350 hours, 564 scenes, 50 operators, 13 institutions</p>
+      <p><b class="acc">GR00T 1.7</b> (NVIDIA, 2026) · ~32k h real + ~8k h simulated</p>
+      <p style="margin-top:.8em"><b class="org">Compare:</b> an LLM’s training set is measured in trillions of tokens that already existed.</p>
+      <p class="takeaway" style="font-size:.95em">Data, not architecture, is the bottleneck. <span class="muted">(Lecture 4)</span></p>
+    </div>
+  </div>
+  <div class="src"><a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a> · <a href="https://droid-dataset.github.io/">DROID</a> · <a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/">NVIDIA GR00T</a> · schema per Engineering Guide 2026.</div>
+  <aside class="notes">
+    Show what one training example physically is. The point is not the fields; it's that every one of these rows cost real robot time. That is why companies talk about fleet size and data in the same breath, and why simulation and human video matter.
+  </aside>
+</section>
+
+<!-- ================= POINT 3: SENSING ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">Take-home #2</div>
+  <h1>Sensing is <span class="acc">not only vision</span></h1>
+  <p class="muted" style="font-size:.8em">The physical world arrives through every channel physics offers, including smell.</p>
+  <aside class="notes">Section divider. ~8 minutes.</aside>
+</section>
+
+<section>
+  <h2>The sensor zoo</h2>
+  <div class="sensors">
+    <div class="s" style="--c:var(--cyan)"><b>👁 Light</b>RGB cameras · stereo &amp; depth / ToF · event cameras (µs latency) · thermal / IR · hyperspectral · structured light</div>
+    <div class="s" style="--c:var(--blue)"><b>📡 Range &amp; radio</b>LiDAR (millions of points/s) · radar (sees through fog, dust, rain) · ultrasonic · UWB · GNSS / GPS</div>
+    <div class="s" style="--c:var(--pink)"><b>✋ Touch</b>Tactile skins · fingertip sensors (GelSight-style) · force / torque at wrist &amp; joints · slip detection · pressure mats</div>
+    <div class="s" style="--c:var(--violet)"><b>🦴 Body (proprioception)</b>IMU (accel + gyro) · joint encoders · motor current = torque · temperature of motors · battery state</div>
+    <div class="s" style="--c:var(--lime)"><b>👂 Sound &amp; vibration</b>Microphone arrays (where is the voice, the breaking glass?) · ultrasound · accelerometers on machines (bearing wear)</div>
+    <div class="s" style="--c:var(--orange)"><b>👃 Smell &amp; chemistry</b>Electronic noses (gas sensor arrays, MOX / spectrometry) · gas leak &amp; smoke · VOCs in agriculture &amp; food · “e-tongue” for liquids</div>
+    <div class="s" style="--c:#f59e0b"><b>🌡 Environment</b>Temperature · humidity · barometric pressure · air quality · soil moisture · radiation · magnetometer</div>
+    <div class="s" style="--c:#34d399"><b>🔗 Fusion</b>None of these is enough alone. Calibrate, time-align and fuse into one state estimate.</div>
+  </div>
+  <p class="takeaway" style="font-size:.8em">Humans have ~5 senses. A robot can have 50. The hard part is turning them into one coherent picture of the world, fast.</p>
+  <div class="src">Taxonomy reference (Sensing layer: cameras, LiDAR, radar, depth/ToF, IMU, tactile, force/torque, audio, fusion) extended with chemical, thermal and environmental sensing used in agriculture, industrial safety and inspection.</div>
+  <aside class="notes">
+    Go around the zoo quickly, then dwell on the two that surprise people: smell (gas leaks, food ripeness, industrial safety, search-and-rescue) and proprioception (the robot's own body is a sensor; motor current tells you torque; this is the "state" input in every VLA).
+    Event cameras: pixels that fire on change, microsecond latency, no motion blur. Radar: the reason AVs still drive in fog.
+  </aside>
+</section>
+
+<section>
+  <h2>Why one sense is never enough</h2>
+  <div class="grid g3">
+    <div class="card"><span class="ic">🌫️</span><b>Cameras fail predictably</b>Fog, glare, darkness, reflections, transparent objects, occlusion. Radar and LiDAR fill the gaps; thermal sees people at night.</div>
+    <div class="card"><span class="ic">🤏</span><b>You cannot see a slip</b>Grasp stability lives in contact forces and tactile signals, not pixels. Dexterous manipulation is a touch problem as much as a vision problem.</div>
+    <div class="card"><span class="ic">🧪</span><b>Some things have no image</b>A methane leak, a ripe fruit, overheating bearings, a change in air pressure. Chemistry, vibration and thermal sensing detect what no camera can.</div>
+  </div>
+  <div class="grid g2" style="margin-top:.6em">
+    <div class="card"><b>Perception ≠ sensing</b>Sensing gives signals; perception gives <i>meaning</i>: objects, geometry, pose, maps (SLAM), and ultimately a <b>world model</b> that predicts what happens next. <span class="muted">(Lecture 2)</span></div>
+    <div class="card hi"><b>Frontier: learned multi-sensor fusion</b>Modern VLMs are camera-centric. Bringing touch, force, audio and proprioception into foundation models is an open and very active area.</div>
+  </div>
+  <div class="src">Taxonomy reference (“Sensor limitations”, “Perception &amp; Spatial Understanding”); Engineering Guide 2026 (“Robot state matters as much as camera input”).</div>
+  <aside class="notes">
+    Message: the field is currently vision-heavy because the internet gave us images for free. The physical world is not. Expect the next wave of progress to come from non-visual modalities and from fusion.
+  </aside>
+</section>
+
+<!-- ================= POINT 4: NOT ONLY ROBOTICS ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">Take-home #3</div>
+  <h1>It is <span class="acc">not only “robotics”</span></h1>
+  <p class="muted" style="font-size:.8em">Humanoids get the headlines. The market is everywhere atoms move.</p>
+  <aside class="notes">Section divider. ~6 minutes.</aside>
+</section>
+
+<section>
+  <h2>Where Physical AI shows up</h2>
+  <div class="apps">
+    <div class="a"><span>🚗</span><b>Autonomous vehicles</b>Cars, trucks, shuttles (Mobileye, Waymo). The most deployed Physical AI today.</div>
+    <div class="a"><span>🚁</span><b>Drones &amp; UAVs</b>Inspection, delivery, mapping, defense. Tens-of-watts compute budgets.</div>
+    <div class="a"><span>🏭</span><b>Smart factories</b>Industrial arms, AMRs, quality inspection, digital twins of whole plants.</div>
+    <div class="a"><span>📦</span><b>Logistics</b>Warehouse picking, palletizing, sorting: the first commercial home of learned manipulation.</div>
+    <div class="a"><span>🌾</span><b>Agriculture</b>Weeding, harvesting, soil and crop sensing, livestock monitoring.</div>
+    <div class="a"><span>🛰️</span><b>Earth observation &amp; space</b>Satellite imagery AI, planetary rovers, on-orbit servicing: Physical AI with no arms on the ground.</div>
+    <div class="a"><span>🏥</span><b>Healthcare</b>Surgical robotics, rehabilitation, exoskeletons, hospital logistics.</div>
+    <div class="a"><span>🏙️</span><b>Infrastructure &amp; buildings</b>Façade cleaning, pipe and bridge inspection, smart-building control, energy systems.</div>
+    <div class="a"><span>🧍</span><b>Humanoids &amp; service robots</b>Figure, Agility, Apptronik, Unitree, Mentee… the general-purpose bet.</div>
+    <div class="a"><span>🧪</span><b>Self-driving labs</b>Automated chemistry and biology: AI plans the experiment, robots run it.</div>
+    <div class="a"><span>🎮</span><b>Simulators &amp; world models</b>Isaac Sim, MuJoCo, CARLA, Cosmos, Genie: physical AI that lives in software and generates the data.</div>
+    <div class="a"><span>🛡️</span><b>Defense &amp; public safety</b>Autonomous ground / air / sea systems, search and rescue.</div>
+  </div>
+  <div class="src">Taxonomy reference (“Systems &amp; Applications”); Engineering Guide 2026 (company examples). Company names are illustrative, from public sources.</div>
+  <aside class="notes">
+    Make the point visually: 12 cells, one of them is humanoids. The AV industry has been doing Physical AI at scale for a decade and the vocabulary (perception, planning, control, sensor fusion, safety cases) came from there.
+    Also note the "no body" cells: earth observation and simulators. Physical AI includes reasoning about the physical world without touching it.
+  </aside>
+</section>
+
+<section>
+  <h2>Same loop, different bodies</h2>
+  <table class="t">
+    <tr><th></th><th>Sense</th><th>Model</th><th>Decide</th><th>Act</th><th>Hard constraint</th></tr>
+    <tr><td><b>Self-driving car</b></td><td>Cameras, radar, LiDAR, GNSS, IMU</td><td>HD map + dynamic scene</td><td>Trajectory planning</td><td>Steering, throttle, brake</td><td>Safety case, &lt;50 ms</td></tr>
+    <tr><td><b>Harvesting robot</b></td><td>RGB + hyperspectral, touch, soil &amp; VOC sensors</td><td>Plant &amp; fruit state</td><td>Ripe? reachable? grasp how?</td><td>Soft gripper, vehicle</td><td>Outdoor variability</td></tr>
+    <tr><td><b>Factory digital twin</b></td><td>Thousands of PLC &amp; vibration sensors</td><td>Simulated plant</td><td>Schedule, maintenance</td><td>Line speed, robot programs</td><td>Fidelity to reality</td></tr>
+    <tr><td><b>Humanoid</b></td><td>Cameras, IMU, joint encoders, tactile hands</td><td>Whole-body + scene</td><td>VLA policy</td><td>30–50 actuators, 50–1000 Hz</td><td>Balance + contact</td></tr>
+    <tr><td><b>Inspection drone</b></td><td>Camera, thermal, LiDAR, gas sensor</td><td>3D map + anomaly model</td><td>Coverage path</td><td>Rotors</td><td>Watts, wind, GNSS loss</td></tr>
+  </table>
+  <p class="takeaway" style="font-size:.8em">Learn the loop once; apply it to any embodiment. That is why one course can cover cars, farms and humanoids.</p>
+  <aside class="notes">
+    Reinforce the universality of the loop. Ask the audience to pick their own domain and fill the row mentally.
+  </aside>
+</section>
+
+<!-- ================= THE STACK ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">The spine of this course</div>
+  <h1>The Physical AI <span class="acc">stack</span></h1>
+  <p class="muted" style="font-size:.8em">Eight layers. Every company, paper and product you will hear about fits in one of them.</p>
+  <aside class="notes">Section divider. ~8 minutes. This is the mental model for the rest of the course.</aside>
+</section>
+
+<section>
+  <h2>The stack, bottom to top</h2>
+  <div class="stack">
+    <div class="layer" style="--c:var(--lime)"><span class="n">8</span><b>Systems &amp; applications</b><span class="ex">AVs, humanoids, drones, farms, factories, satellites, labs</span></div>
+    <div class="layer" style="--c:var(--orange)"><span class="n">7</span><b>Action &amp; control</b><span class="ex">Motion planning, whole-body control, servo loops, safety envelopes, actuators</span></div>
+    <div class="layer" style="--c:var(--violet)"><span class="n">6</span><b>Intelligence &amp; decision-making</b><span class="ex">VLAs, foundation policies, task planners, RL, LLM “brains”</span></div>
+    <div class="layer" style="--c:var(--pink)"><span class="n">5</span><b>World modeling</b><span class="ex">World models, digital twins, predictive simulation (Cosmos, Genie, Dreamer)</span></div>
+    <div class="layer" style="--c:var(--cyan)"><span class="n">4</span><b>Perception &amp; spatial understanding</b><span class="ex">Detection, segmentation, depth, SLAM, VLMs, sensor fusion</span></div>
+    <div class="layer" style="--c:var(--blue)"><span class="n">3</span><b>Sensing</b><span class="ex">Cameras, LiDAR, radar, tactile, IMU, audio, chemical, environmental</span></div>
+    <div class="layer" style="--c:#f59e0b"><span class="n">2</span><b>Development &amp; learning infrastructure</b><span class="ex">Simulators, datasets, teleoperation, training frameworks (Isaac, MuJoCo, LeRobot, OXE)</span></div>
+    <div class="layer" style="--c:#34d399"><span class="n">1</span><b>Computing infrastructure</b><span class="ex">Edge SoCs (CPU+GPU+NPU), real-time MCUs/FPGAs, datacenter accelerators, networking</span></div>
+  </div>
+  <div class="src">Layering follows the course taxonomy reference (“Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping”).</div>
+  <aside class="notes">
+    Read it bottom-up: silicon, then the tools to build and train, then the sense-model-decide-act layers, then applications. Lectures 2 through 5 each take a slice.
+    Foreshadow: on the Intel slide we will light up specific layers.
+  </aside>
+</section>
+
+<section>
+  <h2>Inside one robot: a hierarchy, not a chip</h2>
+  <div class="twocol">
+    <div class="hier">
+      <div style="--c:var(--violet);--w:100%"><b>Datacenter / fleet cloud</b> · training, replay, world-model generation, fleet analytics</div>
+      <div class="arrow">↓ models, logs ↑</div>
+      <div style="--c:var(--cyan);--w:88%"><b>Central robot SoC</b> · VLM / VLA, planning, perception (CPU + GPU + NPU)</div>
+      <div class="arrow">↓</div>
+      <div style="--c:var(--orange);--w:76%"><b>Real-time safety computer</b> · state estimation, limits, supervision, e-stop</div>
+      <div class="arrow">↓</div>
+      <div style="--c:var(--lime);--w:64%"><b>Distributed motor controllers</b> · current / torque / position loops, kHz</div>
+      <div class="arrow">↓ ↑</div>
+      <div style="--c:var(--muted);--w:52%">Sensors &amp; actuators</div>
+    </div>
+    <div class="small">
+      <p><b class="acc">The best chip to train a VLA is not the best chip to put inside a robot.</b></p>
+      <p>Training wants aggregate FLOPS, HBM, scale-out networking.</p>
+      <p>A robot wants <b>performance per watt</b>, predictable latency, sensor I/O, thermal headroom, functional safety, and the ability to keep working when the network drops.</p>
+      <p class="takeaway" style="font-size:.95em">Consensus 2026 architecture: a <b>foundation model wrapped around a hard real-time robotic kernel</b>.</p>
+    </div>
+  </div>
+  <div class="src">Engineering Guide 2026, “The semiconductor view” and “Does VLA replace the classical robotics stack?”.</div>
+  <aside class="notes">
+    This is the slide that connects AI to semiconductors. Two different markets: training (datacenter) and inference-in-a-body (edge). Classical robotics is not going away: safety, servo loops and geometry stay deterministic; the learned model sits above them.
+  </aside>
+</section>
+
+<section>
+  <h2>What the learned model replaces, and what it does not</h2>
+  <table class="t">
+    <tr><th>Classical component</th><th>Pressure from learned models</th><th>Likely 2026–2030 outcome</th></tr>
+    <tr><td>Object recognition / semantic perception</td><td><span class="org">Very high</span></td><td>Foundation-model based</td></tr>
+    <tr><td>Hand-coded task state machines</td><td><span class="org">Very high</span></td><td>Learned / LLM-planned</td></tr>
+    <tr><td>Grasp selection, local manipulation trajectories</td><td><span class="org">High</span></td><td>VLA / diffusion policies increasingly win</td></tr>
+    <tr><td>Navigation, localization, SLAM</td><td>Medium</td><td>Hybrid; geometry stays valuable</td></tr>
+    <tr><td>Collision checking</td><td>Low–medium</td><td>Learned proposals + classical verification</td></tr>
+    <tr><td>Hard safety envelopes</td><td><span class="lime">Low</span></td><td>Classical / formal methods remain</td></tr>
+    <tr><td>Motor current / torque servo loops</td><td><span class="lime">Very low</span></td><td>Deterministic real-time control persists</td></tr>
+    <tr><td>Emergency stop / functional safety</td><td><span class="lime">Very low</span></td><td>Must stay independent of generative uncertainty</td></tr>
+  </table>
+  <div class="src">Engineering Guide 2026, “Does VLA replace the classical robotics stack?”.</div>
+  <aside class="notes">
+    For managers: this table is the hiring and investment map. Perception and task logic are being eaten by foundation models; safety and control are not, and the interface between them is where many of the hard engineering problems live.
+  </aside>
+</section>
+
+<!-- ================= POINT 2: WHERE IS INTEL ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">Take-home #4</div>
+  <h1>Where is <span class="blue">Intel</span> in the stack?</h1>
+  <p class="muted" style="font-size:.8em">Public sources only. An honest map: strengths, gaps, and the opening.</p>
+  <aside class="notes">Section divider. ~8 minutes. Everything here is from public pages: intel.com, newsroom.intel.com, the public Engineering Guide and the PAPI platform survey in references.</aside>
+</section>
+
+<section>
+  <h2>Five strategies, one market</h2>
+  <div class="players">
+    <div class="p" style="--c:#76b900"><b>NVIDIA</b><i>Full vertical platform</i>CUDA → DGX → Omniverse / Isaac Sim → Cosmos → GR00T → Jetson / Thor. A product at nearly every layer; strongest developer funnel.</div>
+    <div class="p" style="--c:#4285f4"><b>Google DeepMind</b><i>Multimodal intelligence</i>Gemini Robotics 2 (2026): embodied-reasoning “brain” + VLA + on-device model. Partners with Boston Dynamics, Apptronik.</div>
+    <div class="p" style="--c:var(--pink)"><b>Physical Intelligence</b><i>General robot models</i>π0 → π0.7 (2026). Open implementations (openpi). Bets that data + flow-matching policies generalize.</div>
+    <div class="p" style="--c:var(--orange)"><b>Figure / humanoid makers</b><i>Vertically integrated body + data fleet</i>Helix 02 pixels-to-whole-body; BMW deployments. Agility, Apptronik, Unitree, Mentee.</div>
+    <div class="p" style="--c:var(--blue)"><b>Intel</b><i>Open, heterogeneous, low-power edge inference</i>Core Ultra (CPU + GPU + NPU) + OpenVINO Physical AI; x86 industrial host; Gaudi at the datacenter; Mobileye for AVs.</div>
+  </div>
+  <p class="small" style="margin-top:.6em">Plus: Hugging Face <b>LeRobot</b> (open tooling), Qualcomm &amp; Hailo &amp; AMD (edge silicon), Mobileye / Waymo / Tesla (AV stacks), ROS 2 (middleware).</p>
+  <div class="src">Engineering Guide 2026 (“Google, NVIDIA, PI and Figure represent four different strategies”; “Intel’s opportunity”). <a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA Cosmos 3</a> · <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Gemini Robotics 2</a> · <a href="https://www.pi.website/">PI</a> · <a href="https://www.figure.ai/news/helix-02">Helix 02</a>.</div>
+  <aside class="notes">
+    Frame Intel's position against the others' strategies rather than as "NVIDIA competitor". NVIDIA owns the training + simulation + developer funnel. Intel's public story is about where the model runs: inside the robot, on an integrated SoC, with an open deployment stack.
+  </aside>
+</section>
+
+<section>
+  <h2>Intel on the stack <span class="muted" style="font-size:.6em;font-weight:400">(public footprint, 2025–2026)</span></h2>
+  <div class="stack" style="font-size:.6em">
+    <div class="layer" style="--c:var(--lime)"><span class="n">8</span><b>Systems &amp; applications</b><span class="ex"><b class="blue">Mobileye</b> (Intel majority-owned, public company): ADAS / AV at scale; acquired <b>Mentee Robotics</b> humanoids (~$900M, Jan 2026)</span></div>
+    <div class="layer" style="--c:var(--orange)"><span class="n">7</span><b>Action &amp; control</b><span class="ex">x86 as industrial / robot host controller; FPGA-class deterministic control (historically Intel PSG, now Altera)</span></div>
+    <div class="layer intel" style="--c:var(--violet)"><span class="n">6</span><b>Intelligence &amp; decision-making</b><span class="ex"><b class="blue">OpenVINO Physical AI</b>: open-source runtime for robot policies / VLAs across CPU + GPU + NPU; camera, SO-101 &amp; WidowX integrations, ONNX backends. <span class="muted">Gap: no public Intel frontier robot foundation model.</span></span></div>
+    <div class="layer" style="--c:var(--pink)"><span class="n">5</span><b>World modeling</b><span class="ex"><span class="muted">Gap: no Omniverse / Cosmos equivalent.</span> Intel Labs co-created the open <b>CARLA</b> AV simulator (with CMU / Barcelona).</span></div>
+    <div class="layer intel" style="--c:var(--cyan)"><span class="n">4</span><b>Perception &amp; spatial understanding</b><span class="ex"><b class="blue">OpenVINO</b> for CV / VLM inference (mature, widely deployed). Movidius VPU lineage.</span></div>
+    <div class="layer" style="--c:var(--blue)"><span class="n">3</span><b>Sensing</b><span class="ex"><b>RealSense</b> depth cameras: spun out of Intel in July 2025 (Intel Capital invested in its $50M round), now independent.</span></div>
+    <div class="layer" style="--c:#f59e0b"><span class="n">2</span><b>Dev &amp; learning infra</b><span class="ex">OpenVINO model zoo &amp; tooling; LeRobot / ROS 2 integration via OpenVINO Physical AI</span></div>
+    <div class="layer intel" style="--c:#34d399"><span class="n">1</span><b>Computing infrastructure</b><span class="ex"><b class="blue">Core Ultra Series 3</b> edge SoC (CPU + GPU + NPU) positioned for robotics; <b>Gaudi 3</b> datacenter accelerator (128 GB HBM2e); Ethernet / networking; foundry &amp; advanced packaging</span></div>
+  </div>
+  <div class="src"><a href="https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/physical-ai.html">OpenVINO Physical AI</a> · <a href="https://newsroom.intel.com/artificial-intelligence/intel-core-ultra-series-3-for-edge-ai-robotics">Core Ultra Series 3 for edge AI &amp; robotics</a> · <a href="https://newsroom.intel.com/press-kit/enterprise-ai-products">Gaudi 3</a> · <a href="https://www.realsenseai.com/news-insights/news/realsense-completes-spin-out-from-intel-raises-50-million-to-accelerate-ai-powered-vision-for-robotics-and-biometrics/">RealSense spin-out</a> · <a href="https://ir.mobileye.com/news-releases/news-release-details/mobileye-acquire-mentee-robotics-accelerate-physical-ai">Mobileye–Mentee</a> · <a href="https://carla.org/">CARLA</a>.</div>
+  <aside class="notes">
+    Highlighted layers (blue outline) are where Intel has a concrete public product today: silicon (Core Ultra, Gaudi), perception inference (OpenVINO) and now the policy runtime (OpenVINO Physical AI).
+    Be straight about the gaps: no frontier robot foundation model, no end-to-end simulation ecosystem, RealSense is no longer Intel. Mobileye is the biggest Intel-adjacent Physical AI asset and it sits at the application layer.
+    Reminder: this course is public; keep to public sources when you add commentary.
+  </aside>
+</section>
+
+<section>
+  <h2>Strengths, gaps, and the opening <span class="muted" style="font-size:.6em;font-weight:400">(analyst view, public Engineering Guide 2026)</span></h2>
+  <div class="grid g3" style="font-size:.82em">
+    <div class="card" style="border-color:var(--lime)"><b class="lime">Strong</b>
+      • x86 robot / industrial host compute: huge software ecosystem, control + AI coexist<br>
+      • OpenVINO: mature deployment stack, now extends into a policy runtime<br>
+      • Integrated CPU + GPU + NPU: power-conscious heterogeneous execution fits service &amp; industrial robots</div>
+    <div class="card" style="border-color:var(--orange)"><b class="org">Gaps</b>
+      • No public frontier robot foundation model (vs. Gemini Robotics, GR00T, π-family)<br>
+      • No Isaac / Omniverse-style simulation ecosystem<br>
+      • Developer mindshare: CUDA + Jetson + Isaac + GR00T is a tight funnel<br>
+      • Sensor ownership weaker since RealSense spin-out</div>
+    <div class="card hi"><b class="acc">The opening</b>
+      • Make <b>open, heterogeneous, low-power robot inference</b> trivially easy: ONNX / PyTorch export, ROS 2 + LeRobot, common camera APIs<br>
+      • A vendor-neutral <b>safety runtime</b>: deterministic action limits, observability, fallback<br>
+      • Reference designs running useful 0.5B–7B VLAs inside robot thermal envelopes<br>
+      • Foundry + packaging for heterogeneous robot SoCs</div>
+  </div>
+  <p class="takeaway" style="font-size:.68em;margin-top:.5em">If VLA inference splits into a <b>compact on-device action model</b> + an occasionally-invoked <b>large reasoner</b> (as Google’s ER + VLA split suggests), integrated low-power edge SoCs become the natural home of the fast loop.</p>
+  <div class="src">Engineering Guide 2026, “Intel strength / weakness / opportunity matrix” (independent analysis, public). Edge-platform price/TOPS data: PAPI survey in <a href="../../references/PAPI/">references/PAPI</a>.</div>
+  <aside class="notes">
+    This is an outside analyst's view, cited as such. Use it to discuss, not to assert. The strategic bet in one sentence: NVIDIA owns where models are trained; the fight for where models run inside robots is open.
+    If asked about numbers: the PAPI survey in references lists public retail prices and NPU TOPS for ~30 edge platforms (Jetson, Core Ultra mini-PCs, Hailo HATs). Keep it to public figures.
+  </aside>
+</section>
+
+<!-- ================= REALITY CHECK ================= -->
+<section data-background-class="grad" data-background-color="#0b1020">
+  <div class="kicker">Calibration</div>
+  <h1>2026 <span class="acc">reality check</span></h1>
+  <p class="muted" style="font-size:.8em">Between the demo video and the deployed product there is a long road.</p>
+  <aside class="notes">Section divider. ~6 minutes.</aside>
+</section>
+
+<section>
+  <h2>How mature is it, really?</h2>
+  <table class="t" style="font-size:.54em">
+    <tr><th>Capability</th><th>2026 maturity</th><th>Why</th></tr>
+    <tr><td>Conventional object recognition</td><td><span class="lime">Widely deployed</span></td><td>Mature computer vision</td></tr>
+    <tr><td>Open-vocabulary perception (“find the thing that opens bottles”)</td><td><span class="lime">Production-ready</span></td><td>Modern VLMs ground language in images well</td></tr>
+    <tr><td>Warehouse picking of bounded item sets</td><td><span class="lime">Commercial</span></td><td>Constrained manipulation works; variety expanding</td></tr>
+    <tr><td>Natural-language robot commands</td><td><span class="org">Lab → early commercial</span></td><td>Robustness is task / environment dependent</td></tr>
+    <tr><td>Tabletop manipulation, few-demo task learning</td><td><span class="org">Lab → early commercial</span></td><td>Strong demos; reliability varies</td></tr>
+    <tr><td>Humanoid whole-body autonomy in factories</td><td><span class="org">Advanced prototype / pilots</span></td><td>Helix 02, Digit, Atlas; narrow workflows</td></tr>
+    <tr><td>Long-horizon autonomous planning</td><td><span class="pink">Research</span></td><td>Multi-minute demos exist; compounding error severe</td></tr>
+    <tr><td>General household robot</td><td><span class="pink">Research</span></td><td>Impressive demos, insufficient reliability evidence</td></tr>
+    <tr><td>Autonomous lifelong learning</td><td><span class="pink">Research</span></td><td>Safety, forgetting, online data quality unsolved</td></tr>
+  </table>
+  <p class="takeaway" style="font-size:.7em;margin-top:.5em">Always ask: <b>research benchmark, selected demo, unedited demo, customer pilot, paid deployment, or broadly replicated capability?</b> They are routinely conflated.</p>
+  <div class="src">Engineering Guide 2026, “Technology-readiness assessment”.</div>
+  <aside class="notes">
+    The question in the takeaway box is the single most useful tool for a manager evaluating a Physical AI pitch. Teach them to ask it.
+  </aside>
+</section>
+
+<section>
+  <h2>The 2026 frontier, in one line each</h2>
+  <div class="timeline">
+    <div style="--c:#4285f4"><i>Jul 2026</i><b>Gemini Robotics 2</b>Google DeepMind. Whole-body humanoid, three-model ecosystem (VLA + ER 2 + on-device).</div>
+    <div style="--c:var(--pink)"><i>Apr 2026</i><b>π0.7</b>Physical Intelligence. “Step-change” generalization claims; open ecosystem.</div>
+    <div style="--c:#76b900"><i>2026</i><b>GR00T 1.7 · Cosmos 3</b>NVIDIA. ~3B robot policy, ~40k h data; world model across text, video, sound, action.</div>
+    <div style="--c:var(--orange)"><i>2026</i><b>Helix 02</b>Figure. Pixels-to-whole-body humanoid; 4-minute dishwasher demo; BMW line.</div>
+    <div style="--c:var(--blue)"><i>2026</i><b>OpenVINO Physical AI · Core Ultra S3</b>Intel. Open policy runtime on CPU + GPU + NPU; 130+ companies evaluating Series 3 (Intel claim).</div>
+    <div style="--c:var(--lime)"><i>2026</i><b>LeRobot</b>Hugging Face. One open library spanning ACT, Diffusion Policy, π-family, GR00T, SmolVLA and cheap arms.</div>
+  </div>
+  <p class="small" style="margin-top:.7em">Two trajectories converging: <b>scale model knowledge</b> (start from a VLM, add robot data: RT-2, OpenVLA, π0) and <b>scale action modeling</b> (ACT, Diffusion Policy, flow matching). Leaders now do both.</p>
+  <div class="src">Company announcements as cited in the Engineering Guide 2026 source list; treat performance claims as vendor demonstrations.</div>
+  <aside class="notes">
+    Dates and numbers are company-reported. The structural point: the field moved from "one model per robot per task" (2020) to "foundation policies adapted with ~100 demos" (2024) to "whole-body humanoid policies and world models" (2026), in six years.
+  </aside>
+</section>
+
+<section>
+  <h2>A local note: Israel’s Physical AI ingredients</h2>
+  <div class="twocol">
+    <div class="small">
+      <p><b class="acc">Strong upstream:</b> computer vision, autonomous-vehicle expertise (Mobileye), defense autonomy, semiconductor design, startup density, academic robotics labs (Technion, TAU, Weizmann, BGU, Bar-Ilan…).</p>
+      <p><b class="org">Weaker downstream:</b> no large base of robot manufacturers generating a data flywheel at fleet scale.</p>
+      <p class="takeaway" style="font-size:.95em">Credible niche: <b>small, efficient, safety-aware robot intelligence at the edge</b>, not humanoid factory volume.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr;font-size:.85em">
+      <div class="card"><b>Mobileye → Mentee Robotics</b>Humanoids; acquisition announced Jan 2026, ~$900M; PoC deployments targeted 2026, series production 2028 (company targets).</div>
+      <div class="card"><b>Enigma</b>Robot-agnostic foundation models; reported $71M seed, Jul 2026.</div>
+      <div class="card"><b>Pickommerce · Skyline Robotics · Robotican</b>Applied Physical AI: logistics picking, façade cleaning, autonomous systems.</div>
+      <div class="card"><b>National AI compute</b>Israel Innovation Authority supercomputer-access program (2026).</div>
+    </div>
+  </div>
+  <div class="src"><a href="https://ir.mobileye.com/news-releases/news-release-details/mobileye-acquire-mentee-robotics-accelerate-physical-ai">Mobileye–Mentee</a> · <a href="https://innovationisrael.org.il/en/press_release/supercomputer-access-2026/">IIA supercomputer access</a> · Engineering Guide 2026, “Israel’s Physical AI ecosystem”.</div>
+  <aside class="notes">
+    Optional slide depending on audience; skip if short on time. Figures are from public press releases.
+  </aside>
+</section>
+
+<!-- ================= WRAP ================= -->
+<section data-background-class="grad">
+  <h2>Four things to take home</h2>
+  <div class="grid g2">
+    <div class="card hi"><span class="ic">①</span><b>A new problem space</b>Data must be generated, not scraped. Mistakes are irreversible. Real-time, multi-sensor, under physics, on a power budget. The loop is Sense → Model → Decide → Act.</div>
+    <div class="card hi"><span class="ic">②</span><b>Sensing ≫ vision</b>Range, touch, force, sound, chemistry, temperature, and the body’s own state. Fusion is the job. The field is vision-heavy only because images were free.</div>
+    <div class="card hi"><span class="ic">③</span><b>Not only robotics</b>AVs, drones, farms, factories, satellites, labs, buildings, simulators. Physical AI ⊃ Embodied AI ⊃ Robotics.</div>
+    <div class="card hi"><span class="ic">④</span><b>The stack, and Intel in it</b>Eight layers; “foundation model around a real-time kernel”. Intel’s public footprint: edge SoCs, OpenVINO (+ Physical AI runtime), Gaudi, Mobileye. Gaps: robot foundation model, simulation, mindshare. Opening: open, low-power, safe edge inference.</div>
+  </div>
+  <aside class="notes">Recap. Ask for one question per take-home if time permits.</aside>
+</section>
+
+<section>
+  <h2>Where the course goes next</h2>
+  <div class="grid g4" style="font-size:.95em">
+    <div class="card"><b>2 · Sensing, perception &amp; world models</b>Sensor physics, fusion, SLAM, VLMs, digital twins vs. simulators, Cosmos / Genie.</div>
+    <div class="card"><b>3 · Decision &amp; action: VLAs</b>RT-1 → RT-2 → OpenVLA → π0 → GR00T; action chunking; the hybrid learned + classical stack.</div>
+    <div class="card"><b>4 · The data bottleneck</b>Teleoperation, OXE / DROID, sim-to-real, human video, the robot-data flywheel.</div>
+    <div class="card"><b>5 · Compute, industry &amp; 2030</b>Edge vs. datacenter silicon, the player map, maturity, open questions.</div>
+  </div>
+  <p class="small" style="margin-top:.8em">Each later lecture may add an optional hands-on lab (e.g. run a VLM on a webcam; teleoperate a $300 arm with LeRobot).</p>
+  <p class="small">Full plan: <a href="../COURSE_PLAN.md">course/COURSE_PLAN.md</a> · Slides &amp; references: <a href="https://github.com/avisalmon/PhysicalAI">github.com/avisalmon/PhysicalAI</a></p>
+  <aside class="notes">Preview. Invite suggestions on which labs would be most useful for this audience.</aside>
+</section>
+
+<section>
+  <h2>Sources &amp; further reading</h2>
+  <div class="twocol" style="font-size:.55em">
+    <div>
+      <p><b class="acc">Course references (in repo)</b></p>
+      <ul>
+        <li><a href="../../references/VLM-VLA-Physical-AI-Engineering-Guide-2026.md">VLM / VLA / Physical AI Engineering Guide 2026</a> (primary source for models, data, maturity, Intel analysis)</li>
+        <li><a href="../../references/">Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping</a> (stack layers, sensors, applications)</li>
+        <li><a href="../../references/PAPI/">PAPI: Physical AI Platform Index</a> (edge-compute platform survey)</li>
+      </ul>
+      <p><b class="acc">Vendor &amp; ecosystem pages</b></p>
+      <ul>
+        <li><a href="https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/physical-ai.html">Intel OpenVINO Physical AI</a> · <a href="https://newsroom.intel.com/artificial-intelligence/intel-core-ultra-series-3-for-edge-ai-robotics">Core Ultra Series 3 for robotics</a></li>
+        <li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA Cosmos 3</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks">Isaac GR00T</a></li>
+        <li><a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Gemini Robotics 2</a> · <a href="https://www.figure.ai/news/helix-02">Figure Helix 02</a> · <a href="https://www.pi.website/">Physical Intelligence</a></li>
+        <li><a href="https://github.com/huggingface/lerobot">LeRobot</a> · <a href="https://github.com/openvla/openvla">OpenVLA</a> · <a href="https://github.com/Physical-Intelligence/openpi">openpi</a></li>
+      </ul>
+    </div>
+    <div>
+      <p><b class="acc">Papers to read first (★ from the Engineering Guide)</b></p>
+      <ul>
+        <li><a href="https://openai.com/index/clip/">CLIP</a> (2021) · <a href="https://deepmind.google/blog/tackling-multiple-tasks-with-a-single-visual-language-model/">Flamingo</a> (2022) · <a href="https://arxiv.org/abs/2301.12597">BLIP-2</a> (2023) · <a href="https://llava-vl.github.io/">LLaVA</a> (2023)</li>
+        <li><a href="https://palm-e.github.io/">PaLM-E</a> · <a href="https://say-can.github.io/">SayCan</a> (2022–23)</li>
+        <li><a href="https://robotics-transformer1.github.io/">RT-1</a> (2022) · <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2</a> (2023)</li>
+        <li><a href="https://tonyzhaozh.github.io/aloha/">ACT / ALOHA</a> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy</a> (2023)</li>
+        <li><a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a> (2023) · <a href="https://droid-dataset.github.io/">DROID</a> · <a href="https://octo-models.github.io/">Octo</a> (2024)</li>
+        <li><a href="https://www.physicalintelligence.company/blog/pi0">π0</a> (2024) · <a href="https://deepmind.google/research/publications/60474/">Genie</a> (2024)</li>
+      </ul>
+      <p class="muted" style="margin-top:1em">All content in this course is built from public sources. Corrections and pull requests welcome.</p>
+    </div>
+  </div>
+  <aside class="notes">Leave this slide up during Q&amp;A.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+Reveal.initialize({
+  hash:true, slideNumber:'c/t', width:1400, height:800, margin:0.06,
+  transition:'fade', backgroundTransition:'fade', controlsTutorial:false,
+  plugins:[RevealNotes, RevealHighlight]
+});
+</script>
+</body>
+</html>

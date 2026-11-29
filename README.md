@@ -2,7 +2,33 @@
 
 An open, public educational resource on **Physical AI**: the intersection of artificial intelligence with robotics, sensing, actuation, and the physical world.
 
-> 🚧 Work in progress. The course structure and content are being defined incrementally.
+> 🚧 Work in progress. See the [course plan](course/COURSE_PLAN.md) — a 5-lecture series for a mixed technical/management audience, delivered as web slides via GitHub Pages.
+
+## 🌐 Live site
+
+**https://avisalmon.github.io/PhysicalAI/**
+
+| Lecture | Status | Slides | Notes |
+|---|---|---|---|
+| 1. What is Physical AI? From tokens to torque | ✅ Available | [open](https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/) | [README](course/lecture-1-what-is-physical-ai/README.md) |
+| 2. Sensing, perception, and world models | planned | | |
+| 3. Decision and action: VLAs and robot foundation models | planned | | |
+| 4. The data bottleneck | planned | | |
+| 5. Compute, industry, and the road to 2030 | planned | | |
+
+## Repository layout
+
+```
+index.html                       Course landing page (GitHub Pages root)
+course/COURSE_PLAN.md            Syllabus and lecture design
+course/lecture-N-<slug>/         One folder per lecture: index.html (reveal.js deck) + README.md (speaker guide)
+references/                      Public source material and reading list
+```
+
+## Presenting
+
+Decks are [reveal.js](https://revealjs.com/) pages — open in any browser, no build step.
+`F` fullscreen · `S` speaker notes · `O` overview · `?` all shortcuts.
 
 ## Publishing policy
 

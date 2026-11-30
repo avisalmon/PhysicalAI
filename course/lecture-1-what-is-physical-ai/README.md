@@ -1,7 +1,7 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 37 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 38 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the six embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
@@ -24,9 +24,9 @@ By the end of the session the audience should be able to:
 | 19–27 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 13–15 |
 | 27–34 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 16–20 |
 | 34–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 21–25 |
-| 42–50 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, OpenVINO Physical AI clip (optional) | 26–30 |
-| 50–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 31–34 |
-| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 35–37 |
+| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side (Pi 5 / Jetson / Core Ultra / Ryzen AI / Dragonwing), OpenVINO Physical AI clip (optional) | 26–31 |
+| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 32–35 |
+| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 36–38 |
 
 If short on time, drop: the optional clips, the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
 

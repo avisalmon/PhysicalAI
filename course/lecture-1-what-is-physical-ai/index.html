@@ -278,11 +278,13 @@ html[data-theme=light] .layer .n{color:#fff}
       <div class="card" style="border-left:4px solid var(--orange)"><b>Robotics: one slice of embodied</b>Arms, humanoids, vacuum robots, warehouse carts, drones. The most visible slice, <b>not the whole</b>: vehicles, buildings, medical devices sit beside it.</div>
     </div>
   </div>
+  <p class="muted" style="font-size:.62em;margin:.5em 0 0;text-align:center"><b>Convention for this course:</b> we say <b class="acc">Physical AI</b> as the umbrella term, including embodied systems. The embodied, closed-loop case is where the course is heading, and where the field's hard problems are.</p>
   <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">references/</a>).</div>
   <aside class="notes">
     Walk the rings from the outside in, each with one example from the right-hand column. The outer ring is all of AI: the recipe is always learn from data, build a model, act on new data. Physical AI is the subset where the data comes from the physical world through sensors. Embodied AI is the subset that also acts back on the world, so its own action changes what it senses next. Robotics is one of the machines that implement that; important, but one slice. Point at the row inside the violet ring: vehicles, buildings and farms, medical devices and wearables are embodied AI too, and most of them are not robots.
     Where does pharma / medical sensing go? A startup that reads gas sensors in a toilet and gives a diagnosis is Physical AI (physical data) but not embodied (no actuation), so cyan ring, not violet.
     Where does a car go? Mobileye-style driver assistance is embodied: rich sensing, and actuation that is simple (steer, brake, accelerate). That simplicity is one reason cars matured before dexterous robots.
+    Terminology caveat: in the literature "embodied AI" usually means an agent with a body that learns through interaction (Brooks, Pfeifer), and some sources use embodied AI and Physical AI interchangeably. Our nesting is a course convention. To avoid the argument, we use Physical AI as the umbrella word throughout, and we aim at the embodied loop.
   </aside>
 </section>
 
@@ -310,6 +312,7 @@ html[data-theme=light] .layer .n{color:#fff}
       <div class="r" style="--c:var(--muted)">Digital AI</div><div></div>
       <div class="r" style="--c:var(--cyan)">Physical AI</div><div></div><div></div>
     </div>
+    <div class="muted" style="font-size:.55em;text-align:center;margin-top:.5em">From here on, “Physical AI” covers both right-hand branches; the embodied loop is the target.</div>
   </div>
   <aside class="notes">
     Run this as a 2-minute quiz; each click reveals the next case, the click after it reveals the call and the reason. The voice-assistant case is the one people argue about: the answer is that interrupting it changes what you say, not the world it learned from.

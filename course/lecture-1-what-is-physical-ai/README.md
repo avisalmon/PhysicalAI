@@ -1,7 +1,7 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 42 slides; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 42 slides plus one vertical backup under slide 2, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the six embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
@@ -19,7 +19,7 @@ By the end of the session the audience should be able to:
 
 | Min | Section | Slides |
 |----:|---------|--------|
-| 0–8 | Title, one-line story, four circles (AI ⊃ Physical ⊃ Embodied ⊃ Robotics) with examples, "is it Physical AI?" quiz, Helix 02 clip | 1–5 |
+| 0–8 | Title, one-line story (↓ backup: digital vs. physical AI timelines on one scale), four circles (AI ⊃ Physical ⊃ Embodied ⊃ Robotics) with examples, "is it Physical AI?" quiz, Helix 02 clip | 1–5 |
 | 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), compound-error chart, the loop, try-it-at-home examples, two loops two speeds, capability ladder, training data, π0 clip (optional) | 6–15 |
 | 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 16–18 |
 | 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 19–23 |

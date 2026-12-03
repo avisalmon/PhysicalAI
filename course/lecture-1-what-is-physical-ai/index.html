@@ -59,6 +59,30 @@ small,.small{font-size:.62em;color:var(--muted)}
 .vs .col{background:var(--bg2);border-radius:16px;padding:.7em 1em;font-size:.72em}
 .vs .col h3{margin:0 0 .4em}
 .vs .mid{align-self:center;font-weight:800;color:var(--orange);font-size:1.2em}
+/* to-scale twin timeline: digital above the axis, physical below */
+.tlx{position:relative;height:36em;margin:.5em 0 .4em;font-size:.5em}
+.tlx .axis{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--muted);opacity:.6}
+.tlx .dec{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:.85em;color:var(--ink);opacity:.7;background:var(--bg);padding:0 .3em}
+.tlx .band{position:absolute;height:50%;border-radius:6px 6px 0 0;opacity:.14}
+.tlx .band.up{bottom:50%;background:var(--cyan)}
+.tlx .band.dn{top:50%;border-radius:0 0 6px 6px;background:var(--orange)}
+.tlx .bandlbl{position:absolute;font-size:.8em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.tlx .bandlbl.up{top:0;color:var(--cyan)}
+.tlx .bandlbl.dn{bottom:0;color:var(--orange)}
+.tlx .lane{position:absolute;left:0;font-size:.9em;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.tlx .lane.up{top:0;color:var(--cyan)}.tlx .lane.dn{bottom:0;color:var(--orange)}
+.tlx .mk{position:absolute;width:8.2em;transform:translateX(-50%);text-align:center;line-height:1.15;--h:1.2em}
+.tlx .mk.l2{--h:5.2em}.tlx .mk.l3{--h:9.2em}
+.tlx .mk.up{bottom:50%;padding-bottom:var(--h)}.tlx .mk.dn{top:50%;padding-top:var(--h)}
+.tlx .mk::after{content:'';position:absolute;left:50%;width:2px;height:var(--h);background:var(--line)}
+.tlx .mk.up::after{bottom:0}.tlx .mk.dn::after{top:0}
+.tlx .mk::before{content:'';position:absolute;left:50%;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);z-index:2}
+.tlx .mk.up::before{bottom:-5px;background:var(--cyan)}.tlx .mk.dn::before{top:-5px;background:var(--orange)}
+.tlx .mk b{display:block;font-size:1.15em}.tlx .mk.up b{color:var(--cyan)}.tlx .mk.dn b{color:var(--orange)}
+.tlx .mk span{display:block;color:var(--ink)}
+.tlx .mk.edge{transform:translateX(-85%)}
+.tlx .today{position:absolute;top:0;bottom:0;left:100%;width:2px;background:var(--ink);opacity:.5}
+.tlx .today i{position:absolute;top:50%;left:.5em;transform:translateY(-50%);background:var(--bg);padding:.1em .3em;border-radius:4px;font-style:normal;font-weight:800;font-size:.85em;color:var(--ink);white-space:nowrap}
 table.t{font-size:.6em;border-collapse:collapse;width:100%}
 table.t th{color:var(--cyan);text-align:left;border-bottom:2px solid color-mix(in srgb,var(--cyan) 40%,transparent);padding:.3em .5em;font-weight:600}
 table.t td{border-bottom:1px solid var(--line);padding:.3em .5em;vertical-align:top}
@@ -162,6 +186,7 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 
 <!-- ================= HOOK ================= -->
+<section>
 <section data-background-class="grad">
   <div class="kicker">The one-line story</div>
   <h2>For 70 years, AI lived in a box.<br>Now it is <span class="acc">coming out</span>.</h2>
@@ -176,7 +201,51 @@ html[data-theme=light] .layer .n{color:#fff}
     Start with the contrast, and start by saying it is ONE field. Everything we learned in digital AI (train on data, build a model, run it) carries over. Digital AI reached a level where it is a genuinely good conversation partner; that journey took ~70 years and the last 10 were explosive. Physical AI is the same journey, in a bigger and harder space, and it is near the beginning: roughly where language models were around 2012-2017, before anyone imagined today's chat assistants.
     Two warnings for the room: (1) when people say "Physical AI" each one means something different; (2) the common shortcut "a CPU with an NPU plus some sensors" is a part of a part. We'll draw the real picture on the next slide.
     Key phrase to land: atoms vs. bits.
+    If someone asks "why 70 years?" or says "Physical AI is nothing new", press DOWN: the backup slide puts both timelines on one scale.
   </aside>
+</section>
+
+<!-- backup: two timelines on one scale (vertical slide, press DOWN) -->
+<section>
+  <div class="kicker">Backup · two timelines, one scale</div>
+  <h2>Physical AI is <span class="acc">not new</span>. Its <span class="org">take-off</span> is.</h2>
+  <p class="small muted" style="margin:0">Same axis for both. Above: digital AI, from the first artificial neuron to the chat assistant. Below: physical AI, from the first factory robot to today's robot foundation models.</p>
+  <div class="tlx">
+    <div class="lane up">Digital AI</div>
+    <div class="lane dn">Physical AI</div>
+    <div class="band up" style="left:81.8%;width:15.9%"></div>
+    <div class="bandlbl up" style="left:82.3%">digital take-off · 14 yrs</div>
+    <div class="band dn" style="left:93.2%;width:4.5%"></div>
+    <div class="bandlbl dn" style="left:92.6%;transform:translateX(-100%)">physical take-off · 4 yrs →</div>
+    <div class="axis"></div>
+    <div class="dec" style="left:11.4%">1950</div><div class="dec" style="left:34.1%">1970</div><div class="dec" style="left:56.8%">1990</div><div class="dec" style="left:79.5%">2010</div>
+    <div class="today" style="left:97.7%"><i>2026</i></div>
+
+    <div class="mk up l1" style="left:3.4%"><b>1943</b><span>neuron as logic (McCulloch &amp; Pitts)</span></div>
+    <div class="mk up l2" style="left:11.4%"><b>1950</b><span>Turing: “can machines think?”</span></div>
+    <div class="mk up l1" style="left:18.2%"><b>1956</b><span>Dartmouth: “AI” coined</span></div>
+    <div class="mk up l3" style="left:20.5%"><b>1958</b><span>Perceptron</span></div>
+    <div class="mk up l1" style="left:52.3%"><b>1986</b><span>backprop</span></div>
+    <div class="mk up l1" style="left:81.8%"><b>2012</b><span>AlexNet</span></div>
+    <div class="mk up l2" style="left:87.5%"><b>2017</b><span>Transformer</span></div>
+    <div class="mk up l1 edge" style="left:93.2%"><b>2022</b><span>ChatGPT</span></div>
+
+    <div class="mk dn l1" style="left:23.9%"><b>1961</b><span>Unimate, first factory robot</span></div>
+    <div class="mk dn l2" style="left:29.5%"><b>1966</b><span>Shakey, first reasoning mobile robot</span></div>
+    <div class="mk dn l1" style="left:44.3%"><b>1979</b><span>Stanford Cart crosses a room</span></div>
+    <div class="mk dn l1" style="left:64.8%"><b>1997</b><span>Sojourner drives on Mars</span></div>
+    <div class="mk dn l2" style="left:73.9%"><b>2005</b><span>DARPA Grand Challenge</span></div>
+    <div class="mk dn l1" style="left:86.4%"><b>2016</b><span>robots learn to grasp (arm farm)</span></div>
+    <div class="mk dn l2 edge" style="left:93.2%"><b>2022</b><span>RT-1</span></div>
+    <div class="mk dn l3 edge" style="left:94.3%"><b>2023</b><span>RT-2, first VLA</span></div>
+    <div class="mk dn l1 edge" style="left:95.5%"><b>2024</b><span>π0</span></div>
+  </div>
+  <p class="takeaway">Both fields are ~70 years old. Digital AI's explosive phase started in <b>2012</b>; Physical AI's started around <b>2022</b>. <b>Ten years behind</b> on the same curve, and that is where the opportunity is.</p>
+  <div class="src">Digital: McCulloch &amp; Pitts 1943 · Turing 1950 · Dartmouth 1956 · Rosenblatt 1958 · Rumelhart, Hinton &amp; Williams 1986 · AlexNet 2012 · Vaswani et al. 2017 · ChatGPT Nov 2022. Physical: Unimate at GM 1961 · SRI Shakey 1966 · Moravec's Stanford Cart 1979 · NASA Sojourner 1997 · DARPA Grand Challenge (Stanley) 2005 · Levine et al. arm farm 2016 · RT-1 2022 · RT-2 2023 · π0 2024. See <a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence">History of AI</a>, <a href="https://en.wikipedia.org/wiki/History_of_robots">History of robots</a>.</div>
+  <aside class="notes">
+    Backup only. Use it when someone says "Physical AI is nothing new" or challenges the "70 years" line. Both are right: robotics is as old as AI (Unimate 1961, Shakey 1966, only a few years after Dartmouth). The point of the slide is the two coloured bands. Digital AI's take-off, when data, compute and the right architecture lined up, started in 2012 and has had fourteen years. Physical AI's equivalent moment, large learned policies that transfer across tasks and robots, started around 2022 with RT-1 and the first VLA, and has had about four. Same curve, ten years behind. The "70 years" in the headline counts from Dartmouth 1956, the standard birth date of the field; count from 1943 and it is eighty, from backprop and it is forty. The number does not matter; the shape does.
+  </aside>
+</section>
 </section>
 
 <section>

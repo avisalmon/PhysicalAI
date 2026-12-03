@@ -660,6 +660,36 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 
 <section>
+  <div class="kicker" style="color:var(--cyan)">Chess-style learning, bicycle-style test</div>
+  <h2>Learn in a simulator, race on the floor <span class="muted" style="font-size:.6em;font-weight:400">· AWS DeepRacer</span></h2>
+  <div class="twocol" style="grid-template-columns:1.05fr 1fr;gap:1em;align-items:center">
+    <div>
+      <div class="stack" style="font-size:.6em;gap:.35em">
+        <div class="layer fragment" style="--c:var(--cyan);grid-template-columns:2.2em 1fr"><span class="n">1</span><span><b>Write a reward.</b> A few lines: stay near the centre line, keep speed, do not leave the track. No driving data at all.</span></div>
+        <div class="layer fragment" style="--c:var(--cyan);grid-template-columns:2.2em 1fr"><span class="n">2</span><span><b>Learn in the box.</b> PPO in a Gazebo simulator; the virtual car crashes thousands of times, free of charge, and converges in minutes to an hour.</span></div>
+        <div class="layer fragment" style="--c:var(--orange);grid-template-columns:2.2em 1fr"><span class="n">3</span><span><b>Copy the model to a 1/18-scale car.</b> One camera, <b>160 × 120 grey pixels at 15 fps</b>, inference on board (Intel Atom, OpenVINO). Same input the simulator produced.</span></div>
+        <div class="layer fragment" style="--c:var(--orange);grid-template-columns:2.2em 1fr"><span class="n">4</span><span><b>Race through the world.</b> Lighting, carpet texture, battery level, tyre grip: none of it was in the box. AWS calls the mismatch the <b>sim2real performance gap</b>.</span></div>
+      </div>
+      <div class="fragment" style="margin-top:.5em;font-size:.6em">
+        <span class="pill">560,000+ participants</span><span class="pill">150+ countries</span><span class="pill">finals live at re:Invent</span><span class="pill">one model, 18–22 s real lap vs ~35 s in sim</span>
+      </div>
+    </div>
+    <div>
+      <div class="vid" style="width:100%"><iframe data-src="https://www.youtube-nocookie.com/embed/xL34jRhg6ME" title="AWS DeepRacer League Championship Cup Final 2019" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <p class="small muted" style="margin:.4em 0 0;font-size:.5em;text-align:center">Video: AWS, “DeepRacer League Championship Cup Final 2019”, official channel. Requires internet.</p>
+    </div>
+  </div>
+  <p class="takeaway fragment" style="font-size:.7em;margin:.4em 0 0">The simulator gives you a million free mistakes. The floor gives you the truth. Closing that gap, by randomising lighting, textures and noise during training, is a whole sub-field.</p>
+  <div class="src" style="bottom:-3.2em">Balaji et al., arXiv:1911.01562 (lap times, domain randomisation); AWS DeepRacer FAQ and developer guide (hardware, 160×120 @ 15 fps, “sim2real performance gap”); AWS ML blog, Aug 2024 (560,000 participants, 150+ countries). League ended 2024, console closed Dec 2025, stack now open source: github.com/aws-solutions/deepracer-on-aws.</div>
+  <aside class="notes">
+    Concrete, cheap, and many people in the room may have raced one. Four clicks for the pipeline, then the pills, then the takeaway.
+    The point to land: steps 1–2 are the chess slide, a loop in a box, where reinforcement learning is comfortable. Steps 3–4 are the bicycle. The network was never shown a real photo, yet it drives, because the simulator reproduced the exact sensor (same resolution, same frame rate) and because training randomised what it could not reproduce exactly. The paper reports real laps of 18–22 s against about 35 s in simulation, so the gap works in both directions; the real car is not simply worse, it is different.
+    Why it matters for the rest of the course: every serious Physical AI effort today has a simulator in the loop (Isaac, MuJoCo, Genesis) for exactly this reason, and the sim2real gap is the recurring villain. Mention Intel: the car's inference ran on an Atom with OpenVINO; the same toolkit shows up later in the Intel section.
+    Play 30–60 s of the final if time allows; the crowd reaction is the pedagogical content.
+  </aside>
+</section>
+
+<section>
   <h2>The capability ladder</h2>
   <p class="small" style="margin-top:-.4em">Each rung adds a modality or a responsibility, and a new way to fail.</p>
   <div class="ladder">

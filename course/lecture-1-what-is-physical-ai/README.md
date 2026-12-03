@@ -1,15 +1,15 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 38 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 42 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the six embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
 
 By the end of the session the audience should be able to:
 
-1. Explain why Physical AI is a **new problem space** compared with text/image AI
-   (generated vs. scraped data, irreversible mistakes, hard real-time, multi-sensor, power budgets).
+1. Say what is **genuinely different** about Physical AI versus digital AI, and what is merely "the same, only more"
+   (more inputs/outputs, data collected not harvested, world-speed time **vs.** actions change the input, physical cost of mistakes, time-bounded planning).
 2. List sensing modalities **beyond vision** (range, touch, force, proprioception, sound, chemistry, environment) and say why fusion is necessary.
 3. Argue that Physical AI is **not only robotics** (AVs, drones, agriculture, factories, earth observation, self-driving labs, simulators).
 4. Draw the **eight-layer stack**, place the major players on it, and describe **Intel's public footprint** and gaps.
@@ -19,27 +19,33 @@ By the end of the session the audience should be able to:
 
 | Min | Section | Slides |
 |----:|---------|--------|
-| 0–6 | Title, one-line story, three circles (Physical ⊃ Embodied ⊃ Robotics), Helix 02 clip | 1–4 |
-| 6–19 | **#1 New problem space**: comparison table, compound-error chart, the loop, capability ladder, what training data looks like, π0 laundry clip (optional) | 5–12 |
-| 19–27 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 13–15 |
-| 27–34 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 16–20 |
-| 34–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 21–25 |
-| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side (Pi 5 / Jetson / Core Ultra / Ryzen AI / Dragonwing), OpenVINO Physical AI clip (optional) | 26–31 |
-| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 32–35 |
-| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 36–38 |
+| 0–8 | Title, one-line story, four circles (AI ⊃ Physical ⊃ Embodied ⊃ Robotics) with examples, "is it Physical AI?" quiz, Helix 02 clip | 1–5 |
+| 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), compound-error chart, the loop, try-it-at-home examples, two loops two speeds, capability ladder, training data, π0 clip (optional) | 6–15 |
+| 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 16–18 |
+| 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 19–23 |
+| 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 24–28 |
+| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side, OpenVINO Physical AI clip (optional) | 29–34 |
+| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 35–39 |
+| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 40–42 |
 
-If short on time, drop: the optional clips, the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
+**Pacing lesson from the dry run:** a discussion-heavy audience spent the whole hour on the first ten slides. If the room is
+talkative, run the **core path** only: 1–5, 7, 9–12, 17–18, 20, 25–26, 30–32, 36, 40. Everything else is backup or a second session.
+
+If short on time, drop: the optional clips, the detail table (slide 8), the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
+
+Phrases to avoid on stage (dry-run feedback): "new problem space" (sounds philosophical; say *what is the same, what is bigger, what is new*),
+"data must be generated" (say *harvested* for digital, *collected* for physical), and engineering-only analogies; use the bottle / shoelace / mandarin / thermostat examples.
 
 ## Embedded videos (official channels, YouTube)
 
 | Slide | Clip | Why |
 |------:|------|-----|
-| 4 | Figure, *Introducing Helix 02* | Hook: everything in the lecture is inside this clip |
-| 12 | Physical Intelligence, *Autonomous laundry folding* (π0) | Long-horizon manipulation, recovery (optional) |
-| 20 | Carbon Robotics, *High Density LaserWeeding* | Physical AI with no humanoid (optional) |
-| 23 | Boston Dynamics, *Atlas on a Roll: classical motor controls and whole-body RL* | The hybrid learned + classical stack |
-| 30 | Intel Software, *OpenVINO Physical AI* | Intel's public inference-in-the-robot story (optional) |
-| 33 | Google DeepMind, *Gemini Robotics 2 brings whole body intelligence* | Frontier demo; apply the maturity question (optional) |
+| 5 | Figure, *Introducing Helix 02* | Hook: everything in the lecture is inside this clip |
+| 15 | Physical Intelligence, *Autonomous laundry folding* (π0) | Long-horizon manipulation, recovery (optional) |
+| 23 | Carbon Robotics, *High Density LaserWeeding* | Physical AI with no humanoid (optional) |
+| 27 | Boston Dynamics, *Atlas on a Roll: classical motor controls and whole-body RL* | The hybrid learned + classical stack |
+| 34 | Intel Software, *OpenVINO Physical AI* | Intel's public inference-in-the-robot story (optional) |
+| 37 | Google DeepMind, *Gemini Robotics 2 brings whole body intelligence* | Frontier demo; apply the maturity question (optional) |
 
 Clips are lazy-loaded `youtube-nocookie.com` embeds. Pre-open the deck on the venue Wi-Fi, or skip them if offline.
 

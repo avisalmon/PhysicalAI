@@ -43,6 +43,11 @@ After the series, a participant can:
 - Where we are in 2026: open-vocabulary perception (deployed), tabletop manipulation (early-commercial), household autonomy (research).
 
 **Learning goals:** define Physical AI; sketch the stack; state why physical errors change the engineering problem.
+
+**Format note (after the first dry run):** a talkative room spends the full hour on the framing alone. Plan Lecture 1 as
+a 60-minute core (four circles with examples, "same-only-more vs. genuinely new", the loop, everyday examples) plus an
+optional second hour for the stack, Intel, and the maturity check. A half-day variant adds a safety / security /
+real-time module and a hands-on lab.
 **Reading:** Engineering Guide §Executive overview; Taxonomy Part 1 (intro).
 
 ### Lecture 2 — Sensing, perception, and world models

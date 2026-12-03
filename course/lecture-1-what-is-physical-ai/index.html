@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lecture 1 — What is Physical AI? From tokens to torque</title>
-<meta name="description" content="Physical AI course, Lecture 1: a big-picture overview. Why Physical AI is a new problem space, sensing beyond vision, why it is not only robotics, the technology stack, and where Intel sits in it.">
+<meta name="description" content="Physical AI course, Lecture 1: a big-picture overview. What is genuinely different about Physical AI versus digital AI, sensing beyond vision, why it is not only robotics, the technology stack, and where Intel sits in it.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
@@ -145,7 +145,7 @@ html[data-theme=light] .layer .n{color:#fff}
     <div class="card" style="font-size:.6em">
       <b>What you will take home today</b>
       <ol style="margin:.3em 0 0 1em">
-        <li>Why Physical AI is a <b style="display:inline">new problem space</b>, not “ChatGPT with arms”</li>
+        <li>What is <b style="display:inline">genuinely different</b> about Physical AI, and what is just “more”</li>
         <li>Sensing is <b style="display:inline">far more than vision</b></li>
         <li>Physical AI is <b style="display:inline">not only robotics</b></li>
         <li>The <b style="display:inline">technology stack</b>, and where <b style="display:inline">Intel</b> sits in it</li>
@@ -154,7 +154,7 @@ html[data-theme=light] .layer .n{color:#fff}
   </div>
   <aside class="notes">
     Welcome. This is the first of five ~1-hour sessions. Today is deliberately big-picture: no equations, no code. The goal is a shared vocabulary and a mental model (the stack) that every later lecture plugs into.
-    Four things I want you to remember, in this order: new problem space; sensing beyond vision; not only robots; the stack and Intel's place in it.
+    Four things I want you to remember, in this order: what is different (same-but-more vs. genuinely new); sensing beyond vision; not only robots; the stack and Intel's place in it.
     Everything in this deck is built from public sources; links are at the bottom of slides and in the final reading list.
   </aside>
 </section>
@@ -168,27 +168,55 @@ html[data-theme=light] .layer .n{color:#fff}
     <div class="mid">→</div>
     <div class="col" style="border:1px solid var(--cyan)"><h3>Physical AI</h3>Perceives, understands and <b>acts in the physical world</b>: robots, vehicles, machines, factories, farms, satellites.<br>The world <b>does</b> change when it is wrong.</div>
   </div>
-  <p class="takeaway fragment">Physical AI = AI that reasons about and acts on <b>atoms</b>, not only <b>bits</b>.</p>
+  <p class="takeaway fragment">Same AI idea, two spaces. <b>Digital AI</b> is already excellent. <b>Physical AI</b> is in kindergarten.<br><span class="small" style="color:inherit">Physical AI = AI that reasons about and acts on <b>atoms</b>, not only <b>bits</b>.</span></p>
   <div class="src">Framing follows the public taxonomy in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">course references</a>: “Digital AI” vs. “Physical AI”, and NVIDIA’s use of the term (<a href="https://www.nvidia.com/en-us/glossary/generative-physical-ai/">nvidia.com glossary</a>).</div>
   <aside class="notes">
-    Start with the contrast. Large language models consumed the internet, which was already digitized and free to copy. Physical AI has to deal with the messy, continuous, irreversible world: friction, lighting, a cup that tips.
-    Key phrase to land: atoms vs. bits. Physical AI is where AI meets physics, sensors and actuators.
+    Start with the contrast, and start by saying it is ONE field. Everything we learned in digital AI (train on data, build a model, run it) carries over. Digital AI reached a level where it is a genuinely good conversation partner; that journey took ~70 years and the last 10 were explosive. Physical AI is the same journey, in a bigger and harder space, and it is near the beginning: roughly where language models were around 2012-2017, before anyone imagined today's chat assistants.
+    Two warnings for the room: (1) when people say "Physical AI" each one means something different; (2) the common shortcut "a CPU with an NPU plus some sensors" is a part of a part. We'll draw the real picture on the next slide.
+    Key phrase to land: atoms vs. bits.
   </aside>
 </section>
 
 <section>
   <div class="kicker">A working definition</div>
-  <h2>Physical AI, Embodied AI, Robotics<br><span class="muted" style="font-size:.7em;font-weight:400">three circles, not one word</span></h2>
-  <div class="nested" style="margin-top:.4em">
-    <div style="--c:var(--cyan);left:0;top:0;width:95%;height:100%">Physical AI <span class="muted" style="font-weight:400;font-size:.85em">· any AI that perceives / models / acts on the physical world, even remotely (digital twins, earth observation, simulators, world models)</span></div>
-    <div style="--c:var(--violet);left:4%;top:28%;width:68%;height:66%">Embodied AI <span class="muted" style="font-weight:400;font-size:.85em">· an agent with a body: its actions change what it senses next</span></div>
-    <div style="--c:var(--orange);left:8%;top:56%;width:38%;height:34%">Robotics <span class="muted" style="font-weight:400;font-size:.85em">· the machines</span></div>
+  <h2 style="margin-bottom:.3em">Four circles, one field<br><span class="muted" style="font-size:.7em;font-weight:400">AI ⊃ Physical AI ⊃ Embodied AI ⊃ Robotics</span></h2>
+  <div class="twocol" style="grid-template-columns:1.05fr 1fr;gap:.9em">
+    <div class="nested" style="height:15em;margin-top:.2em">
+      <div style="--c:var(--muted);left:0;top:0;width:100%;height:100%">Artificial Intelligence <span style="font-weight:400;font-size:.85em">· learn from data, build a model, act</span></div>
+      <div style="--c:var(--cyan);left:3%;top:22%;width:94%;height:76%">Physical AI <span style="font-weight:400;font-size:.85em">· the data is the <b>physical world</b></span></div>
+      <div style="--c:var(--violet);left:7%;top:46%;width:80%;height:50%">Embodied AI <span style="font-weight:400;font-size:.85em">· it also <b>acts back</b> on that world</span></div>
+      <div style="--c:var(--orange);left:11%;top:70%;width:52%;height:24%">Robotics <span style="font-weight:400;font-size:.85em">· the machines</span></div>
+    </div>
+    <div class="grid" style="gap:.35em;font-size:.84em">
+      <div class="card" style="border-left:4px solid var(--muted)"><b>Digital AI (outside the cyan ring)</b>Chatbots, code assistants, image generators, <b>real-time voice chat</b>. The world is not touched.</div>
+      <div class="card" style="border-left:4px solid var(--cyan)"><b>Physical AI, not embodied</b>Odour / breath diagnostics from gas sensors, grid-load forecasting, satellite-imagery analysis, digital twins. Senses the world, <b>no actuation</b>.</div>
+      <div class="card" style="border-left:4px solid var(--violet)"><b>Embodied, not a robot</b>Underfloor-heating thermostat, irrigation valve, a car’s lane-keeping, a building’s HVAC. A body, a loop, <b>no arms</b>.</div>
+      <div class="card" style="border-left:4px solid var(--orange)"><b>Robotics</b>Arms, humanoids, vacuum robots, warehouse carts, drones, self-driving cars. The most visible slice, <b>not the whole</b>.</div>
+    </div>
   </div>
-  <p class="small" style="margin-top:.6em">Physical AI is <b>broader</b> than Embodied AI, which is broader than Robotics. A self-driving car, a drone, a smart factory, and an AI that reasons over satellite imagery are all Physical AI.</p>
+  <p class="takeaway" style="font-size:.74em;margin-top:.35em">“Physical AI = robots”, or “= an edge CPU with an NPU and some sensors”: each is <b>a part of a part</b>.</p>
   <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">references/</a>).</div>
   <aside class="notes">
-    People use these words interchangeably; they are not the same. Physical AI is the umbrella (NVIDIA popularised the term; the industry adopted it). Embodied AI implies a body and a sense-act loop. Robotics is the machines and their control.
-    This is point 4 in disguise: "not only robotics" starts with the definition.
+    Walk the rings from the outside in, each with one example from the right-hand column. The outer ring is all of AI: the recipe is always learn from data, build a model, act on new data. Physical AI is the subset where the data comes from the physical world through sensors. Embodied AI is the subset that also acts back on the world, so its own action changes what it senses next. Robotics is the machines that implement that; important, but one slice.
+    Where does pharma / medical sensing go? A startup that reads gas sensors in a toilet and gives a diagnosis is Physical AI (physical data) but not embodied (no actuation), so cyan ring, not violet.
+    Where does a car go? Mobileye-style driver assistance is embodied: rich sensing, and actuation that is simple (steer, brake, accelerate). That simplicity is one reason cars matured before dexterous robots.
+  </aside>
+</section>
+
+<section>
+  <h2>Quick calls: is it Physical AI? <span class="muted" style="font-size:.6em;font-weight:400">· ask the room</span></h2>
+  <table class="t" style="font-size:.66em">
+    <tr><th style="width:38%">Case</th><th style="width:14%">Call</th><th>Why</th></tr>
+    <tr><td>Real-time voice assistant that you can interrupt mid-sentence</td><td class="muted"><b>Digital</b></td><td>Audio in, audio out, nothing in the world changes. Interrupting it changes the input, not the world.</td></tr>
+    <tr><td>Toilet-mounted gas sensors that flag a health condition</td><td class="acc"><b>Physical AI</b></td><td>Learns from physical-world data. No actuation, so not embodied and not robotics.</td></tr>
+    <tr><td>Lane-keeping and emergency braking in a car</td><td class="vio"><b>Embodied</b></td><td>Senses the road, acts on it, and its action changes the next frame. Simple action space: steer, brake, accelerate.</td></tr>
+    <tr><td>Vacuum robot</td><td class="org"><b>Robotics</b></td><td>All four rings. Narrow task, mature because the task is narrow.</td></tr>
+    <tr><td>An LLM that answers questions from a physics textbook</td><td class="muted"><b>Digital</b></td><td>Text about the physical world is still text.</td></tr>
+    <tr><td>A laptop CPU with an NPU running a vision model on a webcam</td><td class="muted"><b>A component</b></td><td>Useful hardware for the Sense and Model boxes; by itself it is a part of a part, not the field.</td></tr>
+  </table>
+  <p class="takeaway fragment" style="font-size:.8em">The test: <b>does the model learn from the physical world, and does its output change that world?</b> Yes / yes is embodied. Yes / no is Physical AI. No / no is digital.</p>
+  <aside class="notes">
+    Run this as a 2-minute quiz; reveal the "Call" column line by line if you prefer. The voice-assistant case is the one people argue about: the answer is that interrupting it changes what you say, not the world it learned from.
   </aside>
 </section>
 
@@ -203,31 +231,63 @@ html[data-theme=light] .layer .n{color:#fff}
   </aside>
 </section>
 
-<!-- ================= POINT 1: NEW PROBLEM SPACE ================= -->
+<!-- ================= POINT 1: WHAT IS DIFFERENT ================= -->
 <section data-background-class="grad">
   <div class="kicker">Take-home #1</div>
-  <h1>It is a <span class="acc">new problem space</span></h1>
-  <p class="muted" style="font-size:.8em">Not “text AI, but with motors”. The rules of the game change.</p>
-  <aside class="notes">Section divider. Spend ~12 minutes on this section; it is the intellectual core.</aside>
+  <h1>What is actually <span class="acc">different</span>?</h1>
+  <p class="muted" style="font-size:.8em">Same AI recipe: learn from data, build a model, act on new data.<br>Part of Physical AI is <b>the same, only more</b>. Part of it is <b>genuinely new</b>.</p>
+  <aside class="notes">Section divider. Spend ~12 minutes on this section; it is the intellectual core. Avoid the phrase "new problem space": it sounds philosophical and loses people. Say instead: what is the same, what is bigger, what is new.</aside>
 </section>
 
 <section>
-  <h2>Text / image AI vs. Physical AI</h2>
-  <table class="t">
-    <tr><th style="width:22%"></th><th>Text &amp; image AI (LLMs, diffusion)</th><th>Physical AI</th></tr>
-    <tr><td><b>Where the data comes from</b></td><td>The internet, already digitized, free to copy</td><td>Must be <b>generated</b> by a $10k–$100k machine moving through the world, or by simulation</td></tr>
-    <tr><td><b>Data scale</b></td><td>Trillions of tokens</td><td>Largest open robot dataset: <b>~1M trajectories</b> (Open X-Embodiment, 22 robot types)</td></tr>
-    <tr><td><b>Cost of a mistake</b></td><td>Delete the token, regenerate</td><td>Broken glass, a damaged part, an injured person. <b>Irreversible</b></td></tr>
-    <tr><td><b>Time</b></td><td>Batch; latency is a UX issue</td><td><b>Hard real-time</b>: a 300 ms-old scene may already be wrong; AV loops &lt;10–50 ms</td></tr>
-    <tr><td><b>Inputs</b></td><td>One or two modalities, discrete</td><td>Dozens of continuous, noisy, asynchronous sensor streams + the body’s own state</td></tr>
-    <tr><td><b>Outputs</b></td><td>Symbols</td><td><b>Forces and motions</b> at 50–1000 Hz, under physics</td></tr>
-    <tr><td><b>Power budget</b></td><td>Datacenter: kilowatts per node</td><td>Drone / mobile robot: <b>tens of watts</b> total</td></tr>
-    <tr><td><b>Evaluation</b></td><td>Millions of instantly reproducible queries</td><td>Expensive, slow, often proprietary real-world trials</td></tr>
+  <h2 style="margin-bottom:.3em">Same, only more · <span class="org">vs.</span> · genuinely new</h2>
+  <div class="twocol" style="gap:.9em;font-size:.88em">
+    <div>
+      <div class="kicker" style="color:var(--cyan)">Same recipe, bigger numbers</div>
+      <div class="grid" style="gap:.4em">
+        <div class="card"><b>More inputs</b>Not one text stream: hundreds of sensor channels, continuous and noisy, plus the body’s own state.</div>
+        <div class="card"><b>More outputs</b>Not one token per step: dozens of joint / motor commands per step, at 50–1000 Hz.</div>
+        <div class="card"><b>Data is not free</b>Digital data was <b>harvested</b> from the internet. Physical data must be <b>collected</b> with instrumented hardware, in real time. No “all of the internet” for peeling an orange.</div>
+        <div class="card"><b>Time runs at world speed</b>You can read a transcript in a second. A live sensor stream arrives as fast as the world does, no faster.</div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker" style="color:var(--orange)">New: the loop closes through the world</div>
+      <div class="grid" style="gap:.4em">
+        <div class="card" style="border-color:var(--orange)"><b>1 · Your action changes your input</b>Summarising an article does not change the article. Unloading a dishwasher changes the dishwasher after every move. The “dataset” rewrites itself as you act.</div>
+        <div class="card" style="border-color:var(--orange)"><b>2 · Mistakes are physical</b>A wrong answer about Paris is a shrug. A wrong grip breaks the glass; a wrong brake hurts someone. Irreversible, so safety is part of the design, not a filter at the end.</div>
+        <div class="card" style="border-color:var(--orange)"><b>3 · Planning is time-bounded</b>How far ahead can you plan before the world has moved on? Too short: clumsy. Too long: planning on stale state. Short and long loops have to coexist.</div>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway" style="font-size:.74em;margin-top:.4em">Left column: expensive but familiar. Right column: <b>new</b>. The rest of this lecture is mostly about the right column.</p>
+  <div class="src">Engineering Guide 2026 (“The robot-data bottleneck”, “Closed-loop control is non-negotiable”, “Failure modes”); Taxonomy reference (Sense–Model–Decide–Act).</div>
+  <aside class="notes">
+    This slide replaces the dense table as the main message; the table is now backup detail.
+    Left: think about how an LLM was trained: take every sentence on the internet, hide the next word, let the model guess, correct it, repeat for months on thousands of GPUs. Now replace "sentence" with "sequence of motor states" and "next word" with "next action". Same recipe, at least the same scale, except nobody has the dataset, and the input and output are hundreds of channels instead of one.
+    Right: three things that have no equivalent in digital AI. (1) Acting changes the world you are sensing. (2) The cost of a mistake is in atoms. (3) Because of (1), how far ahead you plan is bounded by how fast the world changes under you.
+    Reinforcement learning note if asked: RL in the digital world (chess, Go) also closes a loop, but the board is discrete, fully observed and waits for you. Riding a bicycle is continuous, partly observed, and does not pause while you think. That is the difference between a loop in a box and a loop through the world.
+  </aside>
+</section>
+
+<section>
+  <h2 style="margin-bottom:.3em">Digital AI space vs. Physical AI space <span class="muted" style="font-size:.6em;font-weight:400">(the detail behind the previous slide)</span></h2>
+  <table class="t cmp" style="font-size:.56em">
+    <tr><th style="width:20%"></th><th style="width:34%">Digital AI space (LLMs, diffusion)</th><th>Physical AI space</th><th style="width:7%"></th></tr>
+    <tr><td><b>Where the data comes from</b></td><td><b>Harvested</b>: the internet, already digitized, free to copy</td><td>Must be <b>collected</b> by instrumented hardware moving through the world, or by simulation</td><td class="acc">more</td></tr>
+    <tr><td><b>Data scale</b></td><td>Trillions of tokens</td><td>Largest open robot dataset: <b>~1M trajectories</b> (Open X-Embodiment, 22 robot types)</td><td class="acc">more</td></tr>
+    <tr><td><b>Inputs</b></td><td>One or two modalities, discrete</td><td>Dozens of continuous, noisy, asynchronous sensor streams + the body’s own state</td><td class="acc">more</td></tr>
+    <tr><td><b>Outputs</b></td><td>Symbols, one token at a time</td><td><b>Forces and motions</b>, many channels per step, at 50–1000 Hz, under physics</td><td class="acc">more</td></tr>
+    <tr><td><b>Power budget</b></td><td>Datacenter: kilowatts per node</td><td>Drone / mobile robot: <b>tens of watts</b> total</td><td class="acc">more</td></tr>
+    <tr><td><b>Evaluation</b></td><td>Millions of instantly reproducible queries</td><td>Expensive, slow, often proprietary real-world trials</td><td class="acc">more</td></tr>
+    <tr><td><b>Does acting change the input?</b></td><td>No. The article you summarise stays the same</td><td><b>Yes.</b> Every action rewrites the scene you sense next</td><td class="org">new</td></tr>
+    <tr><td><b>Cost of a mistake</b></td><td>Delete the token, regenerate</td><td>Broken glass, a damaged part, an injured person. <b>Irreversible</b></td><td class="org">new</td></tr>
+    <tr><td><b>Time</b></td><td>Batch; latency is a UX issue</td><td><b>Hard real-time</b>: a 300 ms-old scene may already be wrong; planning horizon is bounded by how fast the world moves</td><td class="org">new</td></tr>
   </table>
   <div class="src">Sources: Engineering Guide 2026 (“The robot-data bottleneck”, “Failure modes”, “Evaluation”); <a href="https://robotics-transformer-x.github.io/">Open X-Embodiment</a>; Taxonomy reference (edge latency, power).</div>
   <aside class="notes">
-    Walk the table row by row. The two rows to emphasise: data (it must be generated, not scraped) and cost of mistakes (irreversibility). Those two drive almost every architectural decision in the field.
-    Mention that LLMs got a free lunch: humanity spent 30 years digitising text. Nobody digitised "how to fold a towel" as motor commands.
+    Backup detail; do not read every row. Point at the right-hand tag: six rows are "more", three rows are "new". The two rows to emphasise if you stop here: data (collected, not harvested) and "acting changes the input".
+    Mention that LLMs got a free lunch: humanity spent 30 years digitising text. Nobody digitised "how to tie a shoelace" as motor commands.
   </aside>
 </section>
 
@@ -266,17 +326,66 @@ html[data-theme=light] .layer .n{color:#fff}
 
 <section>
   <h2>The loop that defines the field</h2>
-  <div class="loop" style="--c:var(--cyan)"><span style="--c:var(--cyan)">Sense</span><i>→</i><span style="--c:var(--violet)">Model</span><i>→</i><span style="--c:var(--orange)">Decide</span><i>→</i><span style="--c:var(--lime)">Act</span><i>↺</i></div>
+  <div class="loop" style="--c:var(--cyan)"><span style="--c:var(--cyan)">Sense</span><i>→</i><span style="--c:var(--violet)">Model</span><i>→</i><span style="--c:var(--orange)">Decide</span><i>→</i><span style="--c:var(--lime)">Act</span><i style="color:var(--orange);font-size:.7em;font-weight:600">↺ the world changed<br>because of you</i></div>
   <div class="grid g4" style="font-size:.95em">
-    <div class="card"><b>Sense</b>Cameras, LiDAR, radar, touch, IMU, microphones, gas sensors… raw, noisy, asynchronous.</div>
+    <div class="card"><b>Sense</b>The <b>real world, in real time</b>: cameras, LiDAR, radar, touch, IMU, microphones, gas sensors… raw, noisy, asynchronous.</div>
     <div class="card"><b>Model</b>Where am I, what is around me, what will happen next (state estimation, maps, world models).</div>
-    <div class="card"><b>Decide</b>Task planning and policy: from “pick the red screwdriver” to a trajectory.</div>
-    <div class="card"><b>Act</b>Motors, grippers, wheels, actuators, at hundreds to thousands of Hz, with safety limits.</div>
+    <div class="card"><b>Decide</b>Task planning and policy: from “pick the red screwdriver” to a trajectory, for a horizon the world allows.</div>
+    <div class="card"><b>Act</b>Motors, grippers, wheels, valves, heaters, at hundreds to thousands of Hz, with safety limits.</div>
   </div>
-  <p class="takeaway">Closed loop is non-negotiable: <b>observe → act → observe again</b>. Your action changes your next observation. Nothing in text AI works like this.</p>
+  <p class="takeaway">Closed loop is non-negotiable: <b>observe → act → observe again</b>. Your action changes your next observation. Summarising an article never changed the article.</p>
   <div class="src">Taxonomy reference (Sense–Model–Decide–Act); Engineering Guide 2026 (“Closed-loop control is non-negotiable”).</div>
   <aside class="notes">
-    This loop is the organising principle. Every later lecture is one or two boxes in it: Lecture 2 = Sense + Model, Lecture 3 = Decide + Act, Lecture 4 = the data that trains the boxes, Lecture 5 = the compute that runs them.
+    This loop is the organising principle. Simplest instance: underfloor heating. Sense the room is cold, model how fast it warms, decide to heat, act, and the room you sense next is a different room. Same four boxes in a humanoid, with many more channels.
+    Every later lecture is one or two boxes in it: Lecture 2 = Sense + Model, Lecture 3 = Decide + Act, Lecture 4 = the data that trains the boxes, Lecture 5 = the compute that runs them.
+  </aside>
+</section>
+
+<section>
+  <h2>Try it at home <span class="muted" style="font-size:.6em;font-weight:400">· everyday tasks that are still research problems</span></h2>
+  <div class="grid g3" style="font-size:1em">
+    <div class="card"><span class="ic">🍾</span><b>Lift a bottle</b>You guess its weight, grip, and <b>correct within milliseconds</b> when it is lighter than expected. Estimate → act → feel → re-estimate, at reflex speed.</div>
+    <div class="card"><span class="ic">🍊</span><b>Peel a mandarin</b>Pressure, texture, temperature at the fingertips; the fruit changes shape after every move. There is no internet of “how it feels”.</div>
+    <div class="card"><span class="ic">👟</span><b>Tie a shoelace</b>Deformable object, two hands, occluded by your own fingers, dozens of micro-corrections. A VLM can describe it; acting on it is another discipline.</div>
+    <div class="card"><span class="ic">🗑️</span><b>Open a trash bag</b>Friction, static cling, thin film: physics you never think about. Each attempt changes the bag.</div>
+    <div class="card"><span class="ic">🌡️</span><b>Underfloor heating</b>Sense cold → model the room → decide → heat → the room is now different. The whole loop, with one sensor and one actuator.</div>
+    <div class="card"><span class="ic">🚗</span><b>Drive a car</b>Rich sensing, but actuation is only <b>steer, brake, accelerate</b>. One reason driver assistance matured years before dexterous hands.</div>
+  </div>
+  <p class="takeaway" style="font-size:.8em;margin-top:.5em">Ask of each: where would the training data come from, and what happens when the first attempt is slightly wrong?</p>
+  <aside class="notes">
+    Use two or three of these live, not all six. The bottle is the best one: everybody has lifted a bottle they thought was full. Your brain mis-estimated, your hand jerked, and a correction happened faster than conscious thought. That correction is a fast loop running under a slow plan.
+    The car is the counter-example that explains the industry: sensing is as rich as any robot, but the action space is tiny, so the problem got tractable earlier.
+    The thermostat shows that the loop itself is simple; what makes a humanoid hard is hundreds of channels, deformable objects, and the cost of being wrong.
+  </aside>
+</section>
+
+<section>
+  <h2>Two loops, two speeds</h2>
+  <div class="twocol" style="gap:1em">
+    <div>
+      <div class="kicker" style="color:var(--cyan)">A loop in a box vs. a loop through the world</div>
+      <div class="vs" style="grid-template-columns:1fr auto 1fr;gap:.5em">
+        <div class="col"><h3>♟ Chess</h3>Discrete, fully observed, and the board <b>waits</b> while you think. Reinforcement learning solved it in the digital space.</div>
+        <div class="mid">vs</div>
+        <div class="col" style="border:1px solid var(--orange)"><h3 style="color:var(--orange)">🚲 Bicycle</h3>Continuous, partly observed, and it <b>does not pause</b>. Think too long and you are on the ground.</div>
+      </div>
+      <p class="small" style="margin-top:.6em">Both close a loop. Only one closes it through physics, in real time.</p>
+    </div>
+    <div>
+      <div class="kicker" style="color:var(--orange)">So the body runs several loops at once</div>
+      <div class="grid" style="gap:.4em">
+        <div class="card" style="border-left:4px solid var(--lime)"><b>Reflex · milliseconds</b>Hand off the thorn before the brain knows. Brake, keep lane, catch a slipping grip. Small, fast, near the sensors and motors.</div>
+        <div class="card" style="border-left:4px solid var(--orange)"><b>Safety · simple and dumb on purpose</b>Bump sensor, torque limit, e-stop. Deterministic. Allowed to override the clever model.</div>
+        <div class="card" style="border-left:4px solid var(--violet)"><b>Plan · seconds to minutes</b>Route to the destination, order of the dishes, the next chess move. Big model, may run far from the body.</div>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway" style="font-size:.8em;margin-top:.5em">A chess robot can take 30 s per move. A braking decision cannot. Physical AI is the art of running <b>both</b> in one body (we draw the hardware for this in “Inside one robot”).</p>
+  <div class="src">Engineering Guide 2026 (“Does VLA replace the classical robotics stack?”); classical hierarchical control (servo loop / supervisor / planner).</div>
+  <aside class="notes">
+    Answers the usual question "but reinforcement learning already closes a loop". Yes, in a box. Chess waits for you; the bicycle does not.
+    The consequence is multi-rate control: a fast, small loop near sensors and actuators (reflex), a deliberately simple safety layer that may override everything, and a slow, heavy planner that may even live on a server. The human analogy: your hand leaves the thorn before your cortex is informed.
+    This is the conceptual version of the hierarchy slide later ("Inside one robot: a hierarchy, not a chip"): kHz motor loops, a real-time safety computer, a central SoC, and the cloud.
   </aside>
 </section>
 
@@ -511,7 +620,7 @@ t = 12.400 s
   </div>
   <div class="src">Engineering Guide 2026, “The semiconductor view” and “Does VLA replace the classical robotics stack?”.</div>
   <aside class="notes">
-    This is the slide that connects AI to semiconductors. Two different markets: training (datacenter) and inference-in-a-body (edge). Classical robotics is not going away: safety, servo loops and geometry stay deterministic; the learned model sits above them.
+    This is the slide that connects AI to semiconductors. It is the hardware version of "Two loops, two speeds": reflex = motor controllers and the safety computer, plan = the central SoC and the cloud. Two different markets: training (datacenter) and inference-in-a-body (edge). Classical robotics is not going away: safety, servo loops and geometry stay deterministic; the learned model sits above them.
   </aside>
 </section>
 
@@ -674,6 +783,7 @@ t = 12.400 s
   <div class="src">Engineering Guide 2026, “Technology-readiness assessment”.</div>
   <aside class="notes">
     The question in the takeaway box is the single most useful tool for a manager evaluating a Physical AI pitch. Teach them to ask it.
+    Calibration line: we are impressed by an arm that slowly places a cup because our expectations are low, the way we were impressed by the first chat assistants in 2022 and now find those answers clumsy. In language-model terms, Physical AI is somewhere around 2012-2017: the recipe exists, the scale and the data do not yet. The ocean is still blue.
   </aside>
 </section>
 
@@ -729,7 +839,7 @@ t = 12.400 s
 <section data-background-class="grad">
   <h2>Four things to take home</h2>
   <div class="grid g2">
-    <div class="card hi"><span class="ic">①</span><b>A new problem space</b>Data must be generated, not scraped. Mistakes are irreversible. Real-time, multi-sensor, under physics, on a power budget. The loop is Sense → Model → Decide → Act.</div>
+    <div class="card hi"><span class="ic">①</span><b>Same recipe, new loop</b>Same AI, bigger space: more inputs, more outputs, data collected not harvested. Genuinely new: your action changes your input, mistakes are physical, planning is time-bounded.</div>
     <div class="card hi"><span class="ic">②</span><b>Sensing ≫ vision</b>Range, touch, force, sound, chemistry, temperature, and the body’s own state. Fusion is the job. The field is vision-heavy only because images were free.</div>
     <div class="card hi"><span class="ic">③</span><b>Not only robotics</b>AVs, drones, farms, factories, satellites, labs, buildings, simulators. Physical AI ⊃ Embodied AI ⊃ Robotics.</div>
     <div class="card hi"><span class="ic">④</span><b>The stack, and Intel in it</b>Eight layers; “foundation model around a real-time kernel”. Intel’s public footprint: edge SoCs, OpenVINO (+ Physical AI runtime), Gaudi, Mobileye. Gaps: robot foundation model, simulation, mindshare. Opening: open, low-power, safe edge inference.</div>

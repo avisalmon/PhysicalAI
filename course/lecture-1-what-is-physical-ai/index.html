@@ -102,7 +102,7 @@ html[data-theme=light] .layer .n{color:#fff}
 .loop span{background:var(--bg2);border:2px solid var(--c);border-radius:999px;padding:.35em 1em}
 .loop i{color:var(--muted);font-style:normal}
 .nested{position:relative;height:9.5em;font-size:.7em}
-.nested div{position:absolute;border-radius:28px;border:2px solid var(--c);padding:.4em .9em;color:var(--c);font-weight:800;background:color-mix(in srgb,var(--c) 6%,transparent)}
+.nested div{box-sizing:border-box;position:absolute;border-radius:28px;border:2px solid var(--c);padding:.4em .9em;color:var(--c);font-weight:800;background:color-mix(in srgb,var(--c) 6%,transparent)}
 .foot{position:absolute;bottom:.4em;left:1em;font-size:.4em;color:var(--muted)}
 .reveal .takeaway{background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 14%,transparent),color-mix(in srgb,var(--cyan) 3%,transparent));padding:.5em 1em;border-radius:12px;font-size:.9em;margin-top:.8em}
 .reveal .slides section .fragment.appear{opacity:0}.reveal .slides section .fragment.appear.visible{opacity:1}
@@ -252,7 +252,7 @@ html[data-theme=light] .layer .n{color:#fff}
   <div class="kicker">A working definition</div>
   <h2 style="margin-bottom:.3em">Four circles, one field<br><span class="muted" style="font-size:.7em;font-weight:400">AI ⊃ Physical AI ⊃ Embodied AI ⊃ Robotics</span></h2>
   <div class="twocol" style="grid-template-columns:1.05fr 1fr;gap:.9em">
-    <div class="nested" style="height:15em;margin-top:.2em">
+    <div class="nested" style="height:22em;margin-top:.2em">
       <div style="--c:var(--muted);left:0;top:0;width:100%;height:100%">Artificial Intelligence <span style="font-weight:400;font-size:.85em">· learn from data, build a model, act</span></div>
       <div style="--c:var(--cyan);left:3%;top:22%;width:94%;height:76%">Physical AI <span style="font-weight:400;font-size:.85em">· the data is the <b>physical world</b></span></div>
       <div style="--c:var(--violet);left:7%;top:46%;width:80%;height:50%">Embodied AI <span style="font-weight:400;font-size:.85em">· it also <b>acts back</b> on that world</span></div>

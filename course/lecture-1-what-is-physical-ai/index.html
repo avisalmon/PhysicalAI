@@ -170,6 +170,16 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
 .smx .d{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;vertical-align:middle;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
 .smx .h{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;vertical-align:middle;border:2.5px solid var(--c);box-sizing:border-box;opacity:.85}
 .smx .o{display:inline-block;width:.35em;height:.35em;border-radius:50%;vertical-align:middle;background:var(--line)}
+.smx [data-tip]{position:relative;cursor:help}
+.smx [data-tip]:hover{z-index:50}
+.smx th[data-tip]::after{font-size:.8em;font-weight:400}
+.smx [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + .5em);transform:translate(-50%,.3em);width:19em;padding:.55em .7em;background:var(--bg2);color:var(--strong);border:1.5px solid var(--c);border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:1em;font-weight:400;line-height:1.3;text-align:left;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40}
+.smx [data-tip]:hover::after{opacity:1;transform:translate(-50%,0)}
+.smx tr>[data-tip]:nth-child(2)::after{left:0;transform:translate(0,.3em)}
+.smx tr>[data-tip]:nth-child(2):hover::after{transform:none}
+.smx tr>[data-tip]:last-child::after{left:auto;right:0;transform:translate(0,.3em)}
+.smx tr>[data-tip]:last-child:hover::after{transform:none}
+.smx tr:first-child [data-tip]::after,.smx tr:nth-child(2) [data-tip]::after{bottom:auto;top:calc(100% + .5em)}
 .smx td small{display:block;color:var(--muted);font-size:.78em;line-height:1.15;margin-top:.12em}
 .hier{font-size:.6em;display:flex;flex-direction:column;gap:.25em;align-items:center}
 .hier div{width:var(--w);background:var(--bg2);border:1.5px solid var(--c);border-radius:10px;padding:.35em .8em;text-align:center}
@@ -968,75 +978,75 @@ t = 12.400 s
   <table class="smx">
     <tr>
       <th class="lay"></th>
-      <th class="who fragment" data-fragment-index="1" style="--c:#76b900">NVIDIA<i>Full vertical platform</i></th>
-      <th class="who fragment" data-fragment-index="2" style="--c:#4285f4">Google DeepMind<i>Multimodal brain</i></th>
-      <th class="who fragment" data-fragment-index="3" style="--c:var(--pink)">Physical Intelligence<i>General robot models</i></th>
-      <th class="who fragment" data-fragment-index="4" style="--c:var(--orange)">Figure &amp; humanoid makers<i>Body + brain + data fleet</i></th>
-      <th class="who fragment" data-fragment-index="5" style="--c:var(--blue)">Intel<i>Open, low-power edge inference</i></th>
+      <th class="who fragment" data-tip="Sell every layer except the robot and the sensor: chips, simulation, world models, robot models, perception. The platform play." data-fragment-index="1" style="--c:#76b900">NVIDIA<i>Full vertical platform</i></th>
+      <th class="who fragment" data-tip="Build the best brain and put it in other people’s bodies." data-fragment-index="2" style="--c:#4285f4">Google DeepMind<i>Multimodal brain</i></th>
+      <th class="who fragment" data-tip="One general robot model across many embodiments, open-sourced to seed adoption." data-fragment-index="3" style="--c:var(--pink)">Physical Intelligence<i>General robot models</i></th>
+      <th class="who fragment" data-tip="Own the body, the brain and the data fleet. Vertical and closed." data-fragment-index="4" style="--c:var(--orange)">Figure &amp; humanoid makers<i>Body + brain + data fleet</i></th>
+      <th class="who fragment" data-tip="Be where the model runs: open, low-power inference on integrated edge silicon." data-fragment-index="5" style="--c:var(--blue)">Intel<i>Open, low-power edge inference</i></th>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--lime)"><span class="n">8</span>Systems &amp; apps</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>via Apptronik, Boston Dynamics</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Figure 02 / 03 at BMW; Agility, Unitree, Mentee</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Mobileye (AVs), majority-owned</small></td>
+      <td class="fragment" data-tip="NVIDIA sells to robot makers; it does not ship robots or end applications itself." data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
+      <td class="fragment" data-tip="No Google robots. Gemini Robotics ships into partners’ bodies: Apptronik Apollo, Boston Dynamics Atlas, Agility Digit." data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>via Apptronik, Boston Dynamics</small></td>
+      <td class="fragment" data-tip="Research-first lab; licenses models to robot makers rather than shipping products." data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-tip="Figure 02 / 03 humanoids on the BMW Spartanburg line and in home pilots. Same play: Agility (Digit), Unitree, Mentee Robotics." data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Figure 02 / 03 at BMW; Agility, Unitree, Mentee</small></td>
+      <td class="fragment" data-tip="Mobileye (Intel majority-owned, public company): ADAS and autonomous driving at scale; acquired Mentee Robotics (humanoids) in Jan 2026." data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Mobileye (AVs), majority-owned</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--orange)"><span class="n">7</span>Action &amp; control</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="h"></span><small>Isaac Lab policies</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>on-device model</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>action head only</small></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>whole-body control, own actuators</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>x86 host controller</small></td>
+      <td class="fragment" data-tip="Isaac Lab trains control policies by RL in simulation; they run on partners’ robots. NVIDIA builds no actuators." data-fragment-index="1" style="--c:#76b900"><span class="h"></span><small>Isaac Lab policies</small></td>
+      <td class="fragment" data-tip="Gemini Robotics On-Device: a compact model that runs on the robot for low-latency control. The actuators belong to the partner." data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>on-device model</small></td>
+      <td class="fragment" data-tip="The action head of π emits joint trajectories; the motor servo loops still come from the robot vendor." data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>action head only</small></td>
+      <td class="fragment" data-tip="Designs its own actuators, hands and whole-body controller. The whole motor stack is in-house." data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>whole-body control, own actuators</small></td>
+      <td class="fragment" data-tip="x86 as the real-time host controller in industrial robots; deterministic control historically via Intel FPGAs (now Altera)." data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>x86 host controller</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--violet)"><span class="n">6</span>Intelligence</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>GR00T</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini Robotics 2</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="d"></span><small>π0 → π0.7, openpi</small></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Helix 02</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>OpenVINO Physical AI runs others’ models</small></td>
+      <td class="fragment" data-tip="GR00T: open robot foundation model family (VLA) for humanoids, released with weights and fine-tuning recipes." data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>GR00T</small></td>
+      <td class="fragment" data-tip="Gemini Robotics 2: Gemini-based VLA with reasoning and whole-body intelligence. The brain is the whole strategy." data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini Robotics 2</small></td>
+      <td class="fragment" data-tip="π0 → π0.5 → π0.7: general robot models trained across many robot types. openpi releases weights and code." data-fragment-index="3" style="--c:var(--pink)"><span class="d"></span><small>π0 → π0.7, openpi</small></td>
+      <td class="fragment" data-tip="Helix (now Helix 02): in-house VLA with a slow reasoning system and a fast control system, running on onboard GPUs." data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Helix 02</small></td>
+      <td class="fragment" data-tip="OpenVINO Physical AI: open runtime for running others’ robot policies and VLAs on CPU + GPU + NPU. No Intel frontier robot model." data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>OpenVINO Physical AI runs others’ models</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--pink)"><span class="n">5</span>World modeling</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Cosmos, Omniverse</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Genie</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="o"></span></td>
+      <td class="fragment" data-tip="Cosmos: world foundation models that generate and predict video of physical scenes. Omniverse: the physics simulation platform underneath." data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Cosmos, Omniverse</small></td>
+      <td class="fragment" data-tip="Genie: generative world models that produce playable 3D environments from a prompt, used as training grounds." data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Genie</small></td>
+      <td class="fragment" data-tip="No separate world model; prediction is implicit inside the policy." data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-tip="No public world model; Figure learns from real teleoperation data rather than generated worlds." data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
+      <td class="fragment" data-tip="No Omniverse / Cosmos equivalent. Intel Labs co-created the open CARLA driving simulator." data-fragment-index="5" style="--c:var(--blue)"><span class="o"></span></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--cyan)"><span class="n">4</span>Perception &amp; spatial</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac ROS, Metropolis</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini VLM</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>inside the VLA</small></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>inside Helix</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>OpenVINO CV / VLM inference</small></td>
+      <td class="fragment" data-tip="Isaac ROS: GPU-accelerated perception packages for ROS 2 (depth, SLAM, detection). Metropolis: vision AI for cameras and factories." data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac ROS, Metropolis</small></td>
+      <td class="fragment" data-tip="Gemini itself is the vision-language model: scene understanding, spatial reasoning and pointing come from the base model." data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini VLM</small></td>
+      <td class="fragment" data-tip="Perception is the VLM backbone inside the VLA, not a standalone product." data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>inside the VLA</small></td>
+      <td class="fragment" data-tip="Perception lives inside Helix; there is no separate perception product." data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>inside Helix</small></td>
+      <td class="fragment" data-tip="OpenVINO: mature, widely deployed inference toolkit for CV and VLM models on Intel hardware. Movidius VPU lineage." data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>OpenVINO CV / VLM inference</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:var(--blue)"><span class="n">3</span>Sensing</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own sensor suite</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>RealSense, spun out 2025</small></td>
+      <td class="fragment" data-tip="No NVIDIA sensors; partners’ cameras and LiDARs feed Jetson." data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
+      <td class="fragment" data-tip="No sensor products." data-fragment-index="2" style="--c:#4285f4"><span class="o"></span></td>
+      <td class="fragment" data-tip="No sensors; uses off-the-shelf cameras on partner arms." data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-tip="Own camera, depth and force sensor suite, integrated into the body." data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own sensor suite</small></td>
+      <td class="fragment" data-tip="RealSense depth cameras, spun out of Intel in 2025 as an independent company (Intel Capital invested in its round)." data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>RealSense, spun out 2025</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:#f59e0b"><span class="n">2</span>Dev &amp; learning infra</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac Sim, Isaac Lab</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>MuJoCo</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>openpi, own data collection</small></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own teleop data fleet</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Robotics AI Suite, OpenVINO tooling, LeRobot / ROS 2 hooks</small></td>
+      <td class="fragment" data-tip="Isaac Sim (simulation, synthetic data) and Isaac Lab (RL / imitation learning framework): the default training funnel for the field." data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac Sim, Isaac Lab</small></td>
+      <td class="fragment" data-tip="MuJoCo: the open-source physics engine (acquired 2021, now free) used across robotics research." data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>MuJoCo</small></td>
+      <td class="fragment" data-tip="openpi (open training and fine-tuning code) plus a large in-house teleoperation data effort across dozens of robots." data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>openpi, own data collection</small></td>
+      <td class="fragment" data-tip="A fleet of robots doing teleoperation and autonomous runs produces proprietary training data. The moat is the data, not the tools." data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own teleop data fleet</small></td>
+      <td class="fragment" data-tip="Robotics AI Suite (open source: ROS 2 samples, perception and manipulation libraries, benchmarks), OpenVINO model zoo, LeRobot / ROS 2 integrations." data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Robotics AI Suite, OpenVINO tooling, LeRobot / ROS 2 hooks</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:#34d399"><span class="n">1</span>Compute</td>
-      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Jetson Thor, DGX</small></td>
-      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>TPU, datacenter only</small></td>
-      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>Core Ultra (CPU+GPU+NPU), Gaudi</small></td>
+      <td class="fragment" data-tip="Jetson Thor: the computer inside the robot. DGX: datacenter training. CUDA ties the two together." data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Jetson Thor, DGX</small></td>
+      <td class="fragment" data-tip="TPUs train Gemini in Google datacenters; nothing for the robot’s own compute." data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>TPU, datacenter only</small></td>
+      <td class="fragment" data-tip="Buys compute (NVIDIA GPUs); builds none." data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-tip="Runs on NVIDIA GPUs onboard; no silicon of its own." data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
+      <td class="fragment" data-tip="Core Ultra edge SoCs (CPU + GPU + NPU) positioned for robots; Gaudi accelerators for datacenter training." data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>Core Ultra (CPU+GPU+NPU), Gaudi</small></td>
     </tr>
   </table>
   <p class="small muted" style="margin-top:.25em;font-size:.46em"><span class="smx" style="font-size:1em"><span class="d" style="--c:var(--muted)"></span></span>&nbsp;shipping product at this layer &nbsp;·&nbsp; <span class="smx" style="font-size:1em"><span class="h" style="--c:var(--muted)"></span></span>&nbsp;partial, or through partners &nbsp;·&nbsp; also in the market: Hugging Face LeRobot (open tooling), Qualcomm, Hailo, AMD (edge silicon), Waymo, Tesla (AV stacks), ROS 2 (middleware).</p>

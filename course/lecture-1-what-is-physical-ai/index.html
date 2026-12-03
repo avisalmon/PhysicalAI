@@ -28,6 +28,7 @@ html[data-theme=light] .reveal .slide-background{background-color:var(--bg)}
 html[data-theme=light] .reveal .slide-background-content{opacity:.16!important}
 .theme-btn{position:fixed;top:14px;right:14px;z-index:60;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;opacity:.6;transition:opacity .2s}
 .theme-btn:hover{opacity:1}
+.home-btn{right:62px;font-size:18px}
 .reveal{font-family:var(--r-main-font);color:var(--ink)}
 .reveal .slides{text-align:left;}
 .reveal h1,.reveal h2,.reveal h3{font-family:var(--r-heading-font);font-weight:800;letter-spacing:-.02em;text-transform:none;line-height:1.1;color:var(--strong)}
@@ -128,6 +129,7 @@ html[data-theme=light] .layer .n{color:#fff}
 </script>
 </head>
 <body>
+<button class="theme-btn home-btn" id="homeBtn" title="Back to first slide (H)" aria-label="Back to first slide">⌂</button>
 <button class="theme-btn" id="themeBtn" title="Toggle light / dark (T)" aria-label="Toggle light or dark theme">☾</button>
 <div class="reveal">
 <div class="slides">
@@ -913,6 +915,9 @@ Reveal.initialize({
   btn.addEventListener('click',toggle);
   Reveal.addKeyBinding({keyCode:84,key:'T',description:'Toggle light / dark theme'},toggle);
   paint();
+  function home(){Reveal.slide(0,0)}
+  document.getElementById('homeBtn').addEventListener('click',home);
+  Reveal.addKeyBinding({keyCode:72,key:'H',description:'Back to first slide'},home);
 })();
 </script>
 </body>

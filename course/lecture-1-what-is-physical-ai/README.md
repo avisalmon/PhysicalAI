@@ -1,7 +1,7 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 42 slides; press `S` for speaker notes, `T` to switch light / dark). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 42 slides; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the six embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals

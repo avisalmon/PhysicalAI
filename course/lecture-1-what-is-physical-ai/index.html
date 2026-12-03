@@ -354,6 +354,38 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 </section>
 
+<section>
+  <h2 style="margin-bottom:.2em">Three acronyms, one letter apart <span class="muted" style="font-size:.6em;font-weight:400">· vocabulary for the hour</span></h2>
+  <p class="small" style="margin-top:0">Same recipe each time: a big transformer trained on data. What changes is what goes in and what comes out.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:1em;margin-top:.6em">
+    <div class="card fragment" data-fragment-index="1" style="--c:var(--muted);border-top:4px solid var(--muted)">
+      <b style="font-size:1.5em">LLM</b>
+      <span class="muted">Large Language Model</span><br>
+      <span style="font-size:1.1em"><b>words</b> → <b>words</b></span><br><br>
+      Reads and writes text. ChatGPT, Claude, Gemini in a chat window.<br>
+      <span class="muted">Knows a lot. Cannot see the room.</span>
+    </div>
+    <div class="card fragment" data-fragment-index="2" style="border-top:4px solid var(--cyan)">
+      <b style="font-size:1.5em;color:var(--cyan)">VLM</b>
+      <span class="muted">Vision-Language Model</span><br>
+      <span style="font-size:1.1em"><b>pixels + words</b> → <b>words</b></span><br><br>
+      Looks at an image or video and answers in text: “the mug is left of the laptop”, boxes, points.<br>
+      <span class="muted"><b>Describes.</b> Still no hands.</span>
+    </div>
+    <div class="card hi fragment" data-fragment-index="3" style="border-top:4px solid var(--violet)">
+      <b style="font-size:1.5em;color:var(--violet)">VLA</b>
+      <span class="muted">Vision-Language-Action model</span><br>
+      <span style="font-size:1.1em"><b>pixels + words + body state</b> → <b>actions</b></span><br><br>
+      Same kind of network, but the output is motor commands: joint targets, gripper, wheel speeds. Helix, π0, RT-2, GR00T.<br>
+      <span class="muted"><b>Acts.</b> The model is now inside the physical loop.</span>
+    </div>
+  </div>
+  <p class="takeaway fragment" data-fragment-index="4" style="margin-top:.8em">One letter, M → A, moves the model from <b>talking about</b> the world to <b>changing</b> it. Everything hard in this course lives in that letter.</p>
+  <aside class="notes">
+    Define before use: VLM and VLA appear on the next slides and are only fully placed on the capability ladder later. Build one card per click. The Helix video we just saw is a VLA (its S2 is a VLM, its S1 is the action model). Two more words will come up: "policy" means any function from observation to action, learned or not; "world model" means a model that predicts what happens next, covered in Lecture 2.
+  </aside>
+</section>
+
 <!-- ================= POINT 1: WHAT IS DIFFERENT ================= -->
 <section data-background-class="grad">
   <div class="kicker">Take-home #1</div>

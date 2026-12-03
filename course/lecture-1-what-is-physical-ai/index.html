@@ -98,6 +98,7 @@ html[data-theme=light] .layer .n{color:#fff}
 .ladder .step{flex:1;background:var(--bg2);border-radius:10px;padding:.6em .6em;min-height:var(--h)}
 .ladder .step b{display:block;color:var(--c);font-size:1.15em;margin-bottom:.3em}
 .pill{display:inline-block;background:var(--line);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
+.sota{display:block;margin-top:.45em;padding-top:.35em;border-top:1px dashed var(--border,#334);font-size:.82em;color:var(--muted)}.sota b{display:inline;color:var(--lime);font-weight:700;margin:0}
 .loop{display:flex;justify-content:space-between;align-items:center;font-size:.9em;font-weight:800;margin:.6em 0}
 .loop span{background:var(--bg2);border:2px solid var(--c);border-radius:999px;padding:.35em 1em}
 .loop i{color:var(--muted);font-style:normal}
@@ -504,20 +505,22 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 
 <section>
-  <h2>Try it at home <span class="muted" style="font-size:.6em;font-weight:400">· everyday tasks that are still research problems</span></h2>
-  <div class="grid g3" style="font-size:1em">
-    <div class="card"><span class="ic">🍾</span><b>Lift a bottle</b>You guess its weight, grip, and <b>correct within milliseconds</b> when it is lighter than expected. Estimate → act → feel → re-estimate, at reflex speed.</div>
-    <div class="card"><span class="ic">🍊</span><b>Peel a mandarin</b>Pressure, texture, temperature at the fingertips; the fruit changes shape after every move. There is no internet of “how it feels”.</div>
-    <div class="card"><span class="ic">👟</span><b>Tie a shoelace</b>Deformable object, two hands, occluded by your own fingers, dozens of micro-corrections. A VLM can describe it; acting on it is another discipline.</div>
-    <div class="card"><span class="ic">🗑️</span><b>Open a trash bag</b>Friction, static cling, thin film: physics you never think about. Each attempt changes the bag.</div>
-    <div class="card"><span class="ic">🌡️</span><b>Underfloor heating</b>Sense cold → model the room → decide → heat → the room is now different. The whole loop, with one sensor and one actuator.</div>
-    <div class="card"><span class="ic">🚗</span><b>Drive a car</b>Rich sensing, but actuation is only <b>steer, brake, accelerate</b>. One reason driver assistance matured years before dexterous hands.</div>
+  <h2 style="margin-bottom:.3em">Try it at home <span class="muted" style="font-size:.6em;font-weight:400">· everyday tasks that are still research problems</span></h2>
+  <div class="grid g3" style="font-size:.82em;gap:.5em">
+    <div class="card"><span class="ic">🍾</span><b>Lift a bottle</b>You guess its weight, grip, and <b>correct within milliseconds</b> when it is lighter than expected. Estimate → act → feel → re-estimate, at reflex speed.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> fingertips that feel ~3 g (Figure 03) or 1 mN (Meta Digit 360). Sensors are near human; the millisecond grip correction on unknown objects is not.</span></div>
+    <div class="card"><span class="ic">🍊</span><b>Peel a mandarin</b>Pressure, texture, temperature at the fingertips; the fruit changes shape after every move. There is no internet of “how it feels”.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> a dual-arm robot peeled a banana end to end (Univ. of Tokyo, T-RO 2024), after many human demos, slowly. Nobody peels a mandarin yet.</span></div>
+    <div class="card"><span class="ic">👟</span><b>Tie a shoelace</b>Deformable object, two hands, occluded by your own fingers, dozens of micro-corrections. A VLM can describe it; acting on it is another discipline.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> ALOHA Unleashed (DeepMind 2024) ties a bow on a shoe, two arms, from large-scale demos. One shoe, one lace type, one skill.</span></div>
+    <div class="card"><span class="ic">🗑️</span><b>Close a trash bag</b>Gather a thin, slippery rim with two hands, twist, tie a knot that holds: deformable, occluded, and every grab reshapes the bag.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> π0.5 (2025) cleans kitchens and bedrooms in homes it never saw; knotting a bag closed is still slow and unreliable, no published score.</span></div>
+    <div class="card"><span class="ic">🌡️</span><b>Underfloor heating</b>Sense cold → model the room → decide → heat → the room is now different. The whole loop, with one sensor and one actuator.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> the mature one. RL cooling control saved 9–13% energy in two live Google/Trane facilities (2022). Deployed, narrow, and cooling rather than heating.</span></div>
+    <div class="card"><span class="ic">🚗</span><b>Drive a car</b>Rich sensing, but actuation is only <b>steer, brake, accelerate</b>. One reason driver assistance matured years before dexterous hands.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> Waymo, 271M rider-only miles by mid-2026, fewer injury crashes per mile than human benchmarks. Geofenced to mapped cities.</span></div>
   </div>
   <p class="takeaway" style="font-size:.8em;margin-top:.5em">Ask of each: where would the training data come from, and what happens when the first attempt is slightly wrong?</p>
+  <div class="src fragment" data-fragment-index="1">Best-in-class: <a href="https://www.figure.ai/news/introducing-figure-03">Figure 03</a>, <a href="https://ai.meta.com/blog/fair-robotics-open-source/">Digit 360</a>; <a href="https://arxiv.org/abs/2203.09749">Kim et al., banana peeling</a>; <a href="https://aloha-unleashed.github.io/">ALOHA Unleashed</a>; <a href="https://arxiv.org/abs/2504.16054">π0.5</a>; <a href="https://arxiv.org/abs/2211.07357">DeepMind/Trane cooling RL</a>; <a href="https://waymo.com/safety/impact/">Waymo safety hub</a>. Company figures are self-reported.</div>
   <aside class="notes">
     Use two or three of these live, not all six. The bottle is the best one: everybody has lifted a bottle they thought was full. Your brain mis-estimated, your hand jerked, and a correction happened faster than conscious thought. That correction is a fast loop running under a slow plan.
     The car is the counter-example that explains the industry: sensing is as rich as any robot, but the action space is tiny, so the problem got tractable earlier.
     The thermostat shows that the loop itself is simple; what makes a humanoid hard is hundreds of channels, deformable objects, and the cost of being wrong.
+    One click reveals "Robots today" on all six: the honest state of the art. Pattern to point out: sensors are close to human (3 g fingertips), single skills exist after heavy per-task training (banana, shoelace), the two mature ones are the ones with a tiny action space (heating, driving). The bag has no published result at all.
   </aside>
 </section>
 

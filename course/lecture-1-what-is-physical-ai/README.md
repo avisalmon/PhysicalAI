@@ -1,7 +1,7 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 44 slides plus two vertical backups, under slide 2 and under the Helix clip, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 45 slides plus two vertical backups, under slide 2 and under the Helix clip, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the seven embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
@@ -24,12 +24,12 @@ By the end of the session the audience should be able to:
 | 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 18–20 |
 | 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 21–25 |
 | 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip | 26–29 |
-| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side, OpenVINO Physical AI clip (optional) | 30–35 |
-| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 36–40 |
-| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 41–43 |
+| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, the game of AI on the edge (memory, bandwidth, TOPS, price & power), edge compute side by side, OpenVINO Physical AI clip (optional) | 30–36 |
+| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 37–41 |
+| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 42–44 |
 
 **Pacing lesson from the dry run:** a discussion-heavy audience spent the whole hour on the first ten slides. If the room is
-talkative, run the **core path** only: 1–5, 7, 9–12, 16, 19–20, 22, 27–28, 31–33, 37, 41. Everything else is backup or a second session.
+talkative, run the **core path** only: 1–5, 7, 9–12, 16, 19–20, 22, 27–28, 31–33, 38, 42. Everything else is backup or a second session.
 
 If short on time, drop: the optional clips, the detail table (slide 8), the Israel slide and "same loop, different bodies".
 

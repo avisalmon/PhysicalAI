@@ -103,6 +103,16 @@ html[data-theme=light] .layer .n{color:#fff}
 .loop i{color:var(--muted);font-style:normal}
 .nested{position:relative;height:9.5em;font-size:.7em}
 .nested div{box-sizing:border-box;position:absolute;border-radius:28px;border:2px solid var(--c);padding:.4em .9em;color:var(--c);font-weight:800;background:color-mix(in srgb,var(--c) 6%,transparent)}
+.fc{display:grid;grid-template-columns:auto 4.5em auto 4.5em auto;grid-template-rows:auto 1.1em auto;align-items:center;justify-content:center;font-size:.62em;margin-top:.7em;column-gap:0;row-gap:0}
+.fc .q{border:2px solid var(--text);border-radius:10px;padding:.4em .9em;font-weight:700;text-align:center;background:var(--bg2)}
+.fc .r{border:2px solid var(--c);color:var(--c);border-radius:999px;padding:.3em 1em;font-weight:800;text-align:center;justify-self:center;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.fc .h{position:relative;height:2px;background:var(--muted);width:100%}
+.fc .h::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left-color:var(--muted)}
+.fc .h b,.fc .v b{position:absolute;color:var(--muted);font-size:.85em;font-weight:700}
+.fc .h b{left:50%;transform:translateX(-50%);top:-1.5em}
+.fc .v{position:relative;width:2px;height:100%;background:var(--muted);justify-self:center}
+.fc .v::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--muted)}
+.fc .v b{left:.6em;top:-.1em}
 .foot{position:absolute;bottom:.4em;left:1em;font-size:.4em;color:var(--muted)}
 .reveal .takeaway{background:linear-gradient(90deg,color-mix(in srgb,var(--cyan) 14%,transparent),color-mix(in srgb,var(--cyan) 3%,transparent));padding:.5em 1em;border-radius:12px;font-size:.9em;margin-top:.8em}
 .reveal .slides section .fragment.appear{opacity:0}.reveal .slides section .fragment.appear.visible{opacity:1}
@@ -287,7 +297,20 @@ html[data-theme=light] .layer .n{color:#fff}
     <tr class="fragment" data-fragment-index="8"><td>An LLM that answers questions from a physics textbook</td><td class="muted fragment" data-fragment-index="9"><b>Digital</b></td><td class="fragment" data-fragment-index="9">Text about the physical world is still text.</td></tr>
     <tr class="fragment" data-fragment-index="10"><td>A laptop CPU with an NPU running a vision model on a webcam</td><td class="muted fragment" data-fragment-index="11"><b>A component</b></td><td class="fragment" data-fragment-index="11">Useful hardware for the Sense and Model boxes; by itself it is a part of a part, not the field.</td></tr>
   </table>
-  <p class="takeaway fragment" data-fragment-index="12" style="font-size:.8em">The test: <b>does the model learn from the physical world, and does its output change that world?</b> Yes / yes is embodied. Yes / no is Physical AI. No / no is digital.</p>
+  <div class="fragment" data-fragment-index="12">
+    <div class="muted" style="font-size:.6em;text-align:center;margin-top:.6em">The test, as a flowchart</div>
+    <div class="fc">
+      <div class="q">Does the model <b>learn from the physical world</b>?</div>
+      <div class="h"><b>yes</b></div>
+      <div class="q">Does its <b>output change</b> that world?</div>
+      <div class="h"><b>yes</b></div>
+      <div class="r" style="--c:var(--violet)">Embodied AI</div>
+      <div class="v"><b>no</b></div><div></div>
+      <div class="v"><b>no</b></div><div></div><div></div>
+      <div class="r" style="--c:var(--muted)">Digital AI</div><div></div>
+      <div class="r" style="--c:var(--cyan)">Physical AI</div><div></div><div></div>
+    </div>
+  </div>
   <aside class="notes">
     Run this as a 2-minute quiz; each click reveals the next case, the click after it reveals the call and the reason. The voice-assistant case is the one people argue about: the answer is that interrupting it changes what you say, not the world it learned from.
   </aside>

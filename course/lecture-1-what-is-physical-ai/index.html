@@ -250,25 +250,28 @@ html[data-theme=light] .layer .n{color:#fff}
 
 <section>
   <div class="kicker">A working definition</div>
-  <h2 style="margin-bottom:.3em">Four circles, one field<br><span class="muted" style="font-size:.7em;font-weight:400">AI ⊃ Physical AI ⊃ Embodied AI ⊃ Robotics</span></h2>
+  <h2 style="margin-bottom:.3em">Four circles, one field<br><span class="muted" style="font-size:.7em;font-weight:400">AI ⊃ Physical AI ⊃ Embodied AI ⊃ Robotics <span style="opacity:.6">(and more)</span></span></h2>
   <div class="twocol" style="grid-template-columns:1.05fr 1fr;gap:.9em">
     <div class="nested" style="height:22em;margin-top:.2em">
       <div style="--c:var(--muted);left:0;top:0;width:100%;height:100%">Artificial Intelligence <span style="font-weight:400;font-size:.85em">· learn from data, build a model, act</span></div>
       <div style="--c:var(--cyan);left:3%;top:22%;width:94%;height:76%">Physical AI <span style="font-weight:400;font-size:.85em">· the data is the <b>physical world</b></span></div>
       <div style="--c:var(--violet);left:7%;top:46%;width:80%;height:50%">Embodied AI <span style="font-weight:400;font-size:.85em">· it also <b>acts back</b> on that world</span></div>
-      <div style="--c:var(--orange);left:11%;top:70%;width:52%;height:24%">Robotics <span style="font-weight:400;font-size:.85em">· the machines</span></div>
+      <div style="--c:var(--orange);left:11%;top:60%;width:19%;height:34%;padding:.35em .55em">Robotics <span style="font-weight:400;font-size:.8em">· arms, humanoids, drones</span></div>
+      <div style="--c:var(--lime);left:31.5%;top:60%;width:18%;height:34%;padding:.35em .55em">Vehicles <span style="font-weight:400;font-size:.8em">· lane-keeping, braking</span></div>
+      <div style="--c:var(--violet);left:51%;top:60%;width:18%;height:34%;padding:.35em .55em">Buildings <span style="font-weight:400;font-size:.8em">· HVAC, irrigation, grid</span></div>
+      <div style="--c:var(--muted);left:70.5%;top:60%;width:16.5%;height:34%;padding:.35em .55em;border-style:dashed">…more <span style="font-weight:400;font-size:.8em">· medical, wearables</span></div>
     </div>
     <div class="grid" style="gap:.35em;font-size:.84em">
       <div class="card" style="border-left:4px solid var(--muted)"><b>Digital AI (outside the cyan ring)</b>Chatbots, code assistants, image generators, <b>real-time voice chat</b>. The world is not touched.</div>
       <div class="card" style="border-left:4px solid var(--cyan)"><b>Physical AI, not embodied</b>Odour / breath diagnostics from gas sensors, grid-load forecasting, satellite-imagery analysis, digital twins. Senses the world, <b>no actuation</b>.</div>
       <div class="card" style="border-left:4px solid var(--violet)"><b>Embodied, not a robot</b>Underfloor-heating thermostat, irrigation valve, a car’s lane-keeping, a building’s HVAC. A body, a loop, <b>no arms</b>.</div>
-      <div class="card" style="border-left:4px solid var(--orange)"><b>Robotics</b>Arms, humanoids, vacuum robots, warehouse carts, drones, self-driving cars. The most visible slice, <b>not the whole</b>.</div>
+      <div class="card" style="border-left:4px solid var(--orange)"><b>Robotics: one slice of embodied</b>Arms, humanoids, vacuum robots, warehouse carts, drones. The most visible slice, <b>not the whole</b>: vehicles, buildings, medical devices sit beside it.</div>
     </div>
   </div>
-  <p class="takeaway" style="font-size:.74em;margin-top:.35em">“Physical AI = robots”, or “= an edge CPU with an NPU and some sensors”: each is <b>a part of a part</b>.</p>
+  <p class="takeaway" style="font-size:.74em;margin-top:.2em">“Physical AI = robots”, or “= an edge CPU with an NPU and some sensors”: each is <b>a part of a part</b>.</p>
   <div class="src">Definitions: course reference “Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping” and the “VLM/VLA/Physical AI Engineering Guide 2026” glossary (both in <a href="https://github.com/avisalmon/PhysicalAI/tree/main/references">references/</a>).</div>
   <aside class="notes">
-    Walk the rings from the outside in, each with one example from the right-hand column. The outer ring is all of AI: the recipe is always learn from data, build a model, act on new data. Physical AI is the subset where the data comes from the physical world through sensors. Embodied AI is the subset that also acts back on the world, so its own action changes what it senses next. Robotics is the machines that implement that; important, but one slice.
+    Walk the rings from the outside in, each with one example from the right-hand column. The outer ring is all of AI: the recipe is always learn from data, build a model, act on new data. Physical AI is the subset where the data comes from the physical world through sensors. Embodied AI is the subset that also acts back on the world, so its own action changes what it senses next. Robotics is one of the machines that implement that; important, but one slice. Point at the row inside the violet ring: vehicles, buildings and farms, medical devices and wearables are embodied AI too, and most of them are not robots.
     Where does pharma / medical sensing go? A startup that reads gas sensors in a toilet and gives a diagnosis is Physical AI (physical data) but not embodied (no actuation), so cyan ring, not violet.
     Where does a car go? Mobileye-style driver assistance is embodied: rich sensing, and actuation that is simple (steer, brake, accelerate). That simplicity is one reason cars matured before dexterous robots.
   </aside>

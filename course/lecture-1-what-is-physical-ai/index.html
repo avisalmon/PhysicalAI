@@ -395,14 +395,14 @@ html[data-theme=light] .layer .n{color:#fff}
 
 <section>
   <h2 style="margin-bottom:.3em">Digital AI space vs. Physical AI space <span class="muted" style="font-size:.6em;font-weight:400">(the detail behind the previous slide)</span></h2>
-  <table class="t cmp" style="font-size:.56em">
+  <table class="t cmp" style="font-size:.54em">
     <tr><th style="width:20%"></th><th style="width:34%">Digital AI space (LLMs, diffusion)</th><th>Physical AI space</th><th style="width:7%"></th></tr>
     <tr><td><b>Where the data comes from</b></td><td><b>Harvested</b>: the internet, already digitized, free to copy</td><td>Must be <b>collected</b> by instrumented hardware moving through the world, or by simulation</td><td class="acc">more</td></tr>
     <tr><td><b>Data scale</b></td><td>Trillions of tokens</td><td>Largest open robot dataset: <b>~1M trajectories</b> (Open X-Embodiment, 22 robot types)</td><td class="acc">more</td></tr>
     <tr><td><b>Inputs</b></td><td>One or two modalities, discrete</td><td>Dozens of continuous, noisy, asynchronous sensor streams + the body’s own state</td><td class="acc">more</td></tr>
     <tr><td><b>Outputs</b></td><td>Symbols, one token at a time</td><td><b>Forces and motions</b>, many channels per step, at 50–1000 Hz, under physics</td><td class="acc">more</td></tr>
-    <tr><td><b>Power budget</b></td><td>Datacenter: kilowatts per node</td><td>Drone / mobile robot: <b>tens of watts</b> total</td><td class="acc">more</td></tr>
-    <tr><td><b>Evaluation</b></td><td>Millions of instantly reproducible queries</td><td>Expensive, slow, often proprietary real-world trials</td><td class="acc">more</td></tr>
+    <tr><td><b>Power budget</b></td><td>Plugged into the wall: a server rack draws <b>kilowatts</b>, and the model never has to care</td><td>Runs on a battery: the whole robot or drone, motors included, gets <b>tens of watts</b>, so the AI must fit in a few of them</td><td class="acc">more</td></tr>
+    <tr><td><b>How you test it</b></td><td>Run a benchmark of a million questions tonight, same answers tomorrow, anyone can repeat it</td><td>Put a real robot in a real room and try the task again and again: <b>slow, costly, hard to repeat</b>, and most results stay inside the company</td><td class="acc">more</td></tr>
     <tr><td><b>Does acting change the input?</b></td><td>No. The article you summarise stays the same</td><td><b>Yes.</b> Every action rewrites the scene you sense next</td><td class="org">new</td></tr>
     <tr><td><b>Cost of a mistake</b></td><td>Delete the token, regenerate</td><td>Broken glass, a damaged part, an injured person. <b>Irreversible</b></td><td class="org">new</td></tr>
     <tr><td><b>Time</b></td><td>Batch; latency is a UX issue</td><td><b>Hard real-time</b>: a 300 ms-old scene may already be wrong; planning horizon is bounded by how fast the world moves</td><td class="org">new</td></tr>

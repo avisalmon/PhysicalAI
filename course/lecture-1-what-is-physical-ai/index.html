@@ -96,7 +96,8 @@ html[data-theme=light] .layer .n{color:#fff}
 .layer.intel{outline:2px solid var(--blue);box-shadow:0 0 30px color-mix(in srgb,var(--blue) 15%,transparent)}
 .ladder{display:flex;gap:.4em;align-items:flex-end;font-size:.6em}
 .ladder .step{flex:1;background:var(--bg2);border-radius:10px;padding:.6em .6em;min-height:var(--h)}
-.ladder .step b{display:block;color:var(--c);font-size:1.15em;margin-bottom:.3em}
+.ladder .step b{display:block;color:var(--c);font-size:1.15em;margin-bottom:.3em}.ladder .step span b{display:inline;color:var(--strong);font-size:1em;margin:0}
+.yah{position:absolute;top:.2em;font-size:.5em;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--violet);white-space:nowrap}
 .pill{display:inline-block;background:var(--line);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
 .sota{display:block;margin-top:.45em;padding-top:.35em;border-top:1px dashed var(--border,#334);font-size:.82em;color:var(--muted)}.sota b{display:inline;color:var(--lime);font-weight:700;margin:0}
 .loop{display:flex;justify-content:space-between;align-items:center;font-size:.9em;font-weight:800;margin:.6em 0}
@@ -690,20 +691,22 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 
 <section>
-  <h2>The capability ladder</h2>
-  <p class="small" style="margin-top:-.4em">Each rung adds a modality or a responsibility, and a new way to fail.</p>
-  <div class="ladder">
-    <div class="step" style="--c:var(--muted);--h:4em"><b>LLM</b>text → text<br><span class="muted">Knows a lot. Cannot see the room.</span></div>
-    <div class="step" style="--c:var(--blue);--h:5.2em"><b>Multimodal LLM</b>text + image/audio/video → text<br><span class="muted">Interprets. No control.</span></div>
-    <div class="step" style="--c:var(--cyan);--h:6.4em"><b>VLM</b>pixels + words → grounded answer, boxes, points<br><span class="muted"><b>Describes.</b> “The largest wrench is on the left.”</span></div>
-    <div class="step" style="--c:var(--violet);--h:7.6em"><b>VLA</b>pixels + words + body state → <b>actions</b><br><span class="muted"><b>Acts.</b> RT-2, OpenVLA, π0, GR00T, Helix, Gemini Robotics.</span></div>
-    <div class="step" style="--c:var(--orange);--h:8.8em"><b>World model + policy</b>predict futures, choose actions<br><span class="muted">“If I push here, the cup tips.” Genie, Cosmos, Dreamer.</span></div>
-    <div class="step" style="--c:var(--lime);--h:10em"><b>Embodied agent</b>perceive + remember + plan + act + learn<br><span class="muted">Persistent autonomy. Still a research target.</span></div>
+  <h2>The capability ladder <span class="muted" style="font-size:.6em;font-weight:400">· where the field stands in 2026</span></h2>
+  <p class="small" style="margin-top:-.4em">Each rung adds one thing the model is now responsible for, and one new way to fail.</p>
+  <div class="ladder" style="position:relative">
+    <div class="step fragment" data-fragment-index="1" style="--c:var(--muted);--h:4em;opacity:.55"><b>LLM</b>words → words<br><span class="muted">Fails by: making things up.</span></div>
+    <div class="step fragment" data-fragment-index="1" style="--c:var(--cyan);--h:5.2em;opacity:.55"><b>VLM</b>+ pixels<br><span class="muted">Fails by: mis-seeing the room.</span></div>
+    <div class="step fragment" data-fragment-index="2" style="--c:var(--violet);--h:7em"><b>VLA</b>+ a body: body state in, <b>actions out</b><br><span class="muted">Fails by: wrong force, wrong moment. <b>Ships in 2026.</b> π0, Helix, GR00T, Gemini Robotics.</span></div>
+    <div class="step fragment" data-fragment-index="3" style="--c:var(--orange);--h:8.6em"><b>World model</b>+ prediction: imagines the outcome before acting<br><span class="muted">Fails by: confident wrong prediction. <b>Research, 2026.</b> Genie, Cosmos, Dreamer.</span></div>
+    <div class="step fragment" data-fragment-index="4" style="--c:var(--lime);--h:10.2em"><b>Embodied agent</b>+ memory and learning on the job: comes back tomorrow better<br><span class="muted">Fails by: drifting, forgetting. <b>Nobody has it.</b> The goal of the field.</span></div>
   </div>
-  <div class="src">Engineering Guide 2026, “What changes at each level”. Papers: <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2</a>, <a href="https://github.com/openvla/openvla">OpenVLA</a>, <a href="https://www.physicalintelligence.company/blog/pi0">π0</a>, <a href="https://deepmind.google/research/publications/60474/">Genie</a>.</div>
-  <aside class="notes">
-    Memorable line: a VLM sees and talks; a VLA sees, understands an instruction, and acts. Point out that the words "VLM" and "VLA" differ by one letter but by an entire discipline, because the A puts the model inside the physical loop.
-    Don't go deep into any model. Lecture 3 is all about VLAs; Lecture 2 covers world models.
+  <div class="fragment" data-fragment-index="2" style="position:relative;height:0">
+    <div class="yah" style="left:calc(40% + .4em)">▲ you are here</div>
+  </div>
+  <p class="takeaway fragment" data-fragment-index="5" style="font-size:.78em;margin-top:1.6em">Every rung keeps the ones below. Products ship at <b style="color:var(--violet)">rung 3</b>. Papers live at <b style="color:var(--orange)">rung 4</b>. <b style="color:var(--lime)">Rung 5</b> is what “Physical AI” is actually promising.</p>
+  <div class="src">Engineering Guide 2026, “What changes at each level”. Papers: <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2</a>, <a href="https://github.com/openvla/openvla">OpenVLA</a>, <a href="https://www.physicalintelligence.company/blog/pi0">π0</a>, <a href="https://deepmind.google/research/publications/60474/">Genie</a>. “Ships” means paid pilots or products with the model in the loop, not benchmarks.</div>  <aside class="notes">
+    One click: the two rungs the room already knows, greyed. Second click: VLA, with the "you are here" marker; this is what ships in 2026 and what Lecture 3 is about. Third: world model, the model imagines the consequence before it moves; research today, Lecture 2. Fourth: embodied agent, the thing that remembers yesterday and is better tomorrow; nobody has it, and it is the promise behind the phrase Physical AI. Fifth: the takeaway.
+    The failure column is the point: each rung inherits all the failure modes below it and adds one. A VLA can still hallucinate.
   </aside>
 </section>
 

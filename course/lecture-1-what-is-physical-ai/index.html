@@ -524,7 +524,7 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
 
 <section>
   <h2>The loop that defines the field</h2>
-  <div class="loop" style="--c:var(--cyan)"><span style="--c:var(--cyan)">Sense</span><i>→</i><span style="--c:var(--violet)">Model</span><i>→</i><span style="--c:var(--orange)">Decide</span><i>→</i><span style="--c:var(--lime)">Act</span><i style="color:var(--orange);font-size:.7em;font-weight:600">↺ the world changed<br>because of you</i></div>
+  <div class="loop" style="--c:var(--cyan)"><span style="--c:var(--cyan)">Sense</span><i>→</i><span style="--c:var(--violet)">Model</span><i>→</i><span style="--c:var(--orange)">Decide</span><i>→</i><span style="--c:var(--lime)">Act</span><i style="color:var(--orange);font-size:.7em;font-weight:600;line-height:1.25">↺ the world changed<br>because of you<br><em style="font-style:normal;font-weight:400;font-size:.85em;color:var(--muted)">↺ a million loops later, <b style="color:var(--lime)">Learn</b>:<br>the model changed too</em></i></div>
   <div class="grid g4" style="font-size:.95em">
     <div class="card"><b>Sense</b>The <b>real world, in real time</b>: cameras, LiDAR, radar, touch, IMU, microphones, gas sensors… raw, noisy, asynchronous.</div>
     <div class="card"><b>Model</b>Where am I, what is around me, what will happen next (state estimation, maps). A learned predictor of “what happens next” is called a <b class="vio">world model</b>.</div>
@@ -542,6 +542,7 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
   <aside class="notes">
     This loop is the organising principle. Simplest instance: underfloor heating. Sense the room is cold, model how fast it warms, decide to heat, act, and the room you sense next is a different room. Same four boxes in a humanoid, with many more channels.
     Every later lecture is one or two boxes in it: Lecture 2 = Sense + Model, Lecture 3 = Decide + Act, Lecture 4 = the data that trains the boxes, Lecture 5 = the compute that runs them.
+    Two feedback arrows, two speeds. The fast one: your action changes the next observation, within milliseconds. The slow one: run the loop enough times with a reward or a teacher and the Model and Decide boxes themselves change. That slow arrow is learning, and it is the top rung of the capability ladder later on.
     One click adds the bars: a VLM covers the first two boxes (it perceives and describes); a VLA takes the same pixels plus instruction and joint state and emits action targets, so it absorbs Model and Decide and the top of Act. The kHz servo loop under Act stays classical (Helix: S1 is the VLA, S0 is the controller). The two rows are two architectures, not two things running at once; a VLA is built by taking a pretrained VLM and adding an action head (RT-2, OpenVLA, pi0 all start that way). Hierarchical systems such as Helix do run a slow VLM and a fast action model concurrently, which is the "Three clocks, one body" slide. If asked why not "World Language Model": the V is literal, the model's only window on the world is pixels; "world model" is a different, established term for a model that predicts what happens next.
   </aside>
 </section>
@@ -630,7 +631,7 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
       <div class="tier fragment" data-fragment-index="3" style="--c:var(--violet)">
         <b>3 · Think</b>
         <span class="h">Cortex. “Is the stove on? Grab a towel first.” <b>Seconds</b>. Slow, flexible, uses language.</span>
-        <span class="r">Planner (VLM / LLM), <b>~1 Hz</b> or slower. Big model, may run in the datacenter. Writes the next instruction for tier 2.</span>
+        <span class="r">Planner (VLM / LLM), <b>~1 Hz</b> or slower. Big model, may run in the datacenter. Writes the next instruction for tier 2. <span class="muted">The “agentic AI” layer: it decides what should happen; the tiers below make it happen.</span></span>
       </div>
       <p class="takeaway fragment" data-fragment-index="4" style="font-size:.95em;margin:.5em 0 .6em">Lower tier, faster and dumber, closer to the sensors. Each tier only sets goals for the one below it; it never waits for the one above.</p>
     </div>
@@ -695,7 +696,7 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
       <p class="small muted" style="margin:.4em 0 0;font-size:.5em;text-align:center">Video: AWS, “DeepRacer League Championship Cup Final 2019”, official channel. Requires internet.</p>
     </div>
   </div>
-  <p class="takeaway fragment" style="font-size:.7em;margin:.4em 0 0">The simulator gives you a million free mistakes. The floor gives you the truth. Closing that gap, by randomising lighting, textures and noise during training, is a whole sub-field.</p>
+  <p class="takeaway fragment" style="font-size:.7em;margin:.4em 0 0">The simulator gives you a million free mistakes. The floor gives you the truth. The working rule across the industry: <b>simulation builds the baseline, data from the real floor finishes the job.</b></p>
   <div class="src" style="bottom:-3.2em">Balaji et al., arXiv:1911.01562 (lap times, domain randomisation); AWS DeepRacer FAQ and developer guide (hardware, 160×120 @ 15 fps, “sim2real performance gap”); AWS ML blog, Aug 2024 (560,000 participants, 150+ countries). League ended 2024, console closed Dec 2025, stack now open source: github.com/aws-solutions/deepracer-on-aws.</div>
   <aside class="notes">
     Concrete, cheap, and many people in the room may have raced one. Four clicks for the pipeline, then the pills, then the takeaway.
@@ -872,9 +873,10 @@ t = 12.400 s
     <tr><td><b>Humanoid</b></td><td>Cameras, IMU, joint encoders, tactile hands</td><td>Whole-body + scene</td><td>VLA policy</td><td>30–50 actuators, 50–1000 Hz</td><td>Balance + contact</td></tr>
     <tr><td><b>Inspection drone</b></td><td>Camera, thermal, LiDAR, gas sensor</td><td>3D map + anomaly model</td><td>Coverage path</td><td>Rotors</td><td>Watts, wind, GNSS loss</td></tr>
   </table>
-  <p class="takeaway" style="font-size:.8em">Learn the loop once; apply it to any embodiment. That is why one course can cover cars, farms and humanoids.</p>
+  <p class="takeaway" style="font-size:.8em">Learn the loop once; apply it to any embodiment. Corollary: <b>pick the job first, then the body.</b> Most paid deployments today are arms, carts and cars, not humanoids.</p>
   <aside class="notes">
     Reinforce the universality of the loop. Ask the audience to pick their own domain and fill the row mentally.
+    "Utility before embodiment": the humanoid gets the headlines, but the question that decides a project is which loop must close, at what speed, with what sensors. The body follows from the answer. That is also why this course covers cars, farms and factories, not only humanoids.
   </aside>
 </section>
 
@@ -1026,7 +1028,7 @@ t = 12.400 s
       <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>MuJoCo</small></td>
       <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>openpi, own data collection</small></td>
       <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own teleop data fleet</small></td>
-      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>OpenVINO tooling, LeRobot / ROS 2 hooks</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Robotics AI Suite, OpenVINO tooling, LeRobot / ROS 2 hooks</small></td>
     </tr>
     <tr>
       <td class="lay" style="--lc:#34d399"><span class="n">1</span>Compute</td>
@@ -1053,10 +1055,10 @@ t = 12.400 s
     <div class="layer" style="--c:var(--pink)"><span class="n">5</span><b>World modeling</b><span class="ex"><span class="muted">Gap: no Omniverse / Cosmos equivalent.</span> Intel Labs co-created the open <b>CARLA</b> AV simulator (with CMU / Barcelona).</span></div>
     <div class="layer intel" style="--c:var(--cyan)"><span class="n">4</span><b>Perception &amp; spatial understanding</b><span class="ex"><b class="blue">OpenVINO</b> for CV / VLM inference (mature, widely deployed). Movidius VPU lineage.</span></div>
     <div class="layer" style="--c:var(--blue)"><span class="n">3</span><b>Sensing</b><span class="ex"><b>RealSense</b> depth cameras: spun out of Intel in July 2025 (Intel Capital invested in its $50M round), now independent.</span></div>
-    <div class="layer" style="--c:#f59e0b"><span class="n">2</span><b>Dev &amp; learning infra</b><span class="ex">OpenVINO model zoo &amp; tooling; LeRobot / ROS 2 integration via OpenVINO Physical AI</span></div>
+    <div class="layer" style="--c:#f59e0b"><span class="n">2</span><b>Dev &amp; learning infra</b><span class="ex"><b class="blue">Robotics AI Suite</b> (open source: ROS 2 samples, perception &amp; manipulation libraries, benchmarks); OpenVINO model zoo &amp; tooling; LeRobot / ROS 2 hooks via OpenVINO Physical AI</span></div>
     <div class="layer intel" style="--c:#34d399"><span class="n">1</span><b>Computing infrastructure</b><span class="ex"><b class="blue">Core Ultra Series 3</b> edge SoC (CPU + GPU + NPU) positioned for robotics; <b>Gaudi 3</b> datacenter accelerator (128 GB HBM2e); Ethernet / networking; foundry &amp; advanced packaging</span></div>
   </div>
-  <div class="src"><a href="https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/physical-ai.html">OpenVINO Physical AI</a> · <a href="https://newsroom.intel.com/artificial-intelligence/intel-core-ultra-series-3-for-edge-ai-robotics">Core Ultra Series 3 for edge AI &amp; robotics</a> · <a href="https://newsroom.intel.com/press-kit/enterprise-ai-products">Gaudi 3</a> · <a href="https://www.realsenseai.com/news-insights/news/realsense-completes-spin-out-from-intel-raises-50-million-to-accelerate-ai-powered-vision-for-robotics-and-biometrics/">RealSense spin-out</a> · <a href="https://ir.mobileye.com/news-releases/news-release-details/mobileye-acquire-mentee-robotics-accelerate-physical-ai">Mobileye–Mentee</a> · <a href="https://carla.org/">CARLA</a>.</div>
+  <div class="src"><a href="https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/physical-ai.html">OpenVINO Physical AI</a> · <a href="https://newsroom.intel.com/artificial-intelligence/intel-core-ultra-series-3-for-edge-ai-robotics">Core Ultra Series 3 for edge AI &amp; robotics</a> · <a href="https://newsroom.intel.com/press-kit/enterprise-ai-products">Gaudi 3</a> · <a href="https://github.com/open-edge-platform/robotics-ai-suite">Robotics AI Suite</a> · <a href="https://www.realsenseai.com/news-insights/news/realsense-completes-spin-out-from-intel-raises-50-million-to-accelerate-ai-powered-vision-for-robotics-and-biometrics/">RealSense spin-out</a> · <a href="https://ir.mobileye.com/news-releases/news-release-details/mobileye-acquire-mentee-robotics-accelerate-physical-ai">Mobileye–Mentee</a> · <a href="https://carla.org/">CARLA</a>.</div>
   <aside class="notes">
     Highlighted layers (blue outline) are where Intel has a concrete public product today: silicon (Core Ultra, Gaudi), perception inference (OpenVINO) and now the policy runtime (OpenVINO Physical AI).
     Be straight about the gaps: no frontier robot foundation model, no end-to-end simulation ecosystem, RealSense is no longer Intel. Mobileye is the biggest Intel-adjacent Physical AI asset and it sits at the application layer.

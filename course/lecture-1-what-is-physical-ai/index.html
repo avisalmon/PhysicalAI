@@ -100,6 +100,32 @@ html[data-theme=light] .layer .n{color:#fff}
 .pill{display:inline-block;background:var(--line);border-radius:999px;padding:.05em .6em;font-size:.75em;margin:.1em .15em 0 0}
 .sota{display:block;margin-top:.45em;padding-top:.35em;border-top:1px dashed var(--border,#334);font-size:.82em;color:var(--muted)}.sota b{display:inline;color:var(--lime);font-weight:700;margin:0}
 .loop{display:flex;justify-content:space-between;align-items:center;font-size:.9em;font-weight:800;margin:.6em 0}
+/* three clocks, one body */
+.nerv{display:grid;grid-template-columns:270px 1fr 270px;gap:.4em;align-items:center;margin-top:.2em}
+.nerv .fig{width:100%;height:auto;overflow:visible}
+.nerv .sil{fill:color-mix(in srgb,var(--muted) 28%,transparent)}
+.nerv .sil .limb{fill:none;stroke:color-mix(in srgb,var(--muted) 28%,transparent);stroke-width:28;stroke-linecap:round;stroke-linejoin:round}
+.nerv .eyes circle{fill:var(--bg)}.nerv .eyes circle:nth-child(n+3){fill:var(--cyan)}
+.nerv .cortex{fill:color-mix(in srgb,var(--violet) 45%,var(--bg));stroke:var(--violet);stroke-width:2;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--violet) 60%,transparent))}
+.nerv .gyri{fill:none;stroke:color-mix(in srgb,var(--violet) 70%,#fff);stroke-width:1.6;stroke-linecap:round;opacity:.8}
+.nerv .lower{fill:color-mix(in srgb,var(--orange) 50%,var(--bg));stroke:var(--orange);stroke-width:2;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--orange) 60%,transparent))}
+.nerv .cord{fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--lime) 60%,transparent))}
+.nerv .cloud{fill:color-mix(in srgb,var(--violet) 45%,var(--bg));stroke:var(--violet);stroke-width:2;stroke-dasharray:none!important;animation:none!important}
+.nerv .chip{fill:color-mix(in srgb,var(--c) 45%,var(--bg));stroke:var(--c);stroke-width:2;stroke-dasharray:none!important;animation:none!important}
+.nerv .pins{stroke:var(--c);stroke-width:2;stroke-dasharray:none!important;animation:none!important;opacity:.8}
+.nerv .lp{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}
+.nerv .lp1{--c:var(--lime)}.nerv .lp2{--c:var(--orange)}.nerv .lp3{--c:var(--violet)}
+.nerv .lp path{stroke-dasharray:9 9;animation:nflow linear infinite}
+.nerv .lp1 path{animation-duration:.35s}.nerv .lp2 path{animation-duration:1s}.nerv .lp3 path{animation-duration:2.6s}
+@keyframes nflow{to{stroke-dashoffset:-36}}
+.nerv .lp circle{fill:var(--bg);stroke:var(--c);stroke-width:3;animation:none}
+.nerv .lp text{fill:var(--c);stroke:none;font-weight:800;font-size:17px;text-anchor:middle;font-family:'JetBrains Mono',monospace;filter:none}
+.nerv .cap{fill:var(--muted);font-size:16px;text-anchor:middle;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.nerv .tiers{display:flex;flex-direction:column;gap:.45em;font-size:.6em}
+.nerv .tier{display:grid;grid-template-columns:6.5em 1fr 1fr;gap:.7em;align-items:center;background:var(--bg2);border-left:5px solid var(--c);border-radius:10px;padding:.5em .8em}
+.nerv .tier>b{color:var(--c);font-size:1.15em}
+.nerv .tier span b{color:var(--c)}
+.nerv .tier .h::before{content:'human · ';color:var(--muted);font-weight:700;font-size:.8em;letter-spacing:.08em;text-transform:uppercase}
+.nerv .tier .r::before{content:'robot · ';color:var(--muted);font-weight:700;font-size:.8em;letter-spacing:.08em;text-transform:uppercase}
 .loop span{background:var(--bg2);border:2px solid var(--c);border-radius:999px;padding:.35em 1em}
 .loop i{color:var(--muted);font-style:normal}
 .nested{position:relative;height:9.5em;font-size:.7em}
@@ -350,7 +376,7 @@ html[data-theme=light] .layer .n{color:#fff}
   </div>
   <div class="src">Source: Figure AI, “Introducing Helix 02: Full-Body Autonomy”, 27 Jan 2026 (<a href="https://www.figure.ai/news/helix-02">figure.ai/news/helix-02</a>). Figures are the company’s own claims.</div>
   <aside class="notes">
-    Only if asked. The three clocks are the point: slow semantic reasoning, a fast visuomotor policy, and a kHz reflex layer. We will meet exactly this structure again in "Two loops, two speeds" and in the capability ladder (VLM describes, VLA acts). Everything here is vendor-reported; no independent benchmark yet.
+    Only if asked. The three clocks are the point: slow semantic reasoning, a fast visuomotor policy, and a kHz reflex layer. We will meet exactly this structure again in "Three clocks, one body" and in the capability ladder (VLM describes, VLA acts). Everything here is vendor-reported; no independent benchmark yet.
   </aside>
 </section>
 </section>
@@ -500,7 +526,7 @@ html[data-theme=light] .layer .n{color:#fff}
   <aside class="notes">
     This loop is the organising principle. Simplest instance: underfloor heating. Sense the room is cold, model how fast it warms, decide to heat, act, and the room you sense next is a different room. Same four boxes in a humanoid, with many more channels.
     Every later lecture is one or two boxes in it: Lecture 2 = Sense + Model, Lecture 3 = Decide + Act, Lecture 4 = the data that trains the boxes, Lecture 5 = the compute that runs them.
-    One click adds the bars: a VLM covers the first two boxes (it perceives and describes); a VLA takes the same pixels plus instruction and joint state and emits action targets, so it absorbs Model and Decide and the top of Act. The kHz servo loop under Act stays classical (Helix: S1 is the VLA, S0 is the controller). The two rows are two architectures, not two things running at once; a VLA is built by taking a pretrained VLM and adding an action head (RT-2, OpenVLA, pi0 all start that way). Hierarchical systems such as Helix do run a slow VLM and a fast action model concurrently, which is the "Two loops, two speeds" slide. If asked why not "World Language Model": the V is literal, the model's only window on the world is pixels; "world model" is a different, established term for a model that predicts what happens next.
+    One click adds the bars: a VLM covers the first two boxes (it perceives and describes); a VLA takes the same pixels plus instruction and joint state and emits action targets, so it absorbs Model and Decide and the top of Act. The kHz servo loop under Act stays classical (Helix: S1 is the VLA, S0 is the controller). The two rows are two architectures, not two things running at once; a VLA is built by taking a pretrained VLM and adding an action head (RT-2, OpenVLA, pi0 all start that way). Hierarchical systems such as Helix do run a slow VLM and a fast action model concurrently, which is the "Three clocks, one body" slide. If asked why not "World Language Model": the V is literal, the model's only window on the world is pixels; "world model" is a different, established term for a model that predicts what happens next.
   </aside>
 </section>
 
@@ -525,32 +551,111 @@ html[data-theme=light] .layer .n{color:#fff}
 </section>
 
 <section>
-  <h2>Two loops, two speeds</h2>
-  <div class="twocol" style="gap:1em">
-    <div>
-      <div class="kicker" style="color:var(--cyan)">A loop in a box vs. a loop through the world</div>
-      <div class="vs" style="grid-template-columns:1fr auto 1fr;gap:.5em">
-        <div class="col"><h3>♟ Chess</h3>Discrete, fully observed, and the board <b>waits</b> while you think. Reinforcement learning solved it in the digital space.</div>
-        <div class="mid">vs</div>
-        <div class="col" style="border:1px solid var(--orange)"><h3 style="color:var(--orange)">🚲 Bicycle</h3>Continuous, partly observed, and it <b>does not pause</b>. Think too long and you are on the ground.</div>
-      </div>
-      <p class="small" style="margin-top:.6em">Both close a loop. Only one closes it through physics, in real time.</p>
-    </div>
-    <div>
-      <div class="kicker" style="color:var(--orange)">So the body runs several loops at once</div>
-      <div class="grid" style="gap:.4em">
-        <div class="card" style="border-left:4px solid var(--lime)"><b>Reflex · milliseconds</b>Hand off the thorn before the brain knows. Brake, keep lane, catch a slipping grip. Small, fast, near the sensors and motors.</div>
-        <div class="card" style="border-left:4px solid var(--orange)"><b>Safety · simple and dumb on purpose</b>Bump sensor, torque limit, e-stop. Deterministic. Allowed to override the clever model.</div>
-        <div class="card" style="border-left:4px solid var(--violet)"><b>Plan · seconds to minutes</b>Route to the destination, order of the dishes, the next chess move. Big model, may run far from the body.</div>
-      </div>
-    </div>
+  <h2>A loop in a box vs. a loop through the world</h2>
+  <div class="vs" style="grid-template-columns:1fr auto 1fr;gap:1em;margin-top:.6em;font-size:1.05em">
+    <div class="col fragment" style="padding:1em 1.2em"><h3 style="font-size:1.3em">♟ Chess</h3>Discrete, fully observed, and the board <b>waits</b> while you think. Reinforcement learning solved it in the digital space, with millions of self-played games.</div>
+    <div class="mid">vs</div>
+    <div class="col fragment" style="border:1px solid var(--orange);padding:1em 1.2em"><h3 style="color:var(--orange);font-size:1.3em">🚲 Bicycle</h3>Continuous, partly observed, and it <b>does not pause</b>. Think too long and you are on the ground. Every trial costs time, and sometimes skin.</div>
   </div>
-  <p class="takeaway" style="font-size:.8em;margin-top:.5em">A chess robot can take 30 s per move. A braking decision cannot. Physical AI is the art of running <b>both</b> in one body (we draw the hardware for this in “Inside one robot”).</p>
-  <div class="src">Engineering Guide 2026 (“Does VLA replace the classical robotics stack?”); classical hierarchical control (servo loop / supervisor / planner).</div>
-  <aside class="notes">
+  <p class="small fragment" style="margin-top:.8em;text-align:center">Both close a loop. Only one closes it through physics, in real time.</p>
+  <p class="takeaway fragment" style="margin-top:.6em">A chess engine can take 30 s per move. A braking decision cannot. So a body cannot run on one clock. Next slide: how many clocks, and where they live.</p>
+  <div class="src">Engineering Guide 2026 (“Does VLA replace the classical robotics stack?”); classical hierarchical control (servo loop / supervisor / planner).</div>  <aside class="notes">
     Answers the usual question "but reinforcement learning already closes a loop". Yes, in a box. Chess waits for you; the bicycle does not.
-    The consequence is multi-rate control: a fast, small loop near sensors and actuators (reflex), a deliberately simple safety layer that may override everything, and a slow, heavy planner that may even live on a server. The human analogy: your hand leaves the thorn before your cortex is informed.
-    This is the conceptual version of the hierarchy slide later ("Inside one robot: a hierarchy, not a chip"): kHz motor loops, a real-time safety computer, a central SoC, and the cloud.
+    Four clicks: chess, bicycle, the one-liner, the takeaway. Do not explain the loops here; the next slide draws them on a body.
+  </aside>
+</section>
+
+<section>
+  <h2>Three clocks, one body <span class="muted" style="font-size:.6em;font-weight:400">· the nervous system already solved the layout</span></h2>
+  <div class="nerv">
+    <!-- human -->
+    <svg viewBox="40 14 240 406" class="fig" aria-label="Human nervous system with three loops">
+      <g class="sil">
+        <circle cx="150" cy="62" r="44"/>
+        <rect x="104" y="116" width="92" height="156" rx="22"/>
+        <path class="limb" d="M112 142L58 194 72 246"/>
+        <path class="limb" d="M188 142L232 214"/>
+        <path class="limb" d="M128 268L118 396"/><path class="limb" d="M172 268L182 396"/>
+      </g>
+      <g transform="translate(70 284)"><path d="M0 0c-10-16-3-25 3-34 1 10 9 12 9 22 0 8-5 13-12 12z" fill="var(--orange)"/><path d="M1 0c-5-8-1-13 2-18 0 5 5 6 5 11 0 4-3 7-7 7z" fill="#ffe08a"/><rect x="-12" y="2" width="26" height="6" rx="3" fill="var(--muted)"/></g>
+      <path class="cortex" d="M116 60c-4-24 18-42 36-34 18-10 40 6 36 30 8 10-2 24-16 24h-42c-12 0-18-10-14-20z"/>
+      <path class="gyri" d="M150 28v50M128 46c8 4 14 2 20-4M172 46c-8 4-14 2-20-4M134 68c6-4 12-2 16 2M166 68c-6-4-12-2-16 2"/>
+      <ellipse class="lower" cx="168" cy="86" rx="14" ry="9"/>
+      <path class="cord" d="M156 94V262"/>
+      <g class="lp lp1 fragment" data-fragment-index="1">
+        <path d="M78 240C104 214 128 204 152 196"/>
+        <path d="M150 206C122 214 96 214 70 204"/>
+        <circle cx="112" cy="232" r="13"/><text x="112" y="239">1</text>
+      </g>
+      <g class="lp lp2 fragment" data-fragment-index="2">
+        <path d="M84 236C136 206 182 170 170 96"/>
+        <path d="M160 98C150 160 108 186 64 198"/>
+        <circle cx="200" cy="150" r="13"/><text x="200" y="157">2</text>
+      </g>
+      <g class="lp lp3 fragment" data-fragment-index="3">
+        <path d="M90 232C214 196 236 120 176 56"/>
+        <path d="M124 56C70 100 56 160 60 192"/>
+        <circle cx="236" cy="96" r="13"/><text x="236" y="103">3</text>
+      </g>
+      <text class="cap" x="150" y="414">human</text>
+    </svg>
+    <!-- tiers -->
+    <div class="tiers">
+      <div class="tier fragment" data-fragment-index="1" style="--c:var(--lime)">
+        <b>1 · Reflex</b>
+        <span class="h">Spinal cord. Hand off the flame in <b>~30 ms</b>, before the brain is told. Tiny circuit, right next to the muscle.</span>
+        <span class="r">Joint servo, <b>1 kHz</b>, plus torque limits and the e-stop. Classical code on a microcontroller at the motor. Simple on purpose, and allowed to override everything above it.</span>
+      </div>
+      <div class="tier fragment" data-fragment-index="2" style="--c:var(--orange)">
+        <b>2 · Skill</b>
+        <span class="h">Brainstem and cerebellum. Balance, grip force, the shape of a reach, <b>~100 ms</b>. Learned, mostly unconscious.</span>
+        <span class="r">Action model (VLA), <b>10–200 Hz</b>. Small network on the robot’s computer. Pixels and joint state in, motion targets out.</span>
+      </div>
+      <div class="tier fragment" data-fragment-index="3" style="--c:var(--violet)">
+        <b>3 · Think</b>
+        <span class="h">Cortex. “Is the stove on? Grab a towel first.” <b>Seconds</b>. Slow, flexible, uses language.</span>
+        <span class="r">Planner (VLM / LLM), <b>~1 Hz</b> or slower. Big model, may run in the datacenter. Writes the next instruction for tier 2.</span>
+      </div>
+      <p class="takeaway fragment" data-fragment-index="4" style="font-size:.95em;margin:.5em 0 .6em">Lower tier, faster and dumber, closer to the sensors. Each tier only sets goals for the one below it; it never waits for the one above.</p>
+    </div>
+
+    <!-- robot -->
+    <svg viewBox="30 10 265 410" class="fig" aria-label="Robot with three control loops">
+      <g class="sil">
+        <rect x="106" y="18" width="88" height="70" rx="18"/>
+        <rect x="140" y="88" width="20" height="18"/>
+        <rect x="100" y="106" width="100" height="162" rx="22"/>
+        <path class="limb" d="M110 136L54 190 70 244"/>
+        <path class="limb" d="M190 136L236 208"/>
+        <path class="limb" d="M126 268L116 396"/><path class="limb" d="M174 268L184 396"/>
+      </g>
+      <g class="eyes"><circle cx="134" cy="52" r="11"/><circle cx="166" cy="52" r="11"/><circle cx="134" cy="52" r="5"/><circle cx="166" cy="52" r="5"/></g>
+      <g class="lp lp1 fragment" data-fragment-index="1">
+        <rect class="chip" x="42" y="178" width="24" height="24" rx="4"/>
+        <path d="M70 238C62 226 56 214 54 204"/>
+        <path d="M66 192C76 200 82 216 78 232"/>
+        <circle cx="106" cy="226" r="13"/><text x="106" y="233">1</text>
+      </g>
+      <g class="lp lp2 fragment" data-fragment-index="2">
+        <rect class="chip" x="134" y="156" width="32" height="32" rx="5"/>
+        <path class="pins" d="M128 162h6M128 172h6M128 182h6M166 162h6M166 172h6M166 182h6M140 150v6M150 150v6M160 150v6M140 188v6M150 188v6M160 188v6"/>
+        <path d="M150 64C130 100 128 130 134 156"/>
+        <path d="M134 180C110 190 80 198 60 196"/>
+        <circle cx="196" cy="128" r="13"/><text x="196" y="135">2</text>
+      </g>
+      <g class="lp lp3 fragment" data-fragment-index="3">
+        <path class="cloud" d="M226 48c-2-18 24-24 30-10 16-8 32 8 22 20 6 12-6 20-16 18h-32c-12 0-12-14-4-28z"/>
+        <path d="M176 44C196 30 216 30 232 40"/>
+        <path d="M232 70C214 110 190 140 166 160"/>
+        <circle cx="272" cy="100" r="13"/><text x="272" y="107">3</text>
+      </g>
+      <text class="cap" x="150" y="414">robot</text>
+    </svg>
+  </div>  <div class="src">Latencies are order-of-magnitude: withdrawal reflex via spinal cord tens of ms; cerebellar / brainstem corrections ~100 ms; deliberate choice ≥ 1 s. Robot rates as in Helix (S1 200 Hz, S0 7–9 Hz) and typical 1 kHz joint servos. Analogy, not neuroanatomy.</div>
+  <aside class="notes">
+    Build in three clicks, one tier at a time, both figures together. Tier 1: your hand is off the flame before your cortex hears about it; the robot's joint controller does the same at 1 kHz with no neural network at all. Tier 2: the cerebellum shapes the movement, balance, grip; on the robot that is the small action model, the VLA, at tens to hundreds of Hz. Tier 3: the cortex thinks in words and seconds; that is the big VLM / LLM planner, which may not even be in the body.
+    Fourth click, the rule: lower is faster and simpler and sits closer to sensors and motors; higher is slower and smarter. Each tier hands goals downward and never blocks on the tier above. That is why the datacenter model can be slow and the robot still does not fall over.
+    If asked whether the brain really works like this: it is an analogy for the engineering layout, latencies are order-of-magnitude, do not teach it as neuroscience.
   </aside>
 </section>
 
@@ -785,7 +890,7 @@ t = 12.400 s
   </div>
   <div class="src">Engineering Guide 2026, “The semiconductor view” and “Does VLA replace the classical robotics stack?”.</div>
   <aside class="notes">
-    This is the slide that connects AI to semiconductors. It is the hardware version of "Two loops, two speeds": reflex = motor controllers and the safety computer, plan = the central SoC and the cloud. Two different markets: training (datacenter) and inference-in-a-body (edge). Classical robotics is not going away: safety, servo loops and geometry stay deterministic; the learned model sits above them.
+    This is the slide that connects AI to semiconductors. It is the hardware version of "Three clocks, one body": reflex = motor controllers and the safety computer, plan = the central SoC and the cloud. Two different markets: training (datacenter) and inference-in-a-body (edge). Classical robotics is not going away: safety, servo loops and geometry stay deterministic; the learned model sits above them.
   </aside>
 </section>
 

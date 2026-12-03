@@ -787,7 +787,7 @@ t = 12.400 s
     <div class="card"><span class="ic">🧪</span><b>Some things have no image</b>A methane leak, a ripe fruit, overheating bearings, a change in air pressure. Chemistry, vibration and thermal sensing detect what no camera can.</div>
   </div>
   <div class="grid g2" style="margin-top:.6em">
-    <div class="card"><b>Perception ≠ sensing</b>Sensing gives signals; perception gives <i>meaning</i>: objects, geometry, pose, maps (SLAM), and ultimately a <b>world model</b> that predicts what happens next. <span class="muted">(Lecture 2)</span></div>
+    <div class="card"><b>Perception ≠ sensing</b>Sensing gives signals; perception gives <i>meaning</i>: objects, geometry, pose (where things are, including yourself), maps built on the move (<b>SLAM</b>: Simultaneous Localization And Mapping, map the room while working out where you are in it, as a robot vacuum does on its first run), and ultimately a <b>world model</b> that predicts what happens next. <span class="muted">(Lecture 2)</span></div>
     <div class="card hi"><b>Frontier: learned multi-sensor fusion</b>Modern VLMs are camera-centric. Bringing touch, force, audio and proprioception into foundation models is an open and very active area.</div>
   </div>
   <div class="src">Taxonomy reference (“Sensor limitations”, “Perception &amp; Spatial Understanding”); Engineering Guide 2026 (“Robot state matters as much as camera input”).</div>
@@ -893,6 +893,7 @@ t = 12.400 s
     <div class="layer" style="--c:#f59e0b"><span class="n">2</span><b>Development &amp; learning infrastructure</b><span class="ex">Simulators, datasets, teleoperation, training frameworks (Isaac, MuJoCo, LeRobot, OXE)</span></div>
     <div class="layer" style="--c:#34d399"><span class="n">1</span><b>Computing infrastructure</b><span class="ex">Edge SoCs (CPU+GPU+NPU), real-time MCUs/FPGAs, datacenter accelerators, networking</span></div>
   </div>
+  <div class="small muted" style="margin-top:.5em;line-height:1.45"><b>Terms:</b> <b>AV</b> autonomous vehicle · <b>RL</b> reinforcement learning, learn by trial, error and reward · <b>SLAM</b> Simultaneous Localization And Mapping, build the map while working out where you are in it · <b>IMU</b> inertial measurement unit, the accelerometer + gyroscope that senses motion and tilt · <b>OXE</b> Open X-Embodiment, a shared dataset of robot demonstrations · <b>SoC</b> system on chip · <b>NPU</b> neural processing unit · <b>MCU</b> microcontroller · <b>FPGA</b> field-programmable gate array, reconfigurable hardware for hard real-time loops</div>
   <div class="src">Layering follows the course taxonomy reference (“Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping”).</div>
   <aside class="notes">
     Read it bottom-up: silicon, then the tools to build and train, then the sense-model-decide-act layers, then applications. Lectures 2 through 5 each take a slice.

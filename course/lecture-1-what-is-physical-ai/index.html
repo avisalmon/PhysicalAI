@@ -156,6 +156,21 @@ html[data-theme=light] .layer .n{color:#fff}
 .players .p{background:var(--bg2);border-radius:14px;padding:.6em .7em}
 .players .p b{display:block;font-size:1.15em;color:var(--strong);margin-bottom:.2em}
 .players .p i{display:block;color:var(--c);font-style:normal;font-weight:600;margin-bottom:.3em}
+.smx{width:100%;border-collapse:separate;border-spacing:0 .18em;font-size:.56em;table-layout:fixed}
+.smx th{font-weight:400;vertical-align:bottom;padding:0 .3em .35em;text-align:center}
+.smx th.who{color:var(--strong);font-weight:700;font-size:1.25em;border-bottom:3px solid var(--c)}
+.smx th.who i{display:block;color:var(--c);font-style:normal;font-weight:600;font-size:.74em;margin-top:.15em}
+.smx th.who.fragment:not(.visible){border-color:transparent}
+.smx th.lay{text-align:left;width:12.5em}
+.smx td{background:var(--bg2);padding:.16em .4em;text-align:center;vertical-align:middle}
+.smx td.lay{text-align:left;color:var(--strong);font-weight:600;border-radius:10px 0 0 10px;white-space:nowrap}
+.smx td.lay .n{display:inline-block;width:1.7em;font-family:'JetBrains Mono',monospace;color:#07090f;background:var(--lc);border-radius:6px;text-align:center;font-weight:600;margin-right:.5em}
+html[data-theme=light] .smx td.lay .n{color:#fff}
+.smx td:last-child{border-radius:0 10px 10px 0}
+.smx .d{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;vertical-align:middle;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+.smx .h{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;vertical-align:middle;border:2.5px solid var(--c);box-sizing:border-box;opacity:.85}
+.smx .o{display:inline-block;width:.35em;height:.35em;border-radius:50%;vertical-align:middle;background:var(--line)}
+.smx td small{display:block;color:var(--muted);font-size:.78em;line-height:1.15;margin-top:.12em}
 .hier{font-size:.6em;display:flex;flex-direction:column;gap:.25em;align-items:center}
 .hier div{width:var(--w);background:var(--bg2);border:1.5px solid var(--c);border-radius:10px;padding:.35em .8em;text-align:center}
 .hier div b{color:var(--c)}
@@ -947,16 +962,83 @@ t = 12.400 s
 </section>
 
 <section>
-  <h2>Five strategies, one market</h2>
-  <div class="players">
-    <div class="p" style="--c:#76b900"><b>NVIDIA</b><i>Full vertical platform</i>CUDA → DGX → Omniverse / Isaac Sim → Cosmos → GR00T → Jetson / Thor. A product at nearly every layer; strongest developer funnel.</div>
-    <div class="p" style="--c:#4285f4"><b>Google DeepMind</b><i>Multimodal intelligence</i>Gemini Robotics 2 (2026): embodied-reasoning “brain” + VLA + on-device model. Partners with Boston Dynamics, Apptronik.</div>
-    <div class="p" style="--c:var(--pink)"><b>Physical Intelligence</b><i>General robot models</i>π0 → π0.7 (2026). Open implementations (openpi). Bets that data + flow-matching policies generalize.</div>
-    <div class="p" style="--c:var(--orange)"><b>Figure / humanoid makers</b><i>Vertically integrated body + data fleet</i>Helix 02 pixels-to-whole-body; BMW deployments. Agility, Apptronik, Unitree, Mentee.</div>
-    <div class="p" style="--c:var(--blue)"><b>Intel</b><i>Open, heterogeneous, low-power edge inference</i>Core Ultra (CPU + GPU + NPU) + OpenVINO Physical AI; x86 industrial host; Gaudi at the datacenter; Mobileye for AVs.</div>
-  </div>
-  <p class="small" style="margin-top:.6em">Plus: Hugging Face <b>LeRobot</b> (open tooling), Qualcomm &amp; Hailo &amp; AMD (edge silicon), Mobileye / Waymo / Tesla (AV stacks), ROS 2 (middleware).</p>
-  <div class="src">Engineering Guide 2026 (“Google, NVIDIA, PI and Figure represent four different strategies”; “Intel’s opportunity”). <a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA Cosmos 3</a> · <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Gemini Robotics 2</a> · <a href="https://www.pi.website/">PI</a> · <a href="https://www.figure.ai/news/helix-02">Helix 02</a>.</div>
+  <h2>Five strategies, one stack <span class="muted" style="font-size:.6em;font-weight:400">· who ships what, at which layer</span></h2>
+  <table class="smx">
+    <tr>
+      <th class="lay"></th>
+      <th class="who fragment" data-fragment-index="1" style="--c:#76b900">NVIDIA<i>Full vertical platform</i></th>
+      <th class="who fragment" data-fragment-index="2" style="--c:#4285f4">Google DeepMind<i>Multimodal brain</i></th>
+      <th class="who fragment" data-fragment-index="3" style="--c:var(--pink)">Physical Intelligence<i>General robot models</i></th>
+      <th class="who fragment" data-fragment-index="4" style="--c:var(--orange)">Figure &amp; humanoid makers<i>Body + brain + data fleet</i></th>
+      <th class="who fragment" data-fragment-index="5" style="--c:var(--blue)">Intel<i>Open, low-power edge inference</i></th>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--lime)"><span class="n">8</span>Systems &amp; apps</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>via Apptronik, Boston Dynamics</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Figure 02 / 03 at BMW; Agility, Unitree, Mentee</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>Mobileye (AVs), majority-owned</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--orange)"><span class="n">7</span>Action &amp; control</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="h"></span><small>Isaac Lab policies</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>on-device model</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>action head only</small></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>whole-body control, own actuators</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>x86 host controller</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--violet)"><span class="n">6</span>Intelligence</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>GR00T</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini Robotics 2</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="d"></span><small>π0 → π0.7, openpi</small></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="d"></span><small>Helix 02</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>OpenVINO Physical AI runs others’ models</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--pink)"><span class="n">5</span>World modeling</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Cosmos, Omniverse</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Genie</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="o"></span></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--cyan)"><span class="n">4</span>Perception &amp; spatial</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac ROS, Metropolis</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>Gemini VLM</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>inside the VLA</small></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>inside Helix</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>OpenVINO CV / VLM inference</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:var(--blue)"><span class="n">3</span>Sensing</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own sensor suite</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>RealSense, spun out 2025</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:#f59e0b"><span class="n">2</span>Dev &amp; learning infra</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Isaac Sim, Isaac Lab</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="d"></span><small>MuJoCo</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="h"></span><small>openpi, own data collection</small></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="h"></span><small>own teleop data fleet</small></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="h"></span><small>OpenVINO tooling, LeRobot / ROS 2 hooks</small></td>
+    </tr>
+    <tr>
+      <td class="lay" style="--lc:#34d399"><span class="n">1</span>Compute</td>
+      <td class="fragment" data-fragment-index="1" style="--c:#76b900"><span class="d"></span><small>Jetson Thor, DGX</small></td>
+      <td class="fragment" data-fragment-index="2" style="--c:#4285f4"><span class="h"></span><small>TPU, datacenter only</small></td>
+      <td class="fragment" data-fragment-index="3" style="--c:var(--pink)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="4" style="--c:var(--orange)"><span class="o"></span></td>
+      <td class="fragment" data-fragment-index="5" style="--c:var(--blue)"><span class="d"></span><small>Core Ultra (CPU+GPU+NPU), Gaudi</small></td>
+    </tr>
+  </table>
+  <p class="small muted" style="margin-top:.25em;font-size:.46em"><span class="smx" style="font-size:1em"><span class="d" style="--c:var(--muted)"></span></span>&nbsp;shipping product at this layer &nbsp;·&nbsp; <span class="smx" style="font-size:1em"><span class="h" style="--c:var(--muted)"></span></span>&nbsp;partial, or through partners &nbsp;·&nbsp; also in the market: Hugging Face LeRobot (open tooling), Qualcomm, Hailo, AMD (edge silicon), Waymo, Tesla (AV stacks), ROS 2 (middleware).</p>
+  <p class="takeaway fragment" data-fragment-index="6" style="margin-top:.25em;font-size:.62em">Read the columns, not the rows. NVIDIA goes wide. Figure goes deep: body, brain and data. DeepMind and PI bet on the brain alone. Intel sits where the model <em>runs</em>: the bottom of the stack and the inference layers.</p>  <div class="src">Engineering Guide 2026 (“Google, NVIDIA, PI and Figure represent four different strategies”; “Intel’s opportunity”). <a href="https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai">NVIDIA Cosmos 3</a> · <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/">Gemini Robotics 2</a> · <a href="https://www.pi.website/">PI</a> · <a href="https://www.figure.ai/news/helix-02">Helix 02</a>.</div>
   <aside class="notes">
     Frame Intel's position against the others' strategies rather than as "NVIDIA competitor". NVIDIA owns the training + simulation + developer funnel. Intel's public story is about where the model runs: inside the robot, on an integrated SoC, with an open deployment stack.
   </aside>

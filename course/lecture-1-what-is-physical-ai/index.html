@@ -280,16 +280,16 @@ html[data-theme=light] .layer .n{color:#fff}
   <h2>Quick calls: is it Physical AI? <span class="muted" style="font-size:.6em;font-weight:400">· ask the room</span></h2>
   <table class="t" style="font-size:.66em">
     <tr><th style="width:38%">Case</th><th style="width:14%">Call</th><th>Why</th></tr>
-    <tr><td>Real-time voice assistant that you can interrupt mid-sentence</td><td class="muted"><b>Digital</b></td><td>Audio in, audio out, nothing in the world changes. Interrupting it changes the input, not the world.</td></tr>
-    <tr><td>Toilet-mounted gas sensors that flag a health condition</td><td class="acc"><b>Physical AI</b></td><td>Learns from physical-world data. No actuation, so not embodied and not robotics.</td></tr>
-    <tr><td>Lane-keeping and emergency braking in a car</td><td class="vio"><b>Embodied</b></td><td>Senses the road, acts on it, and its action changes the next frame. Simple action space: steer, brake, accelerate.</td></tr>
-    <tr><td>Vacuum robot</td><td class="org"><b>Robotics</b></td><td>All four rings. Narrow task, mature because the task is narrow.</td></tr>
-    <tr><td>An LLM that answers questions from a physics textbook</td><td class="muted"><b>Digital</b></td><td>Text about the physical world is still text.</td></tr>
-    <tr><td>A laptop CPU with an NPU running a vision model on a webcam</td><td class="muted"><b>A component</b></td><td>Useful hardware for the Sense and Model boxes; by itself it is a part of a part, not the field.</td></tr>
+    <tr class="fragment" data-fragment-index="0"><td>Real-time voice assistant that you can interrupt mid-sentence</td><td class="muted fragment" data-fragment-index="1"><b>Digital</b></td><td class="fragment" data-fragment-index="1">Audio in, audio out, nothing in the world changes. Interrupting it changes the input, not the world.</td></tr>
+    <tr class="fragment" data-fragment-index="2"><td>Toilet-mounted gas sensors that flag a health condition</td><td class="acc fragment" data-fragment-index="3"><b>Physical AI</b></td><td class="fragment" data-fragment-index="3">Learns from physical-world data. No actuation, so not embodied and not robotics.</td></tr>
+    <tr class="fragment" data-fragment-index="4"><td>Lane-keeping and emergency braking in a car</td><td class="vio fragment" data-fragment-index="5"><b>Embodied</b></td><td class="fragment" data-fragment-index="5">Senses the road, acts on it, and its action changes the next frame. Simple action space: steer, brake, accelerate.</td></tr>
+    <tr class="fragment" data-fragment-index="6"><td>Vacuum robot</td><td class="org fragment" data-fragment-index="7"><b>Robotics</b></td><td class="fragment" data-fragment-index="7">All four rings. Narrow task, mature because the task is narrow.</td></tr>
+    <tr class="fragment" data-fragment-index="8"><td>An LLM that answers questions from a physics textbook</td><td class="muted fragment" data-fragment-index="9"><b>Digital</b></td><td class="fragment" data-fragment-index="9">Text about the physical world is still text.</td></tr>
+    <tr class="fragment" data-fragment-index="10"><td>A laptop CPU with an NPU running a vision model on a webcam</td><td class="muted fragment" data-fragment-index="11"><b>A component</b></td><td class="fragment" data-fragment-index="11">Useful hardware for the Sense and Model boxes; by itself it is a part of a part, not the field.</td></tr>
   </table>
-  <p class="takeaway fragment" style="font-size:.8em">The test: <b>does the model learn from the physical world, and does its output change that world?</b> Yes / yes is embodied. Yes / no is Physical AI. No / no is digital.</p>
+  <p class="takeaway fragment" data-fragment-index="12" style="font-size:.8em">The test: <b>does the model learn from the physical world, and does its output change that world?</b> Yes / yes is embodied. Yes / no is Physical AI. No / no is digital.</p>
   <aside class="notes">
-    Run this as a 2-minute quiz; reveal the "Call" column line by line if you prefer. The voice-assistant case is the one people argue about: the answer is that interrupting it changes what you say, not the world it learned from.
+    Run this as a 2-minute quiz; each click reveals the next case, the click after it reveals the call and the reason. The voice-assistant case is the one people argue about: the answer is that interrupting it changes what you say, not the world it learned from.
   </aside>
 </section>
 

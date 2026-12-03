@@ -319,15 +319,39 @@ html[data-theme=light] .layer .n{color:#fff}
   </aside>
 </section>
 
+<section>
 <section class="vslide">
   <div class="kicker">See it before we define it</div>
   <h2>One neural network, one humanoid, hours of housework</h2>
   <div class="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/lQsvTrRTBRs" title="Figure: Introducing Helix 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-  <div class="src">Video: Figure AI, “Introducing Helix 02” (official YouTube channel). A vision-language-action model controlling the whole body. Requires internet.</div>
+  <div class="src">Video: Figure AI, “Introducing Helix 02” (official YouTube channel). A vision-language-action model controlling the whole body. Requires internet. <b>↓ for what is inside.</b></div>
   <aside class="notes">
     Play ~60-90 seconds. Ask the room: what has to be true for this to work? Perception of cluttered scenes, language understanding, whole-body balance, force control, recovery when a grasp slips. Everything we discuss today is hiding inside this clip.
-    If no internet: skip, describe it, and move on.
+    If no internet: skip, describe it, and move on. Press DOWN for the backup slide with the architecture, if the room asks how it works.
   </aside>
+</section>
+
+<section>
+  <div class="kicker">Backup · what is inside Helix 02</div>
+  <h2 style="margin-bottom:.3em">Pixels to torque, on three clocks</h2>
+  <div class="twocol" style="grid-template-columns:1.15fr 1fr;gap:1em;font-size:1.15em">
+    <div class="grid" style="gap:.4em">
+      <div class="layer" style="--c:var(--violet);grid-template-columns:2.2em 1fr"><span class="n">S2</span><span><b>System 2 · reasons slowly</b> <span class="muted">(a few Hz)</span><br><span class="ex">Vision-language model: reads the scene, understands “carry the bowls to the counter”, emits latent goals. Does not plan footsteps.</span></span></div>
+      <div class="layer" style="--c:var(--cyan);grid-template-columns:2.2em 1fr"><span class="n">S1</span><span><b>System 1 · acts fast</b> <span class="muted">(200 Hz)</span><br><span class="ex">Transformer policy. All sensors in: head cameras, palm cameras, fingertip touch, joint state. All joints out: legs, torso, arms, fingers.</span></span></div>
+      <div class="layer" style="--c:var(--orange);grid-template-columns:2.2em 1fr"><span class="n">S0</span><span><b>System 0 · reflexes</b> <span class="muted">(1 kHz)</span><br><span class="ex">10M-parameter whole-body controller: balance, contact, coordination. Trained on 1,000+ h of human motion, then sim-to-real RL in 200k parallel sims.</span></span></div>
+      <p class="takeaway" style="font-size:.7em;margin-top:.3em">S0 replaced <b>109,504 lines of hand-written C++</b> control code with one learned prior.</p>
+    </div>
+    <div class="grid" style="gap:.4em;font-size:1.1em">
+      <div class="card"><b>Lineage</b><b>Helix</b> (Feb 2025): one network, upper body only, from pixels. <b>Figure 03</b> (late 2025): palm cameras, fingertips that feel ~3 g. <b>Helix 02</b> (Jan 2026): the same idea for the whole body.</div>
+      <div class="card"><b>The hard problem it attacks</b>Loco-manipulation. Lift something and your balance changes; step and your reach changes. Classical stacks stitch walk / stop / stabilise / reach / grasp with state machines. Here one system reasons over the whole body.</div>
+      <div class="card hi"><b>The demo</b>A 4-minute dishwasher cycle across a full kitchen: walk, unload, carry, stack, reload, start. Fully autonomous, no teleoperation, no resets. Also: single pills, syringe volumes, small objects from clutter.</div>
+    </div>
+  </div>
+  <div class="src">Source: Figure AI, “Introducing Helix 02: Full-Body Autonomy”, 27 Jan 2026 (<a href="https://www.figure.ai/news/helix-02">figure.ai/news/helix-02</a>). Figures are the company’s own claims.</div>
+  <aside class="notes">
+    Only if asked. The three clocks are the point: slow semantic reasoning, a fast visuomotor policy, and a kHz reflex layer. We will meet exactly this structure again in "Two loops, two speeds" and in the capability ladder (VLM describes, VLA acts). Everything here is vendor-reported; no independent benchmark yet.
+  </aside>
+</section>
 </section>
 
 <!-- ================= POINT 1: WHAT IS DIFFERENT ================= -->

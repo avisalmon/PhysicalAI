@@ -19,8 +19,8 @@ By the end of the session the audience should be able to:
 
 | Min | Section | Slides |
 |----:|---------|--------|
-| 0–8 | Title, one-line story (↓ backup: digital vs. physical AI timelines on one scale), four circles (AI ⊃ Physical ⊃ Embodied ⊃ Robotics) with examples, "is it Physical AI?" quiz, Helix 02 clip (↓ backup: the S2 / S1 / S0 architecture and the demo), LLM / VLM / VLA in one slide | 1–6 |
-| 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), compound-error chart, the loop, try-it-at-home examples, two loops two speeds, capability ladder, training data, π0 clip (optional) | 6–15 |
+| 0–8 | Title, one-line story (↓ backup: digital vs. physical AI timelines on one scale), four circles (AI ⊃ Physical ⊃ Embodied ⊃ Robotics) with examples, "is it Physical AI?" quiz, Helix 02 clip (↓ backup: the S2 / S1 / S0 architecture and the demo) | 1–5 |
+| 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), LLM / VLM / VLA in one slide, compound-error chart, the loop, try-it-at-home examples, two loops two speeds, capability ladder, training data, π0 clip (optional) | 6–15 |
 | 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 16–18 |
 | 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 19–23 |
 | 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 24–28 |

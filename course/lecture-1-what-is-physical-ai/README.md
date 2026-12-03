@@ -1,7 +1,7 @@
 # Lecture 1 — What is Physical AI? From tokens to torque
 
 **Format:** ~60 min, slides only (no lab). **Audience:** mixed general technical audience / managers.
-**Slides:** [`index.html`](./index.html) (reveal.js, 45 slides plus two vertical backups, under slide 2 and under the Helix clip, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
+**Slides:** [`index.html`](./index.html) (reveal.js, 44 slides plus two vertical backups, under slide 2 and under the Helix clip, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the seven embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
 ## Learning goals
@@ -23,15 +23,15 @@ By the end of the session the audience should be able to:
 | 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), LLM / VLM / VLA in one slide, compound-error chart, the loop, try-it-at-home examples, loop in a box vs. through the world, three clocks one body (human nervous system vs. robot), DeepRacer sim-to-real, capability ladder, training data, π0 clip (optional) | 6–17 |
 | 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 18–20 |
 | 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 21–25 |
-| 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip, what learned models replace | 26–30 |
-| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side, OpenVINO Physical AI clip (optional) | 31–36 |
-| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 37–41 |
-| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 42–44 |
+| 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip | 26–29 |
+| 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, edge compute side by side, OpenVINO Physical AI clip (optional) | 30–35 |
+| 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 36–40 |
+| 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 41–43 |
 
 **Pacing lesson from the dry run:** a discussion-heavy audience spent the whole hour on the first ten slides. If the room is
-talkative, run the **core path** only: 1–5, 7, 9–12, 16, 19–20, 22, 27–28, 32–34, 38, 42. Everything else is backup or a second session.
+talkative, run the **core path** only: 1–5, 7, 9–12, 16, 19–20, 22, 27–28, 31–33, 37, 41. Everything else is backup or a second session.
 
-If short on time, drop: the optional clips, the detail table (slide 8), the Israel slide, "same loop, different bodies", and the "what learned models replace" table.
+If short on time, drop: the optional clips, the detail table (slide 8), the Israel slide and "same loop, different bodies".
 
 Phrases to avoid on stage (dry-run feedback): "new problem space" (sounds philosophical; say *what is the same, what is bigger, what is new*),
 "data must be generated" (say *harvested* for digital, *collected* for physical), and engineering-only analogies; use the bottle / shoelace / mandarin / thermostat examples.

@@ -938,25 +938,6 @@ t = 12.400 s
   </aside>
 </section>
 
-<section>
-  <h2>What the learned model replaces, and what it does not</h2>
-  <table class="t">
-    <tr><th>Classical component</th><th>Pressure from learned models</th><th>Likely 2026–2030 outcome</th></tr>
-    <tr><td>Object recognition / semantic perception</td><td><span class="org">Very high</span></td><td>Foundation-model based</td></tr>
-    <tr><td>Hand-coded task state machines</td><td><span class="org">Very high</span></td><td>Learned / LLM-planned</td></tr>
-    <tr><td>Grasp selection, local manipulation trajectories</td><td><span class="org">High</span></td><td>VLA / diffusion policies increasingly win</td></tr>
-    <tr><td>Navigation, localization, SLAM</td><td>Medium</td><td>Hybrid; geometry stays valuable</td></tr>
-    <tr><td>Collision checking</td><td>Low–medium</td><td>Learned proposals + classical verification</td></tr>
-    <tr><td>Hard safety envelopes</td><td><span class="lime">Low</span></td><td>Classical / formal methods remain</td></tr>
-    <tr><td>Motor current / torque servo loops</td><td><span class="lime">Very low</span></td><td>Deterministic real-time control persists</td></tr>
-    <tr><td>Emergency stop / functional safety</td><td><span class="lime">Very low</span></td><td>Must stay independent of generative uncertainty</td></tr>
-  </table>
-  <div class="src">Engineering Guide 2026, “Does VLA replace the classical robotics stack?”.</div>
-  <aside class="notes">
-    For managers: this table is the hiring and investment map. Perception and task logic are being eaten by foundation models; safety and control are not, and the interface between them is where many of the hard engineering problems live.
-  </aside>
-</section>
-
 <!-- ================= POINT 2: WHERE IS INTEL ================= -->
 <section data-background-class="grad">
   <div class="kicker">Take-home #4</div>

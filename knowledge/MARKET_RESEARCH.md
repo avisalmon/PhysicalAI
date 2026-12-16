@@ -7,3 +7,7 @@ Map products, not just companies. Distinguish horizontal enabling markets from v
 ## Research releases
 
 [2026-12-16 initial matrix](markets/market-landscape-2026-12-16.md) covers 33 IDs; detailed vendor shares remain incomplete. It supersedes the prior 'no estimates yet' status, not the methodology.
+
+## Compute supplier perspective
+
+[All 33 cells: compute and silicon opportunity map](markets/compute-silicon-map-2026-12-16.md). Keep chips, modules/platforms and downstream markets distinct. Use E1–E4 as horizontal revenue buckets and A–D/F as workload/vertical demand tags. No double-counting.

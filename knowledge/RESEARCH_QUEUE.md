@@ -17,3 +17,5 @@ Second pass 2026-12-16: narrower market evidence and supplier concentration adde
 - B1–B6 simulation market deep dive added: CAE/digital-twin estimates and shares, robot-simulation adoption and Intel Gazebo/MuJoCo integration. Narrow shares remain open.
 
 - E3: [product/platform drill-down](markets/e3-edge-platforms-2026-12-16.md) added for Qualcomm, NVIDIA, Intel and additional participants. SKU-level revenue, comparable workload benchmarks, pricing, qualification and actual availability remain open.
+
+- Compute/silicon review: [33-cell opportunity map](markets/compute-silicon-map-2026-12-16.md). Prioritize E3, E1/E2, E4, A3/A6/D2 and F2; narrow Physical AI chip revenue and vendor shares remain open.

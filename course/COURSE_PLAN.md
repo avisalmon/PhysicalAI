@@ -1,10 +1,10 @@
 # Physical AI — Course Plan
 
-**Status:** draft v0.2 (2026-12-16)
+**Status:** draft v0.3 (2026-12-16)
 **Audience:** mixed technical audience and managers. Comfortable with software/hardware concepts; no robotics or ML background assumed.
 **Format:** short lecture series, 5 lectures × ~60 min. Lecture-only: slides, speaker notes, reading list. No labs.
 **Delivery:** web slides (Markdown → reveal.js), published on GitHub Pages from this repo.
-**Sources:** public material only. Primary references in [`references/`](../references/README.md).
+**Knowledge source:** [`knowledge/`](../knowledge/README.md) is canonical. Public input material remains in [`references/`](../references/README.md). The syllabus and all teaching products are downstream derivatives.
 
 ---
 
@@ -13,7 +13,7 @@
 After the series, a participant can:
 
 1. Define Physical AI and explain how it differs from "AI that outputs text" and from classical robotics.
-2. Describe the original eight-layer system stack and the broader [Physical AI Ecosystem Map](ECOSYSTEM_MAP.md): physical runtime, virtual worlds, data and learning, systems engineering, enabling infrastructure, and application markets. Explain how the domains interact.
+2. Describe the original eight-layer system stack and the broader [Physical AI Ecosystem Map](../knowledge/ECOSYSTEM_MAP.md): physical runtime, virtual worlds, data and learning, systems engineering, enabling infrastructure, and application markets. Explain how the domains interact.
 3. Explain what VLMs, VLAs, world models, and foundation policies are and what they can and cannot do today.
 4. Explain why robot data is the binding constraint and the main strategies to work around it.
 5. Read the 2026 industry landscape critically: who does what, what is production-ready vs. research, and what the hard open problems are.
@@ -38,7 +38,7 @@ After the series, a participant can:
 - The paradigm shift: language AI went narrow → foundation models; robotics is attempting the same transition.
 - The critical difference: a wrong token is deleted; a wrong action breaks a glass, hurts a person, or reaches an unrecoverable state.
 - Classical robotics vs. learned robotics — where each wins.
-- **The Physical AI Ecosystem Map** (taxonomy spine): six professional and market domains — A Physical Systems & Runtime; B Virtual Worlds & Simulation; C Data & Intelligence Development; D Systems Engineering & Lifecycle; E Enabling Infrastructure; F Applications & Markets. See [ECOSYSTEM_MAP.md](ECOSYSTEM_MAP.md) for stable subdomain IDs and the market research framework.
+- **The Physical AI Ecosystem Map** (taxonomy spine): six professional and market domains — A Physical Systems & Runtime; B Virtual Worlds & Simulation; C Data & Intelligence Development; D Systems Engineering & Lifecycle; E Enabling Infrastructure; F Applications & Markets. See [ECOSYSTEM_MAP.md](../knowledge/ECOSYSTEM_MAP.md) for stable subdomain IDs and the market research framework.
 - Preserve the original eight-layer system stack as a complementary architecture view. Show the loop from virtual world and physical data to training, validation, deployment and feedback.
 - Capability ladder: VLM → VLA → world model → autonomous agent.
 - Where we are in 2026: open-vocabulary perception (deployed), tabletop manipulation (early-commercial), household autonomy (research).

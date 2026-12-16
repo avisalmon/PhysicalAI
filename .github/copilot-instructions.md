@@ -16,3 +16,7 @@ This repository is **public** and is published as a public web page (GitHub Page
 
 An open educational course about **Physical AI** (AI + robotics, sensing, actuation, embodiment).
 Content is written for a general technical audience and should cite public sources only.
+
+## Canonical knowledge workflow
+
+Start with `knowledge/README.md`. Update canonical knowledge and evidence status before changing downstream slides, syllabus, exercises or reports. Keep supplied material in `references/` intact unless explicitly managing sources. Use stable ecosystem IDs. Distinguish concepts, calculations, reported claims, interpretations and open questions. Review affected outputs and links. All publication rules above still apply.

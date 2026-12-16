@@ -16,13 +16,18 @@ An open, public educational resource on **Physical AI**: the intersection of art
 | 4. The data bottleneck | planned | | |
 | 5. Compute, industry, and the road to 2030 | planned | | |
 
+## Knowledge base — source of truth
+
+Start with [`knowledge/README.md`](knowledge/README.md). Curated knowledge lives there; `references/` holds inputs, and course slides, syllabus, exercises and reports are derivatives.
+
 ## Repository layout
 
 ```
 index.html                       Course landing page (GitHub Pages root)
 course/COURSE_PLAN.md            Syllabus and lecture design
 course/lecture-N-<slug>/         One folder per lecture: index.html (reveal.js deck) + README.md (speaker guide)
-references/                      Public source material and reading list
+knowledge/                       Canonical curated knowledge and evidence
+references/                      Public source material and reading list (inputs)
 ```
 
 ## Presenting

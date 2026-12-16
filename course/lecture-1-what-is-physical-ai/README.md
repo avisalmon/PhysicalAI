@@ -4,6 +4,10 @@
 **Slides:** [`index.html`](./index.html) (reveal.js, 48 slides plus two vertical backups, under slide 2 and under the Helix clip, press ↓ or `DOWN`; press `S` for speaker notes, `T` to switch light / dark, `H` or the ⌂ button to jump back to the first slide). Live: <https://avisalmon.github.io/PhysicalAI/course/lecture-1-what-is-physical-ai/>.
 **Needs internet** for the seven embedded YouTube clips and the CDN assets; everything else (images, chart) is local.
 
+## Knowledge source
+
+This lecture derives from the [canonical knowledge base](../../knowledge/README.md), [foundations](../../knowledge/FOUNDATIONS.md), [ecosystem](../../knowledge/ECOSYSTEM_MAP.md) and domain chapters A–F. Update knowledge first, then the deck and notes. Dated claims remain in the lecture evidence ledger pending primary-source review.
+
 ## Learning goals
 
 By the end of the session the audience should be able to:
@@ -38,7 +42,7 @@ Phrases to avoid on stage (dry-run feedback): "new problem space" (sounds philos
 
 ## Ecosystem map
 
-The new overview replaces the original stack section-divider slide without adding a horizontal slide. The eight-layer architecture slide remains immediately after it. See [the canonical taxonomy](../ECOSYSTEM_MAP.md) for domain and subdomain IDs, boundaries, links to the original stack, and the market research method. The map is a proposed teaching taxonomy, not a measured market ranking. Keep the existing pacing: in a short session show the map first and use the detailed system stack as backup.
+The new overview replaces the original stack section-divider slide without adding a horizontal slide. The eight-layer architecture slide remains immediately after it. See [the canonical taxonomy](../../knowledge/ECOSYSTEM_MAP.md) for domain and subdomain IDs, boundaries, links to the original stack, and the market research method. The map is a proposed teaching taxonomy, not a measured market ranking. Keep the existing pacing: in a short session show the map first and use the detailed system stack as backup.
 
 ## Embedded videos (official channels, YouTube)
 

@@ -21,3 +21,5 @@ Second pass 2026-12-16: narrower market evidence and supplier concentration adde
 - Compute/silicon review: [33-cell opportunity map](markets/compute-silicon-map-2026-12-16.md). Prioritize E3, E1/E2, E4, A3/A6/D2 and F2; narrow Physical AI chip revenue and vendor shares remain open.
 
 - Intel silicon focus view: 12 extracted rows, including E1–E4, A3/A5/A6, D2, F2, and B2/B3/C5 demand channels. Source-linked chip/finished-market distinctions published in canonical research; comparable narrow silicon market sizes, vendor shares and benchmark evidence are not yet complete.
+
+- UC01: [vision transformer inference](use-cases/uc01-vision-transformer.md), ~84 MB FP16 RT-DETRv2-L reference, separate INT8 track. Matched latency/FPS, full system power, complete price and accuracy evidence pending. No vendor winner established.

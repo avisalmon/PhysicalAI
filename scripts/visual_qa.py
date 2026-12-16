@@ -51,8 +51,8 @@ try:
      page.evaluate("document.fonts.ready")
      if not page.evaluate("Array.from(document.styleSheets).some(s=>s.href&&s.href.includes('/dist/reveal.css')&&!!s.ownerNode.sheet)"):
       raise RuntimeError("Reveal stylesheet unavailable")
-     page.evaluate("Reveal.configure({transition:'none',backgroundTransition:'none',autoAnimate:false})")
-     slides=page.evaluate("Reveal.getSlides().map(s=>{const i=Reveal.getIndices(s);return {h:i.h,v:i.v||0}})")
+     page.evaluate("Reveal.configure({transition:'none',backgroundTransition:'none',autoAnimate:false,scrollActivationWidth:0,view:'slide'})")
+     slides=page.evaluate("Array.from(document.querySelectorAll('.reveal .slides > section')).flatMap((s,h)=>{const children=Array.from(s.children).filter(c=>c.tagName==='SECTION');return children.length?children.map((_,v)=>({h,v})):[{h,v:0}]})")
      for theme in ["dark","light"]:
       page.evaluate("t=>{document.documentElement.dataset.theme=t;Reveal.sync();Reveal.layout()}",theme)
       folder=OUT/deck.parent.name/f"{width}x{height}"/theme

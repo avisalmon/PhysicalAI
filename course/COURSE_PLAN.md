@@ -1,6 +1,6 @@
 # Physical AI — Course Plan
 
-**Status:** draft v0.1 (2026-11-29)
+**Status:** draft v0.2 (2026-12-16)
 **Audience:** mixed technical audience and managers. Comfortable with software/hardware concepts; no robotics or ML background assumed.
 **Format:** short lecture series, 5 lectures × ~60 min. Lecture-only: slides, speaker notes, reading list. No labs.
 **Delivery:** web slides (Markdown → reveal.js), published on GitHub Pages from this repo.
@@ -13,7 +13,7 @@
 After the series, a participant can:
 
 1. Define Physical AI and explain how it differs from "AI that outputs text" and from classical robotics.
-2. Describe the full stack of a physical-AI system (sensing → perception → world model → decision → action → compute) and name representative technologies at each layer.
+2. Describe the original eight-layer system stack and the broader [Physical AI Ecosystem Map](ECOSYSTEM_MAP.md): physical runtime, virtual worlds, data and learning, systems engineering, enabling infrastructure, and application markets. Explain how the domains interact.
 3. Explain what VLMs, VLAs, world models, and foundation policies are and what they can and cannot do today.
 4. Explain why robot data is the binding constraint and the main strategies to work around it.
 5. Read the 2026 industry landscape critically: who does what, what is production-ready vs. research, and what the hard open problems are.
@@ -38,7 +38,8 @@ After the series, a participant can:
 - The paradigm shift: language AI went narrow → foundation models; robotics is attempting the same transition.
 - The critical difference: a wrong token is deleted; a wrong action breaks a glass, hurts a person, or reaches an unrecoverable state.
 - Classical robotics vs. learned robotics — where each wins.
-- **The Physical AI stack** (taxonomy spine): Sensing → Perception & spatial understanding → World modeling → Intelligence & decision → Action & control → Computing infrastructure → Development/learning infrastructure.
+- **The Physical AI Ecosystem Map** (taxonomy spine): six professional and market domains — A Physical Systems & Runtime; B Virtual Worlds & Simulation; C Data & Intelligence Development; D Systems Engineering & Lifecycle; E Enabling Infrastructure; F Applications & Markets. See [ECOSYSTEM_MAP.md](ECOSYSTEM_MAP.md) for stable subdomain IDs and the market research framework.
+- Preserve the original eight-layer system stack as a complementary architecture view. Show the loop from virtual world and physical data to training, validation, deployment and feedback.
 - Capability ladder: VLM → VLA → world model → autonomous agent.
 - Where we are in 2026: open-vocabulary perception (deployed), tabletop manipulation (early-commercial), household autonomy (research).
 
@@ -57,7 +58,7 @@ real-time module and a hands-on lab.
 - Perception tasks: detection, tracking, localization, SLAM, semantic mapping, 3D/4D representations, state estimation.
 - Vision-Language Models: CLIP → generative VLMs (Flamingo, BLIP-2, LLaVA, Gemini/GPT-class). Grounding, open-vocabulary detection, spatial reasoning.
 - Limits: a VLM "reasoning about an image" does not guarantee Euclidean geometry, object permanence, or Newtonian physics. Hallucination.
-- World models: predicting consequences before acting (Genie, Cosmos, DreamGen). Why prediction matters for safe action.
+- World models: predicting consequences before acting (Genie, Cosmos, DreamGen). Why prediction matters for safe action. Distinguish learned prediction from explicit numerical physics, calibrated digital twins and virtual sensor observations.
 
 **Learning goals:** name sensors and their outputs; explain SLAM in one sentence; explain what a VLM gives a robot and what it doesn't.
 **Reading:** Taxonomy §Sensing, §Perception, §World Modeling; Engineering Guide §Foundations.
@@ -80,6 +81,7 @@ real-time module and a hands-on lab.
 
 - Internet text is free to copy; robot trajectories need robots, teleoperators, safety supervisors, calibration, and time.
 - Collection channels: teleoperation (leader arms, VR), kinesthetic teaching, simulation + domain randomization, egocentric human video, synthetic trajectories from world models.
+- Virtual development overview: world construction, numerical physics, sensor simulation, synthetic trajectories, parallel training, emulation and co-simulation, verification and sim-to-real. Cross-reference domains B, C and D of the ecosystem map; decide later whether a dedicated lecture is needed.
 - Pooling and positive transfer: Open X-Embodiment (>1 M trajectories, 22 embodiments, 60 datasets), DROID (76 k trajectories, 13 institutions), Octo (~100 demos to adapt).
 - The embodiment gap: what human video can and cannot teach.
 - The data flywheel: deploy → collect → train → deploy more tasks. Who owns the flywheel (fleet operators) and why that matters strategically.
@@ -91,6 +93,7 @@ real-time module and a hands-on lab.
 ### Lecture 5 — Compute, industry landscape, and the road to 2030
 *Silicon, players, maturity, and what to watch.*
 
+- Training vs. simulation vs. edge compute: distinguish the three logical compute roles, which can share physical hardware. Map the industry using the stable ecosystem subdomains rather than edge silicon alone.
 - Training vs. edge compute: datacenter accelerators (FLOPS, memory bandwidth) vs. on-robot SoCs (power envelope, latency, determinism, safety).
 - The hierarchical runtime: slow reasoning (cloud/SoC) vs. fast real-time safety and motor loops on-device. Action shields, fallback controllers.
 - Edge platform landscape: Jetson-class modules, x86 mini-PCs with NPUs, AI accelerators and HATs — using the PAPI survey as a public, evidence-based map. Vendor positioning (NVIDIA vertical stack; x86/OpenVINO alternatives) from public sources only.

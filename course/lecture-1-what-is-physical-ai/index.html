@@ -901,15 +901,24 @@ t = 12.400 s
 </section>
 
 <!-- ================= THE STACK ================= -->
-<section data-background-class="grad">
-  <div class="kicker">The spine of this course</div>
-  <h1>The Physical AI <span class="acc">stack</span></h1>
-  <p class="muted" style="font-size:.8em">Eight layers. Every company, paper and product you will hear about fits in one of them.</p>
-  <aside class="notes">Section divider. ~8 minutes. This is the mental model for the rest of the course.</aside>
+<section>
+  <div class="kicker">The spine of this course · ecosystem map v0.1</div>
+  <h2>Physical AI: the complete ecosystem</h2>
+  <div class="card" style="border-left:4px solid var(--pink);font-size:.62em;padding:.45em .75em;margin-bottom:.45em"><b style="color:var(--pink)">F. Applications &amp; Markets</b> Robotics · mobility · industry · agriculture · healthcare · science · infrastructure</div>
+  <div class="grid g2" style="gap:.42em">
+    <div class="card" style="border-top:3px solid var(--cyan);font-size:.59em;padding:.55em .75em"><b style="color:var(--cyan)">A. Physical Systems &amp; Runtime</b>Embodiment &amp; actuation · Sensing · Perception · Runtime world models · Decision · Control</div>
+    <div class="card" style="border-top:3px solid var(--violet);font-size:.59em;padding:.55em .75em"><b style="color:var(--violet)">B. Virtual Worlds &amp; Simulation</b>World construction · Computational physics · Graphics &amp; sensor simulation · Digital twins · Learned world models · Parallel simulation</div>
+    <div class="card" style="border-top:3px solid var(--lime);font-size:.59em;padding:.55em .75em"><b style="color:var(--lime)">C. Data &amp; Intelligence Development</b>Physical data · Synthetic experience · Data engineering · Foundation models · Robot learning · Optimization</div>
+    <div class="card" style="border-top:3px solid var(--orange);font-size:.59em;padding:.55em .75em"><b style="color:var(--orange)">D. Systems Engineering &amp; Lifecycle</b>Architecture &amp; integration · Emulation / co-simulation · Verification · Sim-to-real · Safety &amp; security · Fleet operations</div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--blue);font-size:.62em;padding:.45em .75em;margin-top:.45em"><b style="color:var(--blue)">E. Enabling Infrastructure</b> Training compute · simulation compute · edge compute · connectivity &amp; storage · software foundations &amp; interoperability</div>
+  <p class="takeaway" style="font-size:.65em;margin:.45em 0 0">Build a virtual world → generate experience → train → validate → deploy → collect real data → improve.</p>
+  <div class="src">Course-authored proposed taxonomy: <a href="../ECOSYSTEM_MAP.md">full taxonomy and market research framework</a>. Not a formal standard or a market-share ranking.</div>
+  <aside class="notes">The earlier eight-layer stack is a useful system view, but it compresses an entire virtual-development ecosystem into layers 2 and 5. Use this map first. A is what runs in the world; B is how we represent and simulate it; C is how we create data and learn; D connects design, verification and deployment; E supplies all four domains; F is where they create value. Distinguish a numerical physics engine from a learned world model and from a digital twin of a specific asset. The same product can span domains, and simulation is not the same as processor or controller emulation. No ranking of companies yet. The next slide preserves the original stack as a complementary system view.</aside>
 </section>
 
 <section>
-  <h2>The stack, bottom to top</h2>
+  <h2>The original system stack, bottom to top</h2>
   <div class="stack">
     <div class="layer" style="--c:var(--lime)"><span class="n">8</span><b>Systems &amp; applications</b><span class="ex">AVs, humanoids, drones, farms, factories, satellites, labs</span></div>
     <div class="layer" style="--c:var(--orange)"><span class="n">7</span><b>Action &amp; control</b><span class="ex">Motion planning, whole-body control, servo loops, safety envelopes, actuators</span></div>
@@ -923,7 +932,7 @@ t = 12.400 s
   <div class="small muted" style="margin-top:.5em;line-height:1.45"><b>Terms:</b> <b>AV</b> autonomous vehicle · <b>RL</b> reinforcement learning, learn by trial, error and reward · <b>SLAM</b> Simultaneous Localization And Mapping, build the map while working out where you are in it · <b>IMU</b> inertial measurement unit, the accelerometer + gyroscope that senses motion and tilt · <b>OXE</b> Open X-Embodiment, a shared dataset of robot demonstrations · <b>SoC</b> system on chip · <b>NPU</b> neural processing unit · <b>MCU</b> microcontroller · <b>FPGA</b> field-programmable gate array, reconfigurable hardware for hard real-time loops</div>
   <div class="src">Layering follows the course taxonomy reference (“Physical AI — Taxonomy, Technology Stack, and Ecosystem Mapping”).</div>
   <aside class="notes">
-    Read it bottom-up: silicon, then the tools to build and train, then the sense-model-decide-act layers, then applications. Lectures 2 through 5 each take a slice.
+    Read the original system stack bottom-up: silicon, tools to build and train, sense-model-decide-act, applications. The ecosystem map on the preceding slide expands the development layers into dedicated professional domains. Lectures 2 through 5 each take a slice.
     Foreshadow: on the Intel slide we will light up specific layers.
   </aside>
 </section>
@@ -974,7 +983,7 @@ t = 12.400 s
 </section>
 
 <section>
-  <h2>Five strategies, one stack <span class="muted" style="font-size:.6em;font-weight:400">· who ships what, at which layer</span></h2>
+  <h2>Five strategies on the original stack <span class="muted" style="font-size:.6em;font-weight:400">· who ships what, at which layer</span></h2>
   <table class="smx">
     <tr>
       <th class="lay"></th>

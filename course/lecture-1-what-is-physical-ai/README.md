@@ -12,7 +12,7 @@ By the end of the session the audience should be able to:
    (more inputs/outputs, data collected not harvested, world-speed time **vs.** actions change the input, physical cost of mistakes, time-bounded planning).
 2. List sensing modalities **beyond vision** (range, touch, force, proprioception, sound, chemistry, environment) and say why fusion is necessary.
 3. Argue that Physical AI is **not only robotics** (AVs, drones, agriculture, factories, earth observation, self-driving labs, simulators).
-4. Draw the **eight-layer stack**, place the major players on it, and describe **Intel's public footprint** and gaps.
+4. Draw the **six-domain Physical AI Ecosystem Map** and relate it to the original **eight-layer system stack**; distinguish example players from evidenced market leaders.
 5. Ask the right calibration question of any demo: *benchmark, selected demo, pilot, or paid deployment?*
 
 ## Run of show (60 min)
@@ -23,7 +23,7 @@ By the end of the session the audience should be able to:
 | 8–22 | **#1 What is different**: same-only-more vs. genuinely new, detail table (backup), LLM / VLM / VLA in one slide, compound-error chart, the loop, try-it-at-home examples, loop in a box vs. through the world, three clocks one body (human nervous system vs. robot), DeepRacer sim-to-real, capability ladder, training data, π0 clip (optional) | 6–17 |
 | 22–29 | **#2 Sensing is not only vision**: sensor zoo, why one sense is never enough | 18–20 |
 | 29–35 | **#3 Not only robotics**: application map, photo grid, same loop different bodies, LaserWeeding clip (optional) | 21–25 |
-| 35–42 | **The stack**: eight layers, hierarchy inside a robot, Atlas hybrid-control clip | 26–29 |
+| 35–42 | **The ecosystem and stack**: six-domain map, original eight layers, hierarchy inside a robot, Atlas hybrid-control clip | 26–29 |
 | 42–51 | **#4 Where is Intel**: five strategies, Intel on the stack, strengths/gaps/opening, one token through a transformer (why decoding streams the whole model), the game of AI on the edge (roofline: memory, bandwidth, TOPS, price & power), head to head Orin Nano Super vs Core Ultra 258V on the same workloads, edge compute side by side, the price-vs-bandwidth map, OpenVINO Physical AI clip (optional) | 30–39 |
 | 51–56 | **2026 reality check**: maturity table, frontier in one line each, Gemini Robotics 2 clip (optional), Israel note (optional) | 40–44 |
 | 56–60 | Take-homes, course roadmap, Q&A on the sources slide | 45–47 |
@@ -35,6 +35,10 @@ If short on time, drop: the optional clips, the detail table (slide 8), the Isra
 
 Phrases to avoid on stage (dry-run feedback): "new problem space" (sounds philosophical; say *what is the same, what is bigger, what is new*),
 "data must be generated" (say *harvested* for digital, *collected* for physical), and engineering-only analogies; use the bottle / shoelace / mandarin / thermostat examples.
+
+## Ecosystem map
+
+The new overview replaces the original stack section-divider slide without adding a horizontal slide. The eight-layer architecture slide remains immediately after it. See [the canonical taxonomy](../ECOSYSTEM_MAP.md) for domain and subdomain IDs, boundaries, links to the original stack, and the market research method. The map is a proposed teaching taxonomy, not a measured market ranking. Keep the existing pacing: in a short session show the map first and use the detailed system stack as backup.
 
 ## Embedded videos (official channels, YouTube)
 

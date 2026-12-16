@@ -46,3 +46,24 @@ Price basis: [PAPI archived dataset](../../references/PAPI/PAPI_master_dataset.c
 - Show Pareto frontier: maximize FPS while minimizing price and energy per image under the accuracy/latency gates. Only after matched data exists, an optional single score with explicit weights: 40% FPS, 30% FPS/$, 30% FPS/W, normalized against fixed reference values. Weights are provisional; don't impute absent measurements or declare a winner from peak TOPS or unrelated models.
 
 Next work: collect matched same-checkpoint measurements (FP16 and INT8 separately) and complete cost/power evidence. Intel's NPU versus GPU/CPU execution is particularly important; a vendor can win a particular workload even if its generic TOPS score is lower.
+
+## Preliminary engineering estimate — INT8 scenario, not measured
+
+A common 10% effective peak utilization is a deliberately transparent what-if assumption, not a vendor-specific fitted efficiency. Sensitivity: 5–15%. FPS = peak INT8 TOPS × utilization / 0.136 TOP/image, assuming the published 136 GFLOPs count uses the same operation convention as TOPS; if it counts MACs differently the absolute estimates scale accordingly. Assumes supported graph, no significant host fallback, comparable accuracy, and negligible overhead beyond the assumed utilization. Real throughput could fall outside the sensitivity band. Intel advertised peak density is unspecified; do not interpret the comparison as certified dense-to-dense. Power is an illustrative full-system budgeting assumption, not measured or a vendor specification. Prices are historical estimates or launch prices, not verified comparable complete BOMs.
+
+| Platform | Engine | Peak INT8 TOPS | USD | Scenario FPS at 10% | FPS at 5–15% | Assumed W | FPS per $1k | FPS/W | Evidence caveat |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Jetson Orin Nano Super | GPU | 33 | $249.00 | 24 | 12–36 | 30 | 97.4 | 0.81 | Dense INT8; kit launch price, storage extra |
+| Intel Core Ultra 5 325 | NPU | 47 | $599.99 | 35 | 17–52 | 35 | 57.6 | 0.99 | Advertised INT8; density not established |
+| Intel Core Ultra 9 386H | NPU | 50 | $1269.00 | 37 | 18–55 | 45 | 29.0 | 0.82 | Advertised INT8; density not established |
+| Qualcomm IQ-9075 EVK | NPU | 100 | $999.00 | 74 | 37–110 | 35 | 73.6 | 2.10 | Dense INT8; archived EVK price |
+| Intel Core Ultra X7 358H | Arc B390 GPU | 122 | Unknown | 90 | 45–135 | 55 | N/A | 1.63 | Advertised INT8; density not established; complete system price pending |
+
+### Published FP16 reference points (separate, not INT8 estimates)
+
+- [Vision Analysis RT-DETRv2-R50](https://www.visionanalysis.org/model/rtdetrv2-r50): Jetson Orin Nano Super, TensorRT FP16, 24.2 FPS / 41.3 ms, mini500 dataset. At the $249 launch kit price this is about 97 FPS per $1k, excluding required extras. No measured watts available here.
+- [NVIDIA DeepStream 9.1](https://docs.nvidia.com/metropolis/deepstream/9.1/text/DS_Performance.html): RT-DETR 640×640 FP16, 96 FPS AGX Orin and 208 FPS AGX Thor (no tracker). At historical PAPI prices, about 30.5 and 41.6 FPS per $1k respectively; model revision/pipeline not matched to the Nano measurement. Do not rank as identical tests.
+
+Sources for scenario peaks: [Intel 325](https://www.intel.com/content/www/us/en/products/sku/245720/intel-core-ultra-5-processor-325-12m-cache-up-to-4-50-ghz/specifications.html), [Intel 386H](https://www.intel.com/content/www/us/en/products/sku/245529/intel-core-ultra-9-processor-386h-18m-cache-up-to-4-90-ghz/specifications.html), [Lenovo specifications including X7 358H](https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Mini_01IPH11/Yoga_Mini_01IPH11_Spec.html), [Qualcomm IQ-9075](https://www.qualcomm.com/internet-of-things/products/iq9-series/iq-9075), [NVIDIA Nano launch](https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/), [RT-DETR model](https://github.com/lyuwenyu/RT-DETR). 
+
+Decision: Nano leads modeled price efficiency among priced rows, Qualcomm leads modeled energy efficiency at the assumed watts, and Intel X7 358H GPU merits testing because its peak is substantially higher than the NPU-only comparisons. These are scenario outcomes, not measured winners. At equal effective utilization, the $600 Intel 325 must sustain about 58 FPS to equal Nano's observed 24.2 FPS at $249. This threshold is conditional on the historic prices and comparable accuracy and pipeline.

@@ -30,8 +30,23 @@ hits=$(scan 'intel[ -](confidential|top secret|internal|restricted secret)|inter
 [ -n "$hits" ] && report "Intel-internal marker found:" && printf '%s\n' "$hits"
 
 # 3. intel.com hosts that are not on the public allow-list
-allow='(www|newsroom|ark|download|downloadmirror|cdrdv2|community|builders|edc|open|software|developer|docs|cache-www|lists|github)\.intel\.com'
-hits=$(scan '[a-z0-9-]+\.intel\.com' | grep -v -i -E "$allow" || true)
+# Match each complete hostname separately, so a public host cannot mask
+# a private host on the same line. Only explicitly public hosts are allowed.
+allow=':((www|newsroom|ark|download|downloadmirror|cdrdv2|community|builders|edc|open|software|developer|docs|cache-www|lists|github)\.intel\.com|developer\.robotics\.intel\.com)
+[ -n "$hits" ] && report "Non-public intel.com host referenced:" && printf '%s\n' "$hits"
+
+# 4. Secrets
+hits=$(scan 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(^|[^a-z])sk-(proj-)?[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|secret[_-]?key|client[_-]?secret|password|passwd|auth[_-]?token|access[_-]?token)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9/+_=-]{12,}')
+[ -n "$hits" ] && report "Possible secret / credential:" && printf '%s\n' "$hits"
+
+if [ "$fail" -ne 0 ]; then
+  printf '\n[public-check] BLOCKED. This repository is public. Move the material to private/ or remove it.\n'
+  printf '[public-check] If this is a false positive, fix the wording or extend the allow-list in scripts/public-check.sh.\n\n'
+  exit 1
+fi
+printf '[public-check] OK: no Intel-internal markers or secrets found.\n'
+exit 0
+hits=$(printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 git grep -I -n -i -o -E -e '([a-z0-9-]+\.)+intel\.com' --cached -- 2>/dev/null | grep -v -i -E "$allow" || true)
 [ -n "$hits" ] && report "Non-public intel.com host referenced:" && printf '%s\n' "$hits"
 
 # 4. Secrets

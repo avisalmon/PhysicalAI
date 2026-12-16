@@ -149,3 +149,7 @@ See [machine-readable matrix](market-matrix-2026-12-16.csv) and the [market prot
 - LOCOMOTION: https://www.mdpi.com/2410-390x/10/1/8
 - NVCOSMOS: https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai
 - CARLA: https://www.cvc.uab.es/blog/2017/11/22/carla-an-open-source-simulator-for-autonomous-driving-research/
+
+## A6 refinement — motion control
+
+A6 refinement (2025 global): standalone motion controllers $1.523bn (Global Info Research); PC-based multi-axis motion controllers $1.133bn (LP Information, includes controller hardware/software and interfaces, not just CPUs); another narrower PC-based report has conflicting $208m/$361m figures and is not used for sizing. Industrial PC market $5.42bn (Mordor, all applications) is a separate overlapping proxy. Intel-addressable processor silicon revenue remains unknown. Intel's documented WMX R2 partner stack runs on Intel architecture IPCs with Core Ultra Series 3, TCC and ECI. These figures are not additive and do not imply Intel share. [Detailed evidence](a6-motion-control-2026-12-16.md).

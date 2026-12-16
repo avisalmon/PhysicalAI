@@ -54,14 +54,14 @@ try:
      page.evaluate("Reveal.configure({transition:'none',backgroundTransition:'none',autoAnimate:false})")
      slides=page.evaluate("Reveal.getSlides().map(s=>{const i=Reveal.getIndices(s);return {h:i.h,v:i.v||0}})")
      for theme in ["dark","light"]:
-      page.evaluate("t=>{document.documentElement.dataset.theme=t;Reveal.layout()}",theme)
+      page.evaluate("t=>{document.documentElement.dataset.theme=t;Reveal.sync();Reveal.layout()}",theme)
       folder=OUT/deck.parent.name/f"{width}x{height}"/theme
       folder.mkdir(parents=True,exist_ok=True)
       for idx in slides:
        page.evaluate("i=>{Reveal.slide(i.h,i.v,0);const a=Reveal.getCurrentSlide().querySelectorAll('.fragment');Reveal.slide(i.h,i.v,a.length?999:0);Reveal.layout()}",idx)
        page.wait_for_timeout(100)
        page.evaluate("Promise.race([Promise.allSettled([...Reveal.getCurrentSlide().querySelectorAll('img')].map(i=>i.decode())),new Promise(r=>setTimeout(r,2500))])")
-       shot=folder/f"{idx['h']:03d}-{idx['v']:02d}.png"
+       shot=folder/f"{int(idx['h']):03d}-{int(idx['v']):02d}.png"
        page.screenshot(path=str(shot),animations="disabled")
        report["slides"].append({"deck":deck.parent.name,"viewport":[width,height],"theme":theme,"index":idx,"image":str(shot.relative_to(OUT)),**page.evaluate(measure)})
      if errors:
@@ -75,6 +75,8 @@ finally:
  server.shutdown()
  (OUT/"report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
  print("Screenshots:",len(report["slides"]),"runtime errors:",len(report["errors"]))
+ for err in report["errors"]:
+  print("QA ERROR:",err)
  for row in report["slides"]:
   if row["flags"]:
    print(row["deck"],row["viewport"],row["theme"],row["index"],row["title"],row["flags"])

@@ -210,6 +210,24 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
 .chart .lbl{font-weight:700;font-size:13px}
 .capcard{position:absolute;left:0;bottom:0;max-width:62%;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:.6em .9em;font-size:.6em}
 .capcard b{color:var(--strong)}
+
+/* Visual QA: theme colors must win over Reveal's inferred background theme. */
+html[data-theme="dark"] .reveal,html[data-theme="dark"] .reveal .slides section{color:#e8edf7}
+html[data-theme="dark"] .reveal .slides section :is(h1,h2,h3,h4){color:#fff}
+html[data-theme="dark"] .reveal .controls{color:var(--cyan)}
+html[data-theme="light"] .reveal,html[data-theme="light"] .reveal .slides section{color:#1f2937}
+html[data-theme="light"] .reveal .slides section :is(h1,h2,h3,h4){color:#0b1220}
+.reveal .slides section.qa-dense h2{font-size:1.38em;margin-bottom:.28em}
+.reveal .slides section.qa-dense .src{position:static;margin-top:.35em;line-height:1.18}
+.reveal .slides section.qa-dense .takeaway{padding:.35em .65em;margin:.3em 0 0}
+.reveal .slides section.qa-dense table{margin:.2em auto}
+.reveal .slides section.qa-dense table :is(td,th){padding:.10em .25em;line-height:1.12}
+.reveal .slides section.qa-dense .smx td small{display:inline;margin-left:.18em;font-size:.85em;line-height:1.1}
+.reveal .slides section.qa-dense .smx th.who{font-size:1.02em}
+.reveal .slides section.qa-dense .smx th.lay{width:11em}
+.reveal .slides section.qa-dense .smx{border-spacing:0 .08em}
+.reveal .slides section.qa-dense .sota{margin-top:.28em;padding-top:.22em;line-height:1.22}
+
 </style>
 <script>
 (function(){var k='pai-theme',t=localStorage.getItem(k);if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
@@ -557,9 +575,9 @@ html[data-theme=light] .smx td.lay .n{color:#fff}
   </aside>
 </section>
 
-<section>
+<section class="qa-dense">
   <h2 style="margin-bottom:.3em">Try it at home <span class="muted" style="font-size:.6em;font-weight:400">· everyday tasks that are still research problems</span></h2>
-  <div class="grid g3" style="font-size:.82em;gap:.5em">
+  <div class="grid g3" style="font-size:.76em;gap:.38em">
     <div class="card"><span class="ic">🍾</span><b>Lift a bottle</b>You guess its weight, grip, and <b>correct within milliseconds</b> when it is lighter than expected. Estimate → act → feel → re-estimate, at reflex speed.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> fingertips that feel ~3 g (Figure 03) or 1 mN (Meta Digit 360). Sensors are near human; the millisecond grip correction on unknown objects is not.</span></div>
     <div class="card"><span class="ic">🍊</span><b>Peel a mandarin</b>Pressure, texture, temperature at the fingertips; the fruit changes shape after every move. There is no internet of “how it feels”.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> a dual-arm robot peeled a banana end to end (Univ. of Tokyo, T-RO 2024), after many human demos, slowly. Nobody peels a mandarin yet.</span></div>
     <div class="card"><span class="ic">👟</span><b>Tie a shoelace</b>Deformable object, two hands, occluded by your own fingers, dozens of micro-corrections. A VLM can describe it; acting on it is another discipline.<span class="sota fragment" data-fragment-index="1"><b>Robots today:</b> ALOHA Unleashed (DeepMind 2024) ties a bow on a shoe, two arms, from large-scale demos. One shoe, one lace type, one skill.</span></div>
@@ -982,8 +1000,8 @@ t = 12.400 s
   <aside class="notes">Section divider. ~8 minutes. Everything here is from public pages: intel.com, newsroom.intel.com, the public Engineering Guide and the PAPI platform survey in references.</aside>
 </section>
 
-<section>
-  <h2>Five strategies on the original stack <span class="muted" style="font-size:.6em;font-weight:400">· who ships what, at which layer</span></h2>
+<section class="qa-dense">
+  <h2>Five strategies on the stack <span class="muted" style="font-size:.6em;font-weight:400">· who ships what</span></h2>
   <table class="smx">
     <tr>
       <th class="lay"></th>
@@ -1111,7 +1129,7 @@ t = 12.400 s
   </aside>
 </section>
 
-<section>
+<section class="qa-dense">
   <h2>One token through a transformer <span class="muted" style="font-size:.6em;font-weight:400">· decoding is a streaming job</span></h2>
   <svg viewBox="0 0 760 190" style="width:100%;height:auto;display:block;font-family:Inter,system-ui,sans-serif">
     <defs><marker id="tkA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>

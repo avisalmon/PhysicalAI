@@ -10,3 +10,7 @@ Before marking a slide revision complete:
 ## Initial review (2026-12-16)
 
 The ecosystem slide was rendered in a local Chromium approximation using the deck's inline CSS, on a 1400×800 canvas in both themes. The six groups were distinguishable, with no apparent clipping; dense body copy was identified as a projection-readability concern. The complete Reveal runtime was not available in that environment. This is a partial review, not a full-deck pass. The workflow below provides the actual-render path. 
+
+## Actual browser run (2026-12-16)
+
+GitHub Actions run 49779041663 generated 200 desktop screenshots (50 slides, two viewports and two themes) with actual Reveal.js. The archive was downloaded and inspected. Dark theme had severe contrast problems; three dense slides (everyday tasks, vendor matrix and transformer bandwidth) had viewport clipping. Mobile capture stopped on a numeric slide-index formatting error. Added explicit theme colors and dense-slide layout adjustments, and corrected index formatting. A rerun is needed; not yet signed off. The videos were deliberately not played by automated QA.

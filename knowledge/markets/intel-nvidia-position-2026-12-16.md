@@ -30,3 +30,7 @@
 ## Research priorities
 
 Continue both tracks: establish size for the nine unsized segments where possible, and establish vendor leadership/share on consistent denominators across all 33 segments. Prioritize B2–B6 simulation, C4/C5 learning, E1/E3 compute, and A3/A6 runtime. Separate proven revenue share from documented deployments, adoption, benchmark performance and portfolio coverage. No fabricated share or numeric score where data are missing. This brief is a preliminary strategic synthesis, not completion of the market study.
+
+## Important refinement
+
+The [second-pass market evidence](market-evidence-supplement-2026-12-16.md) provides a broad Edge AI 2025 estimate of Intel 8.8%, NVIDIA 9.3%, Qualcomm 15.6%. This is near parity between Intel and NVIDIA in that particular broad market, not robotics-only share. In conventional CAE/HIL/industrial hardware, specialist firms lead; NVIDIA's integrated robotics stack advantage must not be generalized to all markets. RealSense was acquired by Cognex on Dec 2, 2026 (SEC filing linked in supplement), superseding the spinout-only description.

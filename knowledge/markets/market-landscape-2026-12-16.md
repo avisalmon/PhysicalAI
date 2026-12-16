@@ -129,3 +129,7 @@ See [machine-readable matrix](market-matrix-2026-12-16.csv) and the [market prot
 ## Competitive position follow-up
 
 [Evidence-based NVIDIA vs Intel comparison, 2026-12-16](intel-nvidia-position-2026-12-16.md). Financial anchors and product evidence are separated from inferred positioning and unavailable market shares.
+
+## Second-pass evidence update
+
+[Market evidence supplement](market-evidence-supplement-2026-12-16.md): narrower sizes, concentration figures, and a material ownership correction (RealSense acquired by Cognex Dec 2, 2026). Where the dated initial matrix conflicts, the supplement governs; historical estimates remain traceable.

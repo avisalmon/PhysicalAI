@@ -19,3 +19,5 @@ Second pass 2026-12-16: narrower market evidence and supplier concentration adde
 - E3: [product/platform drill-down](markets/e3-edge-platforms-2026-12-16.md) added for Qualcomm, NVIDIA, Intel and additional participants. SKU-level revenue, comparable workload benchmarks, pricing, qualification and actual availability remain open.
 
 - Compute/silicon review: [33-cell opportunity map](markets/compute-silicon-map-2026-12-16.md). Prioritize E3, E1/E2, E4, A3/A6/D2 and F2; narrow Physical AI chip revenue and vendor shares remain open.
+
+- Intel silicon focus view: 12 extracted rows, including E1–E4, A3/A5/A6, D2, F2, and B2/B3/C5 demand channels. Source-linked chip/finished-market distinctions published in canonical research; comparable narrow silicon market sizes, vendor shares and benchmark evidence are not yet complete.

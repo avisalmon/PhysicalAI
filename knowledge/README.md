@@ -27,3 +27,5 @@ The curated knowledge lives here. The original `references/` files are inputs, n
 6. Review affected deliverables, links and public-content policy before committing.
 
 Initial migration integrates the main concepts developed so far and preserves existing lecture text as dated evidence. Original reference files stay intact; unreviewed source details are not promoted to canonical facts.
+
+All changed decks require [Visual QA](../course/VISUAL_QA.md) before release sign-off; automated checks and actual screenshot review are separate.

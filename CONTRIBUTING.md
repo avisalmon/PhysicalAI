@@ -40,3 +40,7 @@ Policy files (README, CONTRIBUTING, `.gitignore`, copilot instructions) are exem
 - Write for a general technical audience; cite public sources.
 - Prefer open datasets, open-source tools, and publicly available papers.
 - Keep course material vendor-neutral unless the public documentation is being referenced.
+
+## Visual release review
+
+Follow [Visual QA](course/VISUAL_QA.md) for every changed deck. Automated screenshots and manual review are required before visual sign-off.

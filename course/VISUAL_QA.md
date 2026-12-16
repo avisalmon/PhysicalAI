@@ -1,0 +1,12 @@
+# Visual QA — mandatory release review
+
+Before marking a slide revision complete:
+1. Render the actual Reveal.js deck in Chromium (not an approximation), in both light and dark themes, at presentation and mobile viewport sizes.
+2. Capture every slide, including vertical slides and the final fragment state. Review typography, hierarchy, contrast, overflow, overlaps, diagrams, source labels, navigation and missing assets. Test interactive fragments and video playback separately; screenshots alone do not establish them.
+3. Record the commit, screenshots, report, identified issues and manual review status. Fix material defects and rerun. A green automated geometry check is not visual sign-off. If rendering is blocked, explicitly mark visual QA incomplete.
+4. Run the Visual QA GitHub Actions workflow automatically on deck changes or manually. Download its screenshot/report artifact. Local equivalent: install Playwright and Chromium, then run `python scripts/visual_qa.py` from the repository root with access to the external assets.
+5. Review small-text flags in the context of projection and mobile readability. Runtime errors and clipping are failures. Do not claim a complete visual review before inspecting the output.
+
+## Initial review (2026-12-16)
+
+The ecosystem slide was rendered in a local Chromium approximation using the deck's inline CSS, on a 1400×800 canvas in both themes. The six groups were distinguishable, with no apparent clipping; dense body copy was identified as a projection-readability concern. The complete Reveal runtime was not available in that environment. This is a partial review, not a full-deck pass. The workflow below provides the actual-render path. 

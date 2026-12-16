@@ -20,3 +20,7 @@ Content is written for a general technical audience and should cite public sourc
 ## Canonical knowledge workflow
 
 Start with `knowledge/README.md`. Update canonical knowledge and evidence status before changing downstream slides, syllabus, exercises or reports. Keep supplied material in `references/` intact unless explicitly managing sources. Use stable ecosystem IDs. Distinguish concepts, calculations, reported claims, interpretations and open questions. Review affected outputs and links. All publication rules above still apply.
+
+## Visual QA
+
+Follow `course/VISUAL_QA.md` on every slide change. Render actual decks, inspect screenshots and rerun after fixes. Report blocked or pending checks; never claim an unperformed review.

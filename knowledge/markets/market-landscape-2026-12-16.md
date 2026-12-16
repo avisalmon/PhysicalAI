@@ -125,3 +125,7 @@
 - RS: https://www.realsenseai.com/news-insights/news/realsense-completes-spin-out-from-intel-raises-50-million-to-accelerate-ai-powered-vision-for-robotics-and-biometrics/
 
 See [machine-readable matrix](market-matrix-2026-12-16.csv) and the [market protocol](../MARKET_RESEARCH.md). The CSV retains source IDs and the same evidence labels.
+
+## Competitive position follow-up
+
+[Evidence-based NVIDIA vs Intel comparison, 2026-12-16](intel-nvidia-position-2026-12-16.md). Financial anchors and product evidence are separated from inferred positioning and unavailable market shares.

@@ -22,3 +22,6 @@ Parallel environments, resets and GPU batching can generate experience without p
 
 ## Provenance
 Course synthesis based on the [Engineering Guide](../../references/VLM-VLA-Physical-AI-Engineering-Guide-2026.md), [reference catalog](../../references/README.md), [prior lecture](../evidence/lecture-1-baseline.md) and expanded [taxonomy](../ECOSYSTEM_MAP.md). Named products are examples; historical claims have not been newly verified. See [sources](../SOURCES.md) and [research queue](../RESEARCH_QUEUE.md).
+
+## Verified product and market follow-up (2026-12-16)
+Intel Robotics AI Suite 2026.3 integrates Gazebo Harmonic and MuJoCo, ROS 2 bridges, virtual sensors, headless execution and mock hardware. This is documented simulation capability, not ownership of the open engines or evidence of market share. See [primary documentation](https://developer.robotics.intel.com/2026.3/development-stack/components/simulation/index.html) and [B1–B6 market deep dive](../markets/simulation-market-deep-dive-2026-12-16.md).

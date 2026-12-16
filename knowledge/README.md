@@ -33,3 +33,5 @@ All changed decks require [Visual QA](../course/VISUAL_QA.md) before release sig
 ## Market landscape
 
 [First research pass — 33 subdomains, 2026-12-16](markets/market-landscape-2026-12-16.md) and [CSV matrix](markets/market-matrix-2026-12-16.csv). Preliminary, source-linked; direct markets, proxies, and unknowns distinguished.
+
+- [Simulation market deep dive (B1–B6)](markets/simulation-market-deep-dive-2026-12-16.md): scoped market shares, adoption evidence, and Intel simulation correction.

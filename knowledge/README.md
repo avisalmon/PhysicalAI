@@ -29,3 +29,7 @@ The curated knowledge lives here. The original `references/` files are inputs, n
 Initial migration integrates the main concepts developed so far and preserves existing lecture text as dated evidence. Original reference files stay intact; unreviewed source details are not promoted to canonical facts.
 
 All changed decks require [Visual QA](../course/VISUAL_QA.md) before release sign-off; automated checks and actual screenshot review are separate.
+
+## Market landscape
+
+[First research pass — 33 subdomains, 2026-12-16](markets/market-landscape-2026-12-16.md) and [CSV matrix](markets/market-matrix-2026-12-16.csv). Preliminary, source-linked; direct markets, proxies, and unknowns distinguished.

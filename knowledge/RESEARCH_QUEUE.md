@@ -15,3 +15,5 @@ No completion claim without evidence.
 Second pass 2026-12-16: narrower market evidence and supplier concentration added for B1/B2/B4/B5/B6, C1/C4, D2/D3/D6, A1/A2/A3, E3; further individual vendor shares and exact unbundled denominators remain open. See [supplement](markets/market-evidence-supplement-2026-12-16.md).
 
 - B1–B6 simulation market deep dive added: CAE/digital-twin estimates and shares, robot-simulation adoption and Intel Gazebo/MuJoCo integration. Narrow shares remain open.
+
+- E3: [product/platform drill-down](markets/e3-edge-platforms-2026-12-16.md) added for Qualcomm, NVIDIA, Intel and additional participants. SKU-level revenue, comparable workload benchmarks, pricing, qualification and actual availability remain open.
